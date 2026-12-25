@@ -19,6 +19,7 @@ function ago(iso) {
   const mins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
   if (mins < 60) return `${mins} मिनट पहले`;
   if (mins < 1440) return `${Math.floor(mins / 60)} घंटे पहले`;
+  if (mins < 10080) return `${Math.floor(mins / 1440)} दिन पहले`;
   return new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "long" });
 }
 async function share(title, url, button) {
@@ -61,7 +62,7 @@ function tile(v, kind, eager) {
   if (label) text.append(el("span", { className: "stamp", textContent: label }));
   text.append(el("strong", { textContent: v.headline }));
   if (kind === "lead" && v.summary) text.append(el("span", { className: "summary", textContent: v.summary }));
-  if (v.views) text.append(el("small", { textContent: new Intl.NumberFormat("hi-IN", { notation: "compact" }).format(v.views) + " व्यूज़" }));
+  if (v.views && kind !== "clip") text.append(el("small", { textContent: new Intl.NumberFormat("hi-IN", { notation: "compact" }).format(v.views) + " व्यूज़" }));
   else text.append(el("time", { dateTime: v.published, textContent: ago(v.published) }));
   a.append(shot, text);
   return clickable(a, v);
