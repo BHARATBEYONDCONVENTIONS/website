@@ -1,6 +1,58 @@
 {
- "updated": "2026-12-25T12:05:02+00:00",
+ "updated": "2026-12-25T12:45:28+00:00",
  "videos": [
+  {
+   "id": "0pYI5YzGVfE",
+   "published": "2026-12-25T12:45:16+00:00",
+   "summary": "राजस्थान की 38 पंचायत समितियों में उपप्रधान पद के लिए चुनाव जारी हैं। इससे पहले प्रधान पद के चुनाव में कांग्रेस ने 21 और बीजेपी ने 7 पंचायत समितियों में जीत हासिल की थी। उपप्रधान चुनाव में बीजेपी बारां और करौली में निर्द",
+   "place": null,
+   "headline": "राजस्थान 38 पंचायत समितियों में उपप्रधान के चुनाव, करौली में कांग्रेस के भीतर बगावत के संकेत",
+   "programme": null,
+   "thumb": "0pYI5YzGVfE.jpg",
+   "frames": []
+  },
+  {
+   "id": "IjfI20dz49o",
+   "published": "2026-12-25T12:42:36+00:00",
+   "summary": "बांसवाड़ा के कॉलेज रोड स्थित एमएसबी स्कूल ग्राउंड में पांचवीं जिला स्तरीय राजस्व खेलकूद प्रतियोगिता-2026 का आयोजन 25 से 27 दिसंबर तक किया जा रहा है। उपखंड प्रशासन बागीदौरा की ओर से आयोजित इस तीन दिवसीय प्रतियोगिता में जि",
+   "place": "बांसवाड़ा",
+   "headline": "पांचवीं जिला स्तरीय राजस्व खेलकूद प्रतियोगिता का आयोजन, 27 दिसंबर को होगा समापन",
+   "programme": null,
+   "thumb": "IjfI20dz49o.jpg",
+   "frames": [
+    "IjfI20dz49o-1.jpg",
+    "IjfI20dz49o-2.jpg",
+    "IjfI20dz49o-3.jpg"
+   ]
+  },
+  {
+   "id": "DatUxQu3moM",
+   "published": "2026-12-25T12:28:34+00:00",
+   "summary": "राजसमंद जिले के नाथद्वारा क्षेत्र में बनास नदी में एक युवक गंभीर रूप से घायल हो गया। राहगीरों ने युवक को बाहर निकालकर नाथद्वारा ट्रॉमा सेंटर पहुंचाया। चिकित्सकों ने प्राथमिक उपचार के बाद गंभीर हालत को देखते हुए उसे उदयपु",
+   "place": null,
+   "headline": "नाथद्वारा बनास नदी में गिरने से युवक गंभीर घायल, उदयपुर रेफर",
+   "programme": null,
+   "thumb": "DatUxQu3moM.jpg",
+   "frames": [
+    "DatUxQu3moM-1.jpg",
+    "DatUxQu3moM-2.jpg",
+    "DatUxQu3moM-3.jpg"
+   ]
+  },
+  {
+   "id": "04nc6ciYaSQ",
+   "published": "2026-12-25T12:16:32+00:00",
+   "summary": "राजस्थान : प्रधान चुनाव में कांग्रेस ने 21 और बीजेपी ने 7 पंचायत समितियों में बनाई बढ़त, बारां में बसपा का प्रदर्शन मजबूत",
+   "place": "राजस्थान",
+   "headline": "प्रधान चुनाव में कांग्रेस ने 21 और बीजेपी ने 7 पंचायत समितियों में बनाई बढ़त, बारां में",
+   "programme": null,
+   "thumb": "04nc6ciYaSQ.jpg",
+   "frames": [
+    "04nc6ciYaSQ-1.jpg",
+    "04nc6ciYaSQ-2.jpg",
+    "04nc6ciYaSQ-3.jpg"
+   ]
+  },
   {
    "id": "ICI6fVpJMGE",
    "published": "2026-12-25T11:56:56+00:00",
@@ -434,6 +486,34 @@
   ],
   "khabarmach": [
    {
+    "id": "miWXC0ZAlfs",
+    "headline": "हर पापा के अंदर छिपे हैं एक सुपरहीरो!",
+    "short": true,
+    "published": "2026-12-25T04:30:07-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "miWXC0ZAlfs.jpg",
+    "frames": [
+     "miWXC0ZAlfs-1.jpg",
+     "miWXC0ZAlfs-2.jpg",
+     "miWXC0ZAlfs-3.jpg"
+    ]
+   },
+   {
+    "id": "om98Y9sKm4w",
+    "headline": "तेज रफ्तार कार सीधे कपड़े की दुकान में घुसी!",
+    "short": true,
+    "published": "2026-12-25T03:40:26-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "om98Y9sKm4w.jpg",
+    "frames": [
+     "om98Y9sKm4w-1.jpg",
+     "om98Y9sKm4w-2.jpg",
+     "om98Y9sKm4w-3.jpg"
+    ]
+   },
+   {
     "id": "HckuRJX-ekE",
     "headline": "एबुका मगरमच्छ किसी की नहीं सुनता! 🐊",
     "short": true,
@@ -459,6 +539,20 @@
      "eL1Zwn136ug-1.jpg",
      "eL1Zwn136ug-2.jpg",
      "eL1Zwn136ug-3.jpg"
+    ]
+   },
+   {
+    "id": "foZ_QQoPf8s",
+    "headline": "हरियाणा में सांता क्लॉज़ के पुतले का अपमान! क्रिसमस से पहले विवाद",
+    "short": true,
+    "published": "2026-12-25T02:38:44-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "foZ_QQoPf8s.jpg",
+    "frames": [
+     "foZ_QQoPf8s-1.jpg",
+     "foZ_QQoPf8s-2.jpg",
+     "foZ_QQoPf8s-3.jpg"
     ]
    },
    {
@@ -558,48 +652,6 @@
      "0VOfKAHXHeY-2.jpg",
      "0VOfKAHXHeY-3.jpg"
     ]
-   },
-   {
-    "id": "G_qLq0shd0I",
-    "headline": "टीका-चंदन लगाकर रंगदारी का लाइसेंस? बयान पर चर्चा",
-    "short": true,
-    "published": "2026-12-25T00:14:00-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "G_qLq0shd0I.jpg",
-    "frames": [
-     "G_qLq0shd0I-1.jpg",
-     "G_qLq0shd0I-2.jpg",
-     "G_qLq0shd0I-3.jpg"
-    ]
-   },
-   {
-    "id": "eooBFvRmI_U",
-    "headline": "आदर्श बैंक घोटाला, जमाकर्ताओं को न्याय दिलाने की मांग",
-    "short": true,
-    "published": "2026-12-24T06:21:39-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "eooBFvRmI_U.jpg",
-    "frames": [
-     "eooBFvRmI_U-1.jpg",
-     "eooBFvRmI_U-2.jpg",
-     "eooBFvRmI_U-3.jpg"
-    ]
-   },
-   {
-    "id": "YNCGFxKcKcE",
-    "headline": "Google Maps के भरोसे अधूरे फ्लाईओवर पर लटकी कार!",
-    "short": true,
-    "published": "2026-12-24T06:11:56-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "YNCGFxKcKcE.jpg",
-    "frames": [
-     "YNCGFxKcKcE-1.jpg",
-     "YNCGFxKcKcE-2.jpg",
-     "YNCGFxKcKcE-3.jpg"
-    ]
    }
   ],
   "popular": [
@@ -635,7 +687,7 @@
     "id": "BuJkQcW_5NM",
     "headline": "बांसवाड़ा में ट्रेन का 15 साल लंबा इंतजार! आखिर कब दौड़ेगी रेल? | The Deep Dive",
     "short": false,
-    "views": 14000,
+    "views": 15000,
     "place": null,
     "summary": "",
     "thumb": "BuJkQcW_5NM.jpg",
@@ -813,7 +865,7 @@
     "id": "ODcwwLnw72Y",
     "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
     "short": false,
-    "views": 41,
+    "views": 40,
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -843,7 +895,7 @@
     "id": "GITOS1Q1TNI",
     "headline": "स्टाइपेंड बढ़ाने की मांग पर पशु चिकित्सकों और वेटरनरी छात्रों का धरना",
     "short": false,
-    "views": 328,
+    "views": 336,
     "published": "2026-12-23T22:40:30-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -858,7 +910,7 @@
     "id": "Sk3dDpNXBYo",
     "headline": "भारत-अमेरिका ट्रेड डील पर बोले अरुण चतुर्वेदी, राजस्थान के किसानों को मिलेगा नया बाजार",
     "short": false,
-    "views": 31,
+    "views": 36,
     "published": "2026-12-23T06:42:58-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -888,7 +940,7 @@
     "id": "RZekwSChOVs",
     "headline": "भजनलाल सरकार के 3 साल पूरे, कितनी संतुष्ट है शाहपुरा की जनता? | Exclusive Ground Report",
     "short": false,
-    "views": 94,
+    "views": 95,
     "published": "2026-12-22T07:04:33-08:00",
     "place": null,
     "summary": "",
@@ -905,7 +957,7 @@
     "id": "ZuSpj199GU4",
     "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
     "short": false,
-    "views": 59,
+    "views": 68,
     "published": "2026-12-24T04:14:06-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -920,7 +972,7 @@
     "id": "Uo4A7QOw_o4",
     "headline": "सी-वोटर सर्वे में मुख्यमंत्री भजनलाल शर्मा की रेटिंग माइनस 27, सीएम पद के लिए सचिन पायलट",
     "short": false,
-    "views": 470,
+    "views": 501,
     "published": "2026-12-23T05:04:31-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -935,7 +987,7 @@
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 344,
+    "views": 352,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -1012,7 +1064,7 @@
     "id": "D7qxWz0aFjs",
     "headline": "Free Solar Electricity कितनी Free है? 300 यूनिट, सब्सिडी और Zero Bill का सच",
     "short": false,
-    "views": 42,
+    "views": 43,
     "published": "2026-12-24T06:07:17-08:00",
     "place": null,
     "summary": "",
@@ -1042,7 +1094,7 @@
     "id": "L5x3tQhU-Sg",
     "headline": "दस मिनट में Delivery... लेकिन India आखिर Order क्या कर रहा है?",
     "short": false,
-    "views": 153,
+    "views": 152,
     "published": "2026-12-22T03:48:27-08:00",
     "place": null,
     "summary": "",
@@ -1057,7 +1109,7 @@
     "id": "8zQOUd88XdA",
     "headline": "बांसवाड़ा में सोना... फैसला विदेश में क्यों?",
     "short": false,
-    "views": 338,
+    "views": 337,
     "published": "2026-12-21T22:49:56-08:00",
     "place": null,
     "summary": "",
@@ -1267,7 +1319,7 @@
     "id": "uWXSkQvnHoY",
     "headline": "16 दिसंबर से खरमास शुरू, आखिर एक महीने तक शादियां क्यों नहीं होतीं?",
     "short": false,
-    "views": 187,
+    "views": 188,
     "published": "2026-12-14T04:50:25-08:00",
     "place": null,
     "summary": "",
@@ -1282,7 +1334,7 @@
     "id": "BuJkQcW_5NM",
     "headline": "बांसवाड़ा में ट्रेन का 15 साल लंबा इंतजार! आखिर कब दौड़ेगी रेल?",
     "short": false,
-    "views": 14000,
+    "views": 15000,
     "published": "2026-12-13T23:56:40-08:00",
     "place": null,
     "summary": "",
@@ -1467,21 +1519,21 @@
     "frames": []
    },
    {
-    "id": "_uUh_uKjTfY",
-    "published": "2026-12-12T04:46:04-08:00",
-    "place": "जयपुर",
-    "headline": "जयपुर एयरपोर्ट से बाहर निकलते ही राहुल गांधी ने एक बच्चे को अपने पास बुलाकर बातचीत की।",
-    "summary": "",
-    "thumb": "_uUh_uKjTfY.jpg",
-    "frames": []
-   },
-   {
     "id": "wSz3yXNjD48",
     "published": "2026-12-12T04:50:43-08:00",
     "place": "जयपुर",
     "headline": "राहुल गांधी के जयपुर दौरे ने राजस्थान में बढ़ाई हलचल! क्या बदलने वाला है मुख्यमंत्री?",
     "summary": "",
     "thumb": "wSz3yXNjD48.jpg",
+    "frames": []
+   },
+   {
+    "id": "_uUh_uKjTfY",
+    "published": "2026-12-12T04:46:04-08:00",
+    "place": "जयपुर",
+    "headline": "जयपुर एयरपोर्ट से बाहर निकलते ही राहुल गांधी ने एक बच्चे को अपने पास बुलाकर बातचीत की।",
+    "summary": "",
+    "thumb": "_uUh_uKjTfY.jpg",
     "frames": []
    },
    {
@@ -1758,6 +1810,7 @@
  },
  "section_ids": {
   "ground": [
+   "04nc6ciYaSQ",
    "ODcwwLnw72Y",
    "m-MOK0kEMxU",
    "GITOS1Q1TNI",
@@ -1782,6 +1835,7 @@
    "DkrZ8PyINpE"
   ],
   "rajdhani": [
+   "0pYI5YzGVfE",
    "ZuSpj199GU4",
    "Uo4A7QOw_o4",
    "UUff7IjC-UA",
@@ -1796,11 +1850,11 @@
   "NGOtkA30KD0"
  ],
  "seen": [
-  "ICI6fVpJMGE",
-  "w9yCOHLiPRI",
-  "cQpPJcf29kQ",
-  "2EFtxl40p4k",
-  "8J6jlOvkhJM",
-  "om98Y9sKm4w"
+  "0pYI5YzGVfE",
+  "IjfI20dz49o",
+  "DatUxQu3moM",
+  "miWXC0ZAlfs",
+  "tzYGlPVXYjI",
+  "2EFtxl40p4k"
  ]
 }
