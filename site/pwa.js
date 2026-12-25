@@ -46,6 +46,12 @@
     script.onerror = () => { sdk = null; reject(new Error("blocked")); };
     document.head.append(script);
   }));
+  // optIn alone leaves the phone unregistered when the browser already allowed notifications (seen live,
+  // 2026-12-25): it is OneSignal's own permission request that creates the subscription.
+  const register = async (OneSignal) => {
+    if (!OneSignal.User.PushSubscription.token) await OneSignal.Notifications.requestPermission();
+    await OneSignal.User.PushSubscription.optIn();
+  };
   // The button is only for readers who have not turned alerts on.
   const enabled = () => localStorage.getItem("alerts") === "1" && window.Notification?.permission === "granted";
   alertBtn.onclick = async () => {
@@ -57,7 +63,7 @@
       if (Notification.permission === "default") await Notification.requestPermission();
       const OneSignal = await load();
       if (Notification.permission === "granted") {
-        await OneSignal.User.PushSubscription.optIn();
+        await register(OneSignal);
         localStorage.setItem("alerts", "1");
         alertBtn.hidden = true;
         say("सूचना चालू हो गई।");
@@ -100,7 +106,7 @@
     appId = String(config.onesignalAppId || "");
     if (!appId) return ask();
     alertBtn.hidden = enabled();
-    if (enabled()) load().catch(() => {});  // keeps an existing subscription working
+    if (enabled()) load().then(register).catch(() => {});  // keeps a subscription working, and repairs a missing one
     ask();
   }).catch(() => {});
 })();
