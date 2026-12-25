@@ -418,3 +418,24 @@ window.launchQueue?.setConsumer(({ targetURL }) => {
   if (to.searchParams.has("v")) openLinked(targetURL);
   else if (to.pathname.includes("/v/")) location.assign(targetURL);
 });
+
+// The link of a just-tapped alert, left by push/onesignal/OneSignalSDKWorker.js.
+async function takeAlert() {
+  if (!window.caches || document.hidden) return;
+  try {
+    const box = await caches.open("bbc-alert"), kept = await box.match("/alert-link");
+    if (!kept) return;
+    const { url, at: when } = await kept.json();
+    await box.delete("/alert-link");
+    if (Date.now() - when < 120000) openLinked(url);
+  } catch { /* storage refused: the link in the address still works */ }
+}
+takeAlert();
+addEventListener("focus", takeAlert);
+document.addEventListener("visibilitychange", takeAlert);
+navigator.serviceWorker?.addEventListener("message", (e) => {
+  if (typeof e.data?.alertLink !== "string") return;
+  caches.open("bbc-alert").then((box) => box.delete("/alert-link")).catch(() => {});
+  openLinked(e.data.alertLink);
+});
+navigator.serviceWorker?.startMessages();
