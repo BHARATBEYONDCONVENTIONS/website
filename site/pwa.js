@@ -12,7 +12,7 @@
 
   let prompt = null, installed = false;
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false; localStorage.removeItem("installed"); });
-  addEventListener("appinstalled", () => { installed = true; localStorage.setItem("installed", "1"); installBtn.hidden = true; say("ऐप इंस्टॉल हो गया।"); });
+  addEventListener("appinstalled", () => { installed = true; localStorage.setItem("installed", "1"); installBtn.hidden = true; say("ऐप इंस्टॉल हो गया। अब होम स्क्रीन से खोलें।"); setTimeout(() => document.getElementById("ask").close(), 3000); });
   // In a browser tab readers are offered both the app and updates.
   // Where the browser can tell, the button waits for it to say the app is not installed (the event above).
   // Elsewhere (iPhone) it cannot be known, so the button shows unless this browser saw the install.
@@ -77,6 +77,7 @@
   };
   function ask() {
     if (sessionStorage.getItem("asked")) return;
+    if (!standalone && localStorage.getItem("installed")) return;  // the app asks for itself
     const answered = !appId || window.Notification?.permission !== "default";  // unsupported, or already answered
     // decided after the wait, when the browser has said whether the app can be installed
     setTimeout(() => {
