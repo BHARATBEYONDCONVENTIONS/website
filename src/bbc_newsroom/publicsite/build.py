@@ -53,7 +53,7 @@ PAGE = """<!doctype html>
 // or browser will not start it with sound, it plays muted and offers a button for the sound.
 (function () {{
   window.launchQueue?.setConsumer(({{ targetURL }}) => {{
-    if (targetURL && targetURL !== location.href && new URL(targetURL).pathname.includes("/v/")) location.assign(targetURL);
+    if (targetURL && targetURL !== location.href && /\\/v\\/|[?&]v=/.test(targetURL)) location.assign(targetURL);
   }});
   var frame = document.createElement("iframe"), sound = document.getElementById("sound"), started = false;
   var link = document.getElementById("play");

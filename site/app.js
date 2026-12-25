@@ -155,7 +155,10 @@ function newsList() {
   $("news-tabs").hidden = !top.length;
   $("places").hidden = tab !== "new";
   const featured = (lists.khabarmach || [])[0];  // already shown in the tall video above
-  const list = tab === "top" ? top : news.filter((v) => !apart.has(v.id) && (place ? v.place === place : v !== featured));
+  // a city's news comes first, however old; other places' latest fill any boxes it leaves empty
+  const rest = news.filter((v) => !apart.has(v.id) && v !== featured);
+  const list = tab === "top" ? top : !place ? rest
+    : [...news.filter((v) => !apart.has(v.id) && v.place === place), ...rest.filter((v) => v.place !== place)];
   $("news-list").replaceChildren(...list.slice(0, 6).map((v) => tile(v, "card")));
   $("empty").hidden = Boolean(list.length);
 }
@@ -383,12 +386,35 @@ $("player").onkeydown = (e) => {
 $("player-close").onclick = () => $("player").close();
 $("player").onclick = (e) => { if (e.target === $("player")) $("player").close(); };
 $("player").onclose = () => { $("player-frame").replaceChildren(); players.clear(); current = null; };  // stops the sound
-loadVideos();
+const loaded = loadVideos();
 loadDigest();
 loadExtras();
 loadSocial();
 
-// An alert or a shared link opening the installed app: go to the video it points at.
+/* ---------- An alert opens its video here, in the player: ?v=<video id> ---------- */
+async function openLinked(url) {
+  const id = new URL(url).searchParams.get("v");
+  if (!/^[\w-]{11}$/.test(id || "") || ($("player").open && queue[at]?.id === id)) return;
+  await loaded;
+  const has = (list) => list?.some((v) => v.id === id);
+  const list = [news, lists.goldybana, videos, ...Object.values(lists)].find(has);
+  if (!list) return location.assign("v/" + id + "/");  // not on the home page: its own page still plays it
+  if ($("inbox").open) $("inbox").close();
+  play(list.find((v) => v.id === id), list);
+  // Nobody tapped on this page, so a browser may refuse to start with sound: start muted then.
+  const player = current;
+  setTimeout(() => {
+    if (player !== current || player.playing) return;
+    tell(player, { event: "command", func: "mute", args: [] });
+    start(player);
+  }, 3000);
+}
+openLinked(location.href);
+if (new URLSearchParams(location.search).has("v")) history.replaceState(null, "", location.pathname + location.hash);
+// The installed app is only brought forward by an alert on some computers, so it opens the link itself.
 window.launchQueue?.setConsumer(({ targetURL }) => {
-  if (targetURL && targetURL !== location.href && new URL(targetURL).pathname.includes("/v/")) location.assign(targetURL);
+  if (!targetURL || targetURL === location.href) return;
+  const to = new URL(targetURL);
+  if (to.searchParams.has("v")) openLinked(targetURL);
+  else if (to.pathname.includes("/v/")) location.assign(targetURL);
 });

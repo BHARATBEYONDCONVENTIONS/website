@@ -44,8 +44,8 @@ def message(video: dict, app_id: str) -> dict:
         "included_segments": ["Total Users"],
         "headings": {"en": video.get("place") or "ताज़ा वीडियो"},
         "contents": {"en": video["headline"]},
-        "url": f"{SITE}/v/{video['id']}/",
-        "idempotency_key": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{SITE}/v/{video['id']}/")),
+        "url": f"{SITE}/?v={video['id']}",
+        "idempotency_key": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{SITE}/?v={video['id']}")),
         "ttl": 6 * 3600,
     }
 
