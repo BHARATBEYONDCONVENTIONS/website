@@ -11,8 +11,8 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
   let prompt = null, installed = false;
-  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false; });
-  addEventListener("appinstalled", () => { installed = true; installBtn.hidden = true; say("ऐप इंस्टॉल हो गया।"); });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false; localStorage.removeItem("installed"); });
+  addEventListener("appinstalled", () => { installed = true; localStorage.setItem("installed", "1"); installBtn.hidden = true; say("ऐप इंस्टॉल हो गया।"); });
   // In a browser tab readers are offered both the app and updates.
   if (!standalone) installBtn.hidden = false;
   installBtn.onclick = async () => {
@@ -63,17 +63,16 @@
     } catch { say("सूचना सेवा से संपर्क नहीं हो पाया। थोड़ी देर बाद कोशिश करें।"); }
     alertBtn.disabled = false;
   };
-  // A popup on the first visit; closing it keeps it away for a week. The footer button opens it again.
+  // Asked on every visit until the app is installed and alerts are answered; closing it lasts for this visit.
   const popup = document.getElementById("ask");
-  const WEEK = 7 * 24 * 60 * 60 * 1000;
   const open = () => { say(""); popup.showModal(); };
   function ask() {
-    if (Date.now() - Number(localStorage.getItem("asked") || 0) < WEEK) return;
+    if (sessionStorage.getItem("asked")) return;
     const answered = !appId || window.Notification?.permission !== "default";  // unsupported, or already answered
-    if (answered && (standalone || installed)) return;
+    if (answered && (standalone || installed || localStorage.getItem("installed"))) return;
     setTimeout(() => { if (!document.querySelector("dialog[open]")) open(); }, 1500);  // never over a playing video
   }
-  popup.onclose = () => localStorage.setItem("asked", String(Date.now()));
+  popup.onclose = () => sessionStorage.setItem("asked", "1");
   popup.onclick = (e) => { if (e.target === popup) popup.close(); };
   document.getElementById("ask-no").onclick = () => popup.close();
   document.getElementById("ask-open").onclick = open;
