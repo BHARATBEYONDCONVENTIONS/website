@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-25T12:52:44+00:00",
+ "updated": "2026-12-25T13:25:40+00:00",
  "videos": [
+  {
+   "id": "PRGBn0aoBZo",
+   "published": "2026-12-25T13:16:02+00:00",
+   "summary": "डूंगरपुर में राजस्थान ग्राम विकास अधिकारी संघ की जिला इकाई की ओर से नवनिर्वाचित पंचायती राज जनप्रतिनिधियों के सम्मान में सम्मान एवं समन्वय समारोह आयोजित किया गया। कार्यक्रम में जिला प्रमुख अनुतोष रोत और उप जिला प्रमुख मं",
+   "place": "डूंगरपुर",
+   "headline": "ग्राम विकास अधिकारी संघ का सम्मान एवं समन्वय समारोह आयोजित, बेहतर तालमेल पर जोर",
+   "programme": null,
+   "thumb": "PRGBn0aoBZo.jpg",
+   "frames": [
+    "PRGBn0aoBZo-1.jpg",
+    "PRGBn0aoBZo-2.jpg",
+    "PRGBn0aoBZo-3.jpg"
+   ]
+  },
+  {
+   "id": "fqhHXajHnx8",
+   "published": "2026-12-25T13:12:41+00:00",
+   "summary": "भारत रत्न पूर्व प्रधानमंत्री अटल बिहारी वाजपेयी की 102वीं जयंती पर उनके व्यक्तित्व, राजनीतिक जीवन और देश के प्रति उनके योगदान को याद करते हुए देखिए Khabarmach की यह विशेष प्रस्तुति। एक राजनेता, प्रखर वक्ता और संवेदनशील क",
+   "place": null,
+   "headline": "अटल बिहारी वाजपेयी की 102वीं जयंती पर देखिए यह खास वीडियो",
+   "programme": null,
+   "thumb": "fqhHXajHnx8.jpg",
+   "frames": [
+    "fqhHXajHnx8-1.jpg",
+    "fqhHXajHnx8-2.jpg",
+    "fqhHXajHnx8-3.jpg"
+   ]
+  },
   {
    "id": "U5Zh1eovkNA",
    "published": "2026-12-25T12:48:37+00:00",
@@ -705,7 +733,7 @@
     "id": "BuJkQcW_5NM",
     "headline": "बांसवाड़ा में ट्रेन का 15 साल लंबा इंतजार! आखिर कब दौड़ेगी रेल? | The Deep Dive",
     "short": false,
-    "views": 14000,
+    "views": 15000,
     "place": null,
     "summary": "",
     "thumb": "BuJkQcW_5NM.jpg",
@@ -1828,6 +1856,7 @@
  },
  "section_ids": {
   "ground": [
+   "fqhHXajHnx8",
    "04nc6ciYaSQ",
    "ODcwwLnw72Y",
    "m-MOK0kEMxU",
@@ -1868,11 +1897,11 @@
   "NGOtkA30KD0"
  ],
  "seen": [
+  "PRGBn0aoBZo",
+  "fqhHXajHnx8",
   "U5Zh1eovkNA",
-  "0pYI5YzGVfE",
-  "IjfI20dz49o",
-  "WkkD-4c-T3Y",
-  "miWXC0ZAlfs",
-  "tzYGlPVXYjI"
+  "9idBZ8jMqcg",
+  "8qdX43fImUk",
+  "WkkD-4c-T3Y"
  ]
 }
