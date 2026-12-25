@@ -168,10 +168,34 @@ async function loadVideos() {
   tabs.forEach((b) => (b.onclick = () => { tab = b.dataset.tab; tabs.forEach((x) => x.setAttribute("aria-pressed", x === b)); newsList(); }));
   newsList();
   $("q").oninput = () => { search(); if ($("q").value) $("latest").scrollIntoView({ block: "start" }); };
+  inbox();
   menu();
 }
 // Menu entries for sections that have nothing to show stay out of the way.
 const menu = () => document.querySelectorAll("[data-needs]").forEach((a) => (a.hidden = $(a.dataset.needs).hidden));
+
+/* ---------- The bell: what is new on the site, newest first ---------- */
+function inbox() {
+  const all = new Map([...news, ...(lists.goldybana || []), ...videos].map((v) => [v.id, v]));
+  const items = [...all.values()].sort((a, b) => new Date(b.published) - new Date(a.published)).slice(0, 30);
+  const since = Number(localStorage.getItem("seen") || Date.now() - 6 * 3600000);  // first visit: the last six hours
+  const fresh = items.filter((v) => new Date(v.published) > since).length;
+  $("bell-count").textContent = fresh > 9 ? "9+" : fresh;
+  $("bell-count").hidden = !fresh;
+  $("bell").onclick = () => {
+    $("inbox-list").replaceChildren(...items.map((v) => {
+      const a = el("a", { href: page(v), target: "_blank", rel: "noopener" });
+      if (/^[\w-]{11}\.jpg$/.test(v.thumb || "")) a.append(el("img", { src: "assets/thumbs/" + v.thumb, alt: "", loading: "lazy" }));
+      a.append(el("span", {}, el("strong", { textContent: v.headline }), el("time", { dateTime: v.published, textContent: ago(v.published) })));
+      a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $("inbox").close(); play(v, items); };
+      return el("li", { className: new Date(v.published) > since ? "new" : "" }, a);
+    }));
+    localStorage.setItem("seen", String(Date.now()));
+    $("bell-count").hidden = true;
+    $("inbox").showModal();
+  };
+  $("inbox-close").onclick = () => $("inbox").close();
+}
 
 /* ---------- Daily digest text columns (shown once the exporter has run) ---------- */
 async function loadDigest() {

@@ -34,6 +34,7 @@
     </a>
     <span id="today" class="today"></span>
     <input id="q" type="search" placeholder="खबर खोजें…" autocomplete="off" aria-label="खबरें खोजें">
+    <button id="bell" class="bell" type="button" aria-label="नई खबरें" title="नई खबरें">🔔<b id="bell-count" hidden></b></button>
     <div id="chips" class="chips" aria-label="सोशल मीडिया"></div>
   </div>
   <nav class="sections" aria-label="सेक्शन">
@@ -49,6 +50,11 @@
     <div class="track"><div id="ticker-items" class="run"></div></div>
   </div>
 </div>
+
+<dialog class="inbox" id="inbox" aria-labelledby="inbox-title">
+  <div class="inbox-head"><h2 id="inbox-title">नोटिफिकेशन्स</h2><button id="inbox-close" type="button" aria-label="बंद करें">✕</button></div>
+  <ul id="inbox-list"></ul>
+</dialog>
 
 <dialog class="ask" id="ask" aria-labelledby="ask-title">
   <div class="ask-head">
