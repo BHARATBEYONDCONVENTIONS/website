@@ -283,3 +283,7 @@ body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display
 #ground{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
 #rajdhani{background:color-mix(in srgb,#4a6fa5 10%,var(--card))}
 @media (max-width:560px){#news,#popular,#ground,#rajdhani{padding:16px 12px 18px}#ground,#rajdhani{width:calc(100% - 24px)}}
+#deep-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.deep #deep-grid .card strong{font-size:1rem}
+@media (max-width:1100px){#deep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#deep-grid{grid-template-columns:minmax(0,1fr)}}

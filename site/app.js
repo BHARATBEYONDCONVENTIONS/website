@@ -213,7 +213,9 @@ async function loadVideos() {
   section("ground", "ground-grid", (lists.ground || []).slice(0, 6), "card");
   section("rajdhani", "rajdhani-grid", (lists.rajdhani || []).slice(0, 6), "card");
   section("popular", "popular-grid", (lists.popular || []).slice(0, 6), "card");
-  section("deep", "deep-grid", videos.filter((v) => v.programme).slice(0, 4), "card");
+  // The Deep Dive: its playlist, plus new uploads that are not on the playlist yet.
+  const dives = [...new Map([...videos.filter((v) => v.programme), ...(lists.deep || [])].map((v) => [v.id, v])).values()];
+  section("deep", "deep-grid", dives.sort((a, b) => new Date(b.published) - new Date(a.published)).slice(0, 8), "card");
   // two copies, so the strip loops without a gap; the second is hidden from screen readers
   const run = news.slice(0, 8);
   [...run, ...run].forEach((v, i) => {
