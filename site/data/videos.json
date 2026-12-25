@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-25T10:58:00+00:00",
+ "updated": "2026-12-25T11:13:01+00:00",
  "videos": [
+  {
+   "id": "ew2X-2xrPrY",
+   "published": "2026-12-25T11:06:15+00:00",
+   "summary": "बांसवाड़ा के नूतन स्कूल मैदान में जिला प्रशासन एवं कौशल, नियोजन और उद्यमिता विभाग की ओर से अटल रोजगार मेले का आयोजन किया गया। मेले में गुजरात और राजस्थान की 15 कंपनियों ने भाग लिया, जबकि करीब एक हजार युवाओं ने पंजीकरण कर",
+   "place": "बांसवाड़ा",
+   "headline": "अटल रोजगार मेले का आयोजन, 800 से अधिक पदों पर भर्ती प्रक्रिया शुरू",
+   "programme": null,
+   "thumb": "ew2X-2xrPrY.jpg",
+   "frames": [
+    "ew2X-2xrPrY-1.jpg",
+    "ew2X-2xrPrY-2.jpg",
+    "ew2X-2xrPrY-3.jpg"
+   ]
+  },
   {
    "id": "e-H2HKJHe8M",
    "published": "2026-12-25T10:27:16+00:00",
@@ -378,6 +392,20 @@
     ]
    },
    {
+    "id": "eL1Zwn136ug",
+    "headline": "चलती कार पर तेंदुए का हमला! बाल-बाल बचा शख्स",
+    "short": true,
+    "published": "2026-12-25T02:40:35-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "eL1Zwn136ug.jpg",
+    "frames": [
+     "eL1Zwn136ug-1.jpg",
+     "eL1Zwn136ug-2.jpg",
+     "eL1Zwn136ug-3.jpg"
+    ]
+   },
+   {
     "id": "2dwha-Egumo",
     "headline": "₹300 के लिए चलते ट्रक पर लटका टोल कर्मचारी!",
     "short": true,
@@ -516,20 +544,6 @@
      "hGn9OD9X9go-2.jpg",
      "hGn9OD9X9go-3.jpg"
     ]
-   },
-   {
-    "id": "cbObBsgphyI",
-    "headline": "सीएम भजनलाल की दो टूक, लापरवाही पर होगी कार्रवाई",
-    "short": true,
-    "published": "2026-12-24T04:57:44-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "cbObBsgphyI.jpg",
-    "frames": [
-     "cbObBsgphyI-1.jpg",
-     "cbObBsgphyI-2.jpg",
-     "cbObBsgphyI-3.jpg"
-    ]
    }
   ],
   "popular": [
@@ -666,7 +680,7 @@
     "id": "rEuh0OehCUQ",
     "headline": "रविंद्र सिंह भाटी का मेवाड़-वागड़ दौरा प्रस्तावित, EWS को लेकर करेंगे जनसभाएं",
     "short": false,
-    "views": 858,
+    "views": 850,
     "published": "2026-12-23T05:00:33-08:00",
     "place": "प्रतापगढ़",
     "summary": "",
@@ -681,7 +695,7 @@
     "id": "iUfbBzVpcxA",
     "headline": "विधायक घोघरा का 2028 को लेकर बड़ा दावा, जिले की चारों सीटें जीतने का किया ऐलान",
     "short": false,
-    "views": 582,
+    "views": 586,
     "published": "2026-12-22T06:31:34-08:00",
     "place": "डूंगरपुर",
     "summary": "",
@@ -696,7 +710,7 @@
     "id": "zARpJ4x6eNA",
     "headline": "काजलपाड़ा में दिनदहाड़े चोरी, एक किलो चांदी और 10 हजार रुपए नकद पार",
     "short": false,
-    "views": 493,
+    "views": 494,
     "published": "2026-12-24T13:34:42+00:00",
     "place": "कुशलगढ़",
     "summary": "",
@@ -705,21 +719,6 @@
      "zARpJ4x6eNA-1.jpg",
      "zARpJ4x6eNA-2.jpg",
      "zARpJ4x6eNA-3.jpg"
-    ]
-   },
-   {
-    "id": "UcCuFueDIxE",
-    "headline": "अग्निकांड पीड़ित परिवार से मिले जनप्रतिनिधि, 16 हजार रुपए की आर्थिक सहायता और राशन",
-    "short": false,
-    "views": 377,
-    "published": "2026-12-23T05:01:20-08:00",
-    "place": "बांसवाड़ा",
-    "summary": "",
-    "thumb": "UcCuFueDIxE.jpg",
-    "frames": [
-     "UcCuFueDIxE-1.jpg",
-     "UcCuFueDIxE-2.jpg",
-     "UcCuFueDIxE-3.jpg"
     ]
    },
    {
@@ -736,6 +735,21 @@
      "9WQv2qaJ77g-2.jpg",
      "9WQv2qaJ77g-3.jpg"
     ]
+   },
+   {
+    "id": "UcCuFueDIxE",
+    "headline": "अग्निकांड पीड़ित परिवार से मिले जनप्रतिनिधि, 16 हजार रुपए की आर्थिक सहायता और राशन",
+    "short": false,
+    "views": 372,
+    "published": "2026-12-23T05:01:20-08:00",
+    "place": "बांसवाड़ा",
+    "summary": "",
+    "thumb": "UcCuFueDIxE.jpg",
+    "frames": [
+     "UcCuFueDIxE-1.jpg",
+     "UcCuFueDIxE-2.jpg",
+     "UcCuFueDIxE-3.jpg"
+    ]
    }
   ],
   "ground": [
@@ -743,7 +757,7 @@
     "id": "ODcwwLnw72Y",
     "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
     "short": false,
-    "views": 40,
+    "views": 41,
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -773,7 +787,7 @@
     "id": "GITOS1Q1TNI",
     "headline": "स्टाइपेंड बढ़ाने की मांग पर पशु चिकित्सकों और वेटरनरी छात्रों का धरना",
     "short": false,
-    "views": 336,
+    "views": 328,
     "published": "2026-12-23T22:40:30-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -803,7 +817,7 @@
     "id": "Q3ufI_ekOr4",
     "headline": "बारां में नरेश मीणा समर्थित उम्मीदवार की जीत, करौली में कांग्रेस की हार, पूर्व मंत्री निष्कासित",
     "short": false,
-    "views": 596,
+    "views": 612,
     "published": "2026-12-23T05:25:59-08:00",
     "place": null,
     "summary": "",
@@ -818,7 +832,7 @@
     "id": "RZekwSChOVs",
     "headline": "भजनलाल सरकार के 3 साल पूरे, कितनी संतुष्ट है शाहपुरा की जनता? | Exclusive Ground Report",
     "short": false,
-    "views": 95,
+    "views": 94,
     "published": "2026-12-22T07:04:33-08:00",
     "place": null,
     "summary": "",
@@ -835,7 +849,7 @@
     "id": "ZuSpj199GU4",
     "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
     "short": false,
-    "views": 54,
+    "views": 59,
     "published": "2026-12-24T04:14:06-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -850,7 +864,7 @@
     "id": "Uo4A7QOw_o4",
     "headline": "सी-वोटर सर्वे में मुख्यमंत्री भजनलाल शर्मा की रेटिंग माइनस 27, सीएम पद के लिए सचिन पायलट",
     "short": false,
-    "views": 467,
+    "views": 470,
     "published": "2026-12-23T05:04:31-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -865,7 +879,7 @@
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 352,
+    "views": 344,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -961,5 +975,13 @@
  },
  "restricted": [
   "NGOtkA30KD0"
+ ],
+ "seen": [
+  "ew2X-2xrPrY",
+  "e-H2HKJHe8M",
+  "OydCMnht5qM",
+  "HckuRJX-ekE",
+  "eL1Zwn136ug",
+  "foZ_QQoPf8s"
  ]
 }
