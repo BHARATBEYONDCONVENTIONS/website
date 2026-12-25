@@ -8,29 +8,45 @@
   box.setAttribute("closedby", "closerequest");  // the phone's Back button closes it
   document.body.append(box);
 
-  let clips = [], frame = null, at = -1, playing = false, muted = false, watch = null, done = null, last = 0, length = 0;
-  const send = (msg) => frame?.contentWindow?.postMessage(JSON.stringify(msg), "https://www.youtube-nocookie.com");
-  const command = (func) => send({ event: "command", func, args: [] });
+  // one player for the clip on screen, and one loaded ahead for the next so it starts without a wait
+  const players = new Map();
+  let clips = [], at = -1, playing = false, muted = false, timers = [], done = null, last = 0;
+  const send = (p, msg) => p?.frame.contentWindow?.postMessage(JSON.stringify(msg), "https://www.youtube-nocookie.com");
+  const command = (func) => send(players.get(at), { event: "command", func, args: [] });
+  const sound = () => { command(muted ? "mute" : "unMute"); command("playVideo"); };
 
+  function make(i, auto) {
+    if (players.has(i)) return;
+    const v = clips[i];
+    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=${auto ? 1 : 0}&playsinline=1&controls=0&rel=0&enablejsapi=1` +
+      `&origin=${encodeURIComponent(location.origin)}${muted ? "&mute=1" : ""}`;
+    const p = { frame: el("iframe", { title: v.headline, allow: "autoplay; encrypted-media", referrerPolicy: "strict-origin-when-cross-origin", src }), length: 0 };
+    p.frame.onload = () => { send(p, { event: "listening", id: i + 1 }); if (i === at) sound(); };
+    players.set(i, p);
+    feed.children[i].querySelector(".reel-video").prepend(p.frame);
+  }
+  function drop(keep) {
+    players.forEach((p, i) => { if (!keep.includes(i)) { p.frame.remove(); players.delete(i); } });
+  }
   function stop() {
-    clearTimeout(watch);
-    frame?.remove();
-    frame = null;
+    timers.forEach(clearTimeout);
+    drop([]);
   }
   function start(i) {
-    if (i === at && frame) return;
-    stop();
+    if (i === at) return;
+    timers.forEach(clearTimeout);
+    command("pauseVideo");
     at = i;
     playing = false;
-    last = length = 0;
-    const v = clips[i], slide = feed.children[i];
-    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&playsinline=1&controls=0&rel=0&enablejsapi=1` +
-      `&origin=${encodeURIComponent(location.origin)}${muted ? "&mute=1" : ""}`;
-    frame = el("iframe", { title: v.headline, allow: "autoplay; encrypted-media", referrerPolicy: "strict-origin-when-cross-origin", src });
-    frame.onload = () => send({ event: "listening", id: 1 });
-    slide.querySelector(".reel-video").prepend(frame);
-    // some phones refuse to start with sound, so try again without it
-    watch = setTimeout(() => { if (!playing) { muted = true; command("mute"); command("playVideo"); mark(); } }, 3000);
+    last = 0;
+    drop([i, (i + 1) % clips.length]);
+    if (players.has(i)) sound(); else make(i, true);
+    // some phones refuse to start with sound, so try again without it; after that show whatever the player says
+    timers = [
+      setTimeout(() => { if (!playing) sound(); }, 1200),
+      setTimeout(() => { if (!playing) { muted = true; sound(); mark(); } }, 3500),
+      setTimeout(() => players.get(at)?.frame.classList.add("on"), 6000),
+    ];
   }
   function mark() {
     feed.querySelectorAll(".reel-sound").forEach((b) => (b.textContent = muted ? "🔇 Tap for sound" : "🔊"));
@@ -38,15 +54,22 @@
   const next = () => feed.children[(at + 1) % clips.length].scrollIntoView({ behavior: "smooth" });
 
   addEventListener("message", (e) => {
-    if (!frame || e.source !== frame.contentWindow) return;
+    const found = [...players].find(([, p]) => e.source === p.frame.contentWindow);
+    if (!found) return;
+    const [i, p] = found;
     let data;
     try { data = JSON.parse(e.data); } catch { return; }
+    if (data.info?.duration > 0) p.length = data.info.duration;
+    if (i !== at) return;
     const state = data.event === "onStateChange" ? data.info : data.info?.playerState;
-    if (state === 1) playing = true;
-    if (data.info?.duration > 0) length = data.info.duration;
+    if (state === 1) {
+      playing = true;
+      p.frame.classList.add("on");  // until now the clip's picture showed instead of a black spinner
+      if (clips.length > 1) make((at + 1) % clips.length, false);
+    }
     const t = data.info?.currentTime;
     // Shorts start again instead of ending, so also move on when the clock reaches the end or jumps back
-    const over = state === 0 || (typeof t === "number" && ((length && t >= length - 0.4) || t < last - 3));
+    const over = state === 0 || (typeof t === "number" && ((p.length && t >= p.length - 0.4) || t < last - 3));
     if (typeof t === "number") last = t;
     if (over && playing) { playing = false; next(); }
   });
