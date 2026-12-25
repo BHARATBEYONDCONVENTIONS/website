@@ -150,7 +150,7 @@ dialog::backdrop{background:rgba(10,12,16,.82)}
 .steps button{width:52px;height:52px;border-radius:50%;border:0;background:#e4e4e4;color:#111;font:700 1.5rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .steps button:hover:not(:disabled){background:var(--gold)}
 .steps button:disabled{opacity:.35;cursor:default}
-@media (max-width:1100px){.steps{top:auto;transform:none;bottom:14px;left:14px;right:14px}.steps button{width:46px;height:46px}}
+@media (max-width:1100px){.steps{left:6px;right:6px}.steps button{width:42px;height:42px}}  /* half-way down on every screen */
 
 .searching{display:none}
 .more{margin-left:auto;font-weight:700;font-size:.9rem;color:var(--text-accent);text-decoration:none;white-space:nowrap}
@@ -291,3 +291,54 @@ body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display
 /* the bell belongs with the search box */
 .bell{margin-left:-12px;padding-left:2px}
 @media (max-width:560px){.bell{margin-left:-6px}}
+dialog.short .frame{max-height:62vh}
+/* the video is the card: full width, with only a thin strip of controls under it */
+#player{width:min(900px,97vw);max-width:none}  /* a dialog is otherwise held well inside the screen */
+#player.short{width:min(420px,97vw,calc(74vh * 9 / 16 + 4px))}
+#player.short .frame{max-height:74vh}
+#player .player-info{padding:2px 10px 8px}
+#player h3{margin:0;font-size:.88rem;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#player .player-actions{margin-top:6px;flex-wrap:nowrap}
+#player .btn{padding:2px 11px;font-size:.78rem}
+#player .btn[hidden]{display:none}
+#player-share{display:inline-flex;align-items:center;gap:6px}
+#player-share svg{width:1.15em;height:1.15em;flex:none}
+#player-share{margin-left:auto}
+/* title and share button side by side; the title a fifth larger */
+#player .player-info{display:flex;align-items:center;gap:10px;padding-top:6px}
+#player h3{flex:1;min-width:0;font-size:1.06rem}
+#player .player-actions{margin-top:0;flex:none}
+#player h3{-webkit-line-clamp:3}
+/* logo and words fill the share button, with only a slim margin around them */
+#player #player-share{font-size:1.02rem;line-height:1.35;padding:2px 6px;gap:4px}
+/* the WhatsApp share button, the same wherever a video plays */
+.wa{display:inline-flex;align-items:center;gap:4px;flex:none}
+.wa svg{width:1.15em;height:1.15em;flex:none}
+.btn.wa{font-size:1.02rem;line-height:1.35;padding:2px 6px}
+.reel-text button.wa{background:var(--accent);border-radius:8px;font-size:1.02rem;padding:3px 7px;text-shadow:none}
+.watch-head{display:flex;align-items:center;gap:10px}
+.watch-head h1{flex:1;min-width:0}
+/* a tall video sits in a phone; a wide one keeps the gold border */
+#player.short{width:min(420px,94vw,calc(70vh * 9 / 16 + 20px));border:10px solid #0b0c0e;border-radius:40px;box-shadow:0 0 0 2px #6b727d,0 14px 34px rgba(0,0,0,.55)}
+#player.short .frame{max-height:70vh}
+#player.short::before{content:"";position:absolute;z-index:3;top:7px;left:50%;width:80px;height:20px;margin-left:-40px;border-radius:20px;background:#000;pointer-events:none}
+#player.short .player-info{padding:8px 14px 14px}
+#player .steps{z-index:4}  /* over the video, not behind it */
+/* a wide video: two large arrows under the card, clear of the picture */
+#player:not(.short){overflow:visible;width:min(900px,97vw,calc((100vh - 230px) * 16 / 9))}
+#player:not(.short) .frame{border-radius:12px 12px 0 0;overflow:hidden}
+#player:not(.short) .player-info{border-radius:0 0 12px 12px}
+#player:not(.short) .steps{position:absolute;top:calc(100% + 16px);bottom:auto;left:0;right:0;transform:none;justify-content:center;gap:16px}
+#player:not(.short) .steps button{width:min(150px,42%);height:58px;border-radius:999px;font-size:2rem}
+/* wide screens have room beside the phone: the Goldybana presenter stands there */
+@media (min-width:1000px) and (min-height:520px){
+#player.short::after{content:"";position:fixed;bottom:0;left:calc(50% + min(210px, 19.7vh + 10px) + 30px);height:min(82vh,760px,(50vw - 250px) * 1.83);aspect-ratio:560/1022;background:url(assets/host-goldybana.webp?v=2) center bottom/contain no-repeat;pointer-events:none}
+}
+/* upright phones: the video card moves up a little and the presenter stands under it, covering nothing */
+@media (max-width:999px) and (orientation:portrait){
+#player.short{width:min(420px,72vw,calc(58vh * 9 / 16 + 20px));margin-top:12px;margin-bottom:auto}
+#player.short .frame{max-height:58vh}
+#player.short h3{font-size:.9rem}  /* so a long headline still fits the narrower card */
+#player.short .player-info{gap:6px;padding-left:10px;padding-right:10px}
+#player.short::after{content:"";position:fixed;bottom:0;right:3vw;height:min(29vh,420px);aspect-ratio:560/1022;background:url(assets/host-goldybana.webp?v=2) center bottom/contain no-repeat;pointer-events:none}
+}

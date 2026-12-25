@@ -11,6 +11,7 @@ import shutil
 import tempfile
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 
 def write(path: Path, data: dict) -> None:
@@ -44,7 +45,7 @@ PAGE = """<!doctype html>
 <header class="top"><div class="wrap bar"><a href="../../"><img class="logo" src="../../assets/logo-horizontal-light.svg" alt="Bharat Beyond Conventions"></a></div></header>
 <main class="wrap watch{shape}">
 <a id="play" class="shot" href="https://www.youtube.com/watch?v={ident}"><img src="../../assets/thumbs/{thumb}" alt=""><i class="play" aria-hidden="true"></i></a>
-<h1>{title}</h1>
+<div class="watch-head"><h1>{title}</h1><a class="btn wa" href="{wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.200z"/><path fill="#fff" d="M9 7.500c.4 0 .7 0 .9.500l.8 1.900-.8 1.100c.8 1.600 1.900 2.700 3.600 3.500l.9-1.100 2 .9c0 1.200-.9 2.100-2.100 2.100-3.300-.2-7.100-4-7.100-6.900 0-.9.8-2 1.800-2z"/></svg>शेयर करें</a></div>
 <p id="sound" hidden><button class="btn" type="button">🔊 आवाज़ चालू करें</button></p>
 <p><a class="btn" href="../../">सभी खबरें देखें</a></p>
 </main>
@@ -81,7 +82,7 @@ PAGE = """<!doctype html>
     }}, 2500);
   }};
   sound.onclick = function () {{ command("unMute"); command("playVideo"); sound.hidden = true; }};
-  frame.src = "https://www.youtube-nocookie.com/embed/{ident}?autoplay=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  frame.src = "https://www.youtube-nocookie.com/embed/{ident}?autoplay=1&playsinline=1&controls=0&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   link.replaceWith(frame);
 }})();
 </script>
@@ -112,6 +113,7 @@ def pages(site: Path) -> int:
             ident=ident, thumb=escape(thumb), title=escape(video.get("headline", "")),
             text=escape(video.get("summary") or "जनता की आवाज़। जनता का विश्वास।"),
             url=escape(f"{base}v/{ident}/"), image=escape(f"{base}assets/thumbs/{thumb}"),
+            wa=escape("https://wa.me/?text=" + quote(video.get("headline", "") + "\n" + f"{base}v/{ident}/", safe="")),
             shape=" short" if video.get("short") else ""), encoding="utf-8")
     return len(found)
 

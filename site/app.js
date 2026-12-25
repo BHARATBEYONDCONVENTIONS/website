@@ -11,7 +11,7 @@ const fetchJson = (path) => fetch(path, { cache: "no-cache" }).then((r) => { if 
 const dayName = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 /* ---------- Videos ---------- */
-let videos = [], apart = new Set(), lists = {}, news = [], place = "", tab = "top";
+let videos = [], apart = new Set(), lists = {}, news = [], place = "", tab = "latest";
 const watch = (v) => "https://www.youtube.com/watch?v=" + v.id;
 // The link readers forward: the video's own page on this website.
 const page = (v) => new URL(`v/${encodeURIComponent(v.id)}/`, location.href.split("#")[0]).href;
@@ -27,6 +27,7 @@ async function share(title, url, button) {
   try { await navigator.clipboard.writeText(url); button.textContent = "लिंक कॉपी हुआ"; } catch { button.textContent = "कॉपी नहीं हुआ"; }
   setTimeout(() => (button.textContent = "शेयर करें"), 1800);
 }
+const whatsapp = (headline, url) => window.open("https://wa.me/?text=" + encodeURIComponent(headline + "\n" + url), "_blank", "noopener");
 // The videos the arrows step through: the row the video was opened from.
 let queue = [], at = 0;
 function rowOf(a, v) {
@@ -45,7 +46,7 @@ const tell = (p, msg) => p.frame.contentWindow?.postMessage(JSON.stringify(msg),
 const start = (p) => tell(p, { event: "command", func: "playVideo", args: [] });
 function load(v, auto) {
   if (players.has(v.id)) return players.get(v.id);
-  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=${auto ? 1 : 0}&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=${auto ? 1 : 0}&playsinline=1&controls=0&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   const p = { ready: false, frame: el("iframe", { title: v.headline, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true,
     referrerPolicy: "strict-origin-when-cross-origin", src }) };
   p.frame.onload = () => {
@@ -56,6 +57,13 @@ function load(v, auto) {
   players.set(v.id, p);
   $("player-frame").append(p.frame);  // never moved afterwards: moving an iframe loads it again
   return p;
+}
+// YouTube's own control bar is hidden, so the sound button is ours, below the video.
+let muted = false;
+function sound(off) {
+  muted = off;
+  if (current) tell(current, { event: "command", func: off ? "mute" : "unMute", args: [] });
+  $("player-sound").hidden = !off;
 }
 function show(v) {
   const next = queue[at + 1];
@@ -74,6 +82,7 @@ addEventListener("message", (e) => {
   const state = data.event === "onStateChange" ? data.info : data.info?.playerState;
   if (data.info?.duration > 0) current.length = data.info.duration;
   if (state === 1) {
+    if (!current.playing && muted) sound(true);
     current.playing = true;
     if (queue[at + 1]) load(queue[at + 1], false);
   }
@@ -94,8 +103,7 @@ function play(v, list) {
   $("player-next").disabled = at >= queue.length - 1;
   $("player").classList.toggle("short", Boolean(v.short));
   $("player-title").textContent = v.headline;
-  $("player-open").href = watch(v);
-  $("player-share").onclick = (e) => share(v.headline, page(v), e.target);
+  $("player-share").onclick = () => whatsapp(v.headline, page(v));
   show(v);
   if (!$("player").open) $("player").showModal();
 }
@@ -149,17 +157,16 @@ function explainer(v) {
   return el("article", { className: "explainer" }, head, clickable(shot, v), el("div", { className: "foot-row" }, tag, actions));
 }
 function newsList() {
-  // "top" is the most viewed of the week; "new" is by time and can be narrowed to a district.
+  // "latest" is everything by time, newest first; "top" is the most viewed of the week; "new" is one district's news.
   const top = lists.top || [];
-  if (!top.length) tab = "new";
-  $("news-tabs").hidden = !top.length;
+  $("news-tabs").querySelector('[data-tab="top"]').hidden = !top.length;
   $("places").hidden = tab !== "new";
   const featured = (lists.khabarmach || [])[0];  // already shown in the tall video above
   // a city: only its own news, today's first and then the earlier ones
   const older = (lists.cities || []).filter((v) => v.place === place);
   const own = [...new Map([...older, ...news.filter((v) => v.place === place)].map((v) => [v.id, v])).values()]
     .sort((a, b) => new Date(b.published) - new Date(a.published));
-  const list = tab === "top" ? top : (place ? own : news.filter((v) => v !== featured)).filter((v) => !apart.has(v.id));
+  const list = tab === "top" ? top : (tab === "latest" ? news : place ? own : news.filter((v) => v !== featured)).filter((v) => !apart.has(v.id));
   $("news-list").replaceChildren(...list.slice(0, 6).map((v) => tile(v, "card")));
   $("empty").hidden = Boolean(list.length);
 }
@@ -322,6 +329,7 @@ async function loadExtras() {
 /* ---------- Social ---------- */
 // Plain links with icons; nothing is loaded from those sites. The icon markup is fixed here, never data.
 const ICONS = {
+  ShareWhatsApp: '<path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.200z"/><path fill="#fff" d="M9 7.500c.4 0 .7 0 .9.500l.8 1.900-.8 1.100c.8 1.600 1.900 2.700 3.600 3.500l.9-1.100 2 .9c0 1.200-.9 2.100-2.100 2.100-3.300-.2-7.100-4-7.100-6.900 0-.9.8-2 1.800-2z"/>',
   Link: '<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1.200 1.200"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1.200-1.200"/></g>',
   YouTube: '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#b90526"/>',
   Facebook: '<path fill="currentColor" d="M14 22v-8h3l.5-3.5H14V8.4c0-1 .3-1.7 1.8-1.7h1.9V3.6c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.4h-3V14h3v8z"/>',
@@ -384,9 +392,9 @@ $("player").onkeydown = (e) => {
   if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
 };
-$("player-close").onclick = () => $("player").close();
 $("player").onclick = (e) => { if (e.target === $("player")) $("player").close(); };
-$("player").onclose = () => { $("player-frame").replaceChildren(); players.clear(); current = null; };  // stops the sound
+$("player-sound").onclick = () => sound(false);
+$("player").onclose = () => { sound(false); $("player-frame").replaceChildren(); players.clear(); current = null; };  // stops the sound
 const loaded = loadVideos();
 loadDigest();
 loadExtras();
@@ -407,7 +415,7 @@ async function openLinked(url) {
   const player = current;
   setTimeout(() => {
     if (player !== current || player.playing) return;
-    tell(player, { event: "command", func: "mute", args: [] });
+    sound(true);
     start(player);
   }, 3000);
 }

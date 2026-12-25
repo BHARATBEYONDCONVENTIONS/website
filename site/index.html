@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Bharat Beyond Conventions","alternateName":"BBC Rajasthan","slogan":"जनता की आवाज़। जनता का विश्वास।","inLanguage":"hi",
  "sameAs":["https://www.youtube.com/@bharatbeyondconventions","https://www.facebook.com/bharatbeyondconventions","https://www.instagram.com/bharatbeyondconventions/","https://x.com/BharatBeyondC","https://whatsapp.com/channel/0029VbAERqv3GJP3g2bdgI3N"]}
 </script>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=34">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/app/icon-bha-180.png">
 </head>
@@ -100,7 +100,7 @@
   <div class="wrap halves">
     <section class="block" id="news" aria-labelledby="nh">
       <div class="title"><h2 id="nh">टॉप न्यूज़</h2>
-        <div class="tabs" id="news-tabs" role="group" aria-label="खबरें चुनें"><button type="button" data-tab="top" aria-pressed="true">टॉप</button><button type="button" data-tab="new" aria-pressed="false">शहर</button></div>
+        <div class="tabs" id="news-tabs" role="group" aria-label="खबरें चुनें"><button type="button" data-tab="latest" aria-pressed="true">लेटेस्ट</button><button type="button" data-tab="top" aria-pressed="false">टॉप</button><button type="button" data-tab="new" aria-pressed="false">शहर</button></div>
         <span class="en" lang="en">Top News</span></div>
       <div class="places" id="places" aria-label="शहर चुनें" hidden></div>
       <div id="news-list" class="grid six news-row"></div>
@@ -183,7 +183,7 @@
   </div>
 </footer>
 
-<dialog id="player" aria-labelledby="player-title">
+<dialog id="player" closedby="any" aria-labelledby="player-title">
   <div class="steps">
     <button id="player-prev" type="button" aria-label="पिछला वीडियो" title="पिछला वीडियो">←</button>
     <button id="player-next" type="button" aria-label="अगला वीडियो" title="अगला वीडियो">→</button>
@@ -192,15 +192,14 @@
   <div class="player-info">
     <h3 id="player-title"></h3>
     <div class="player-actions">
-      <button id="player-share" class="btn" type="button">शेयर करें</button>
-      <a id="player-open" class="btn ghost" target="_blank" rel="noopener noreferrer">YouTube पर देखें</a>
-      <button id="player-close" class="btn ghost" type="button">बंद करें</button>
+      <button id="player-share" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.200z"/><path fill="#fff" d="M9 7.500c.4 0 .7 0 .9.500l.8 1.900-.8 1.100c.8 1.600 1.900 2.700 3.600 3.500l.9-1.100 2 .9c0 1.200-.9 2.100-2.100 2.100-3.300-.2-7.100-4-7.100-6.900 0-.9.8-2 1.800-2z"/></svg><span>शेयर करें</span></button>
+      <button id="player-sound" class="btn ghost" type="button" hidden>🔇 आवाज़ चालू करें</button>
     </div>
   </div>
 </dialog>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=20"></script>
 <script src="pwa.js?v=3"></script>
-<script src="reels.js?v=3"></script>
+<script src="reels.js?v=4"></script>
 <script src="appbar.js?v=3"></script>
 <script src="preview.js?v=3"></script>
 </body>

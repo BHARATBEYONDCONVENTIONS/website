@@ -90,8 +90,8 @@
     video.append(layer);
     const sound = el("button", { type: "button", className: "reel-sound" });
     sound.onclick = () => { muted = !muted; command(muted ? "mute" : "unMute"); mark(); };
-    const send = el("button", { type: "button", textContent: "शेयर करें" });
-    send.onclick = () => share(v.headline, page(v), send);
+    const send = el("button", { type: "button", className: "wa" }, icon("ShareWhatsApp"), "शेयर करें");
+    send.onclick = () => whatsapp(v.headline, page(v));
     return el("section", { className: "reel" }, video,
       el("div", { className: "reel-text" }, el("strong", { textContent: v.headline }), el("time", { dateTime: v.published, textContent: ago(v.published) }), sound, send));
   }
