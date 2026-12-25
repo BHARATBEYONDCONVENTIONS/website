@@ -2,6 +2,8 @@
 
 YouTube's public feed holds only the channel's newest 15, so earlier imports are kept for KEEP_DAYS.
 Playlists named in social.json (other programmes) are read from their public playlist page.
+A channel named under shortsFeeds also feeds its new Shorts into the list of the same name, from its public
+feed, for when the playlist page cannot be read or a Short has not been added to the playlist.
     python -m bbc_newsroom.publicsite.videos --site site
 """
 import argparse
@@ -82,7 +84,9 @@ def parse(feed: bytes) -> list:
             continue
         text = entry.findtext("m:group/m:description", default="", namespaces=NS)
         summary = " ".join(re.sub(r"(#|https?://)\S+", "", text.split("\n\n")[0]).split())
-        out.append({"id": ident, "published": published, "summary": summary[:220], **split_title(title)})
+        link = entry.find("a:link", NS)
+        short = {"short": True} if link is not None and "/shorts/" in link.get("href", "") else {}
+        out.append({"id": ident, "published": published, "summary": summary[:220], **short, **split_title(title)})
     return out
 
 
@@ -92,6 +96,19 @@ def merge(existing: list, fresh: list, now: datetime) -> list:
     limit = now - timedelta(days=KEEP_DAYS)
     recent = (v for v in keep.values() if datetime.fromisoformat(v["published"]) > limit)
     return sorted(recent, key=lambda v: datetime.fromisoformat(v["published"]), reverse=True)
+
+
+def shorts(channel: str, get=fetch) -> list:
+    """The Shorts among a channel's newest uploads, as playlist entries."""
+    return [{**v, "headline": " ".join(v["headline"].replace("*", "").split()), "summary": ""}
+            for v in parse(get(FEED + channel)) if v.get("short")]
+
+
+def add_shorts(listed: list, fresh: list, count: int) -> list:
+    """The list with the feed's Shorts in it, newest first; what the list already says about a video stays."""
+    out = {v["id"]: v for v in fresh}
+    out.update({v["id"]: v for v in listed})
+    return sorted(out.values(), key=lambda v: datetime.fromisoformat(v["published"]), reverse=True)[:count]
 
 
 def walk(node):
@@ -304,16 +321,25 @@ def frames(ident: str, folder: Path, get=fetch) -> list:
     return names
 
 
-def heads(channel: str, playlists: dict, get=fetch) -> list:
+def heads(channel: str, playlists: dict, get=fetch, feeds: dict | None = None) -> list:
     """The ids of the newest few uploads, listed or not."""
     newest = parse(get(FEED + channel))[:3]
+    for ident in (feeds or {}).values():
+        try:
+            newest += shorts(ident, get)[:3]
+        except (OSError, ValueError, ET.ParseError):
+            pass  # only a backup; the playlist below still says
     if "khabarmach" in playlists:
-        newest += parse_playlist(get(PLAYLIST + playlists["khabarmach"]))[:3]
+        try:
+            newest += parse_playlist(get(PLAYLIST + playlists["khabarmach"]))[:3]
+        except (OSError, ValueError):
+            if not feeds:
+                raise
     return [v["id"] for v in newest]
 
 
 def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playlists: dict | None = None,
-        popular: list | None = None, search: str | None = None) -> list:
+        popular: list | None = None, search: str | None = None, feeds: dict | None = None) -> list:
     """Each source that fails keeps what it had; returns the names of the ones that failed."""
     out, folder = site / "data" / "videos.json", site / "assets" / "thumbs"
     try:
@@ -325,7 +351,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     hidden = Restricted(get, data.get("restricted", []))
     # taken first, so an upload that arrives during this read still counts as new next time
     try:
-        seen = heads(channel, playlists or {}, get)
+        seen = heads(channel, playlists or {}, get, feeds)
     except (OSError, ValueError, ET.ParseError):
         seen = data.get("seen", [])
     try:
@@ -340,6 +366,12 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
             lists[name] = playlist(ident, lists.get(name, []), SHOW.get(name, 12), get, hidden)
         except (OSError, ValueError):
             failed.append(name)
+    for name, ident in (feeds or {}).items():
+        try:
+            fresh = [v for v in shorts(ident, get) if not hidden(v["id"])]
+            lists[name] = add_shorts(lists.get(name, []), fresh, SHOW.get(name, 12))
+        except (OSError, ValueError, ET.ParseError):
+            failed.append(name + " feed")
     if popular:
         try:
             explainers = {v["id"] for v in lists.get("goldybana", [])}
@@ -364,7 +396,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
             lists["top"] = top_news(news, lists.get("top", []) + videos + lists.get("khabarmach", []), moment, get, skip={i for ids in sections.values() for i in ids}, hidden=hidden)
         except (OSError, ValueError):
             failed.append("top")
-    if len(failed) == 1 + len(playlists or {}) + bool(popular) + bool(news):
+    if sum(not n.endswith(" feed") for n in failed) == 1 + len(playlists or {}) + bool(popular) + bool(news):
         raise ValueError("nothing could be read")
     if search:
         current = [v for v in videos if not v.get("programme")] + lists.get("khabarmach", [])
@@ -388,14 +420,15 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     return failed
 
 
-def nothing_new(site: Path, channel: str, playlists: dict, get=fetch, now: datetime | None = None) -> bool:
+def nothing_new(site: Path, channel: str, playlists: dict, get=fetch, now: datetime | None = None,
+                feeds: dict | None = None) -> bool:
     """A quick look, so that the site can be checked often: the newest uploads are already on it."""
     try:
         data = json.loads((site / "data" / "videos.json").read_text(encoding="utf-8"))
         if (now or datetime.now(timezone.utc)) - datetime.fromisoformat(data["updated"]) > timedelta(minutes=25):
             return False  # due for the full read anyway: view counts and removed videos
         known = {v["id"] for group in [data["videos"], *data["lists"].values()] for v in group} | set(data.get("restricted", [])) | set(data.get("seen", []))
-        newest = heads(channel, playlists, get)
+        newest = heads(channel, playlists, get, feeds)
         return bool(newest) and all(ident in known for ident in newest)
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
         return False
@@ -408,11 +441,11 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     site = Path(args.site)
     config = json.loads((site / "data" / "social.json").read_text(encoding="utf-8"))
-    if args.if_new and nothing_new(site, config["youtube"]["channelId"], config.get("playlists") or {}):
+    if args.if_new and nothing_new(site, config["youtube"]["channelId"], config.get("playlists") or {}, feeds=config.get("shortsFeeds")):
         print("No new upload.")
         return 0
     try:
-        failed = run(site, config["youtube"]["channelId"], playlists=config.get("playlists"), popular=config.get("popular"), search=config.get("citySearch"))
+        failed = run(site, config["youtube"]["channelId"], playlists=config.get("playlists"), popular=config.get("popular"), search=config.get("citySearch"), feeds=config.get("shortsFeeds"))
     except (OSError, ValueError) as error:
         print(f"Nothing read, site left as it was: {type(error).__name__}", file=sys.stderr)
         return 1
