@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Bharat Beyond Conventions","alternateName":"BBC Rajasthan","slogan":"जनता की आवाज़। जनता का विश्वास।","inLanguage":"hi",
  "sameAs":["https://www.youtube.com/@bharatbeyondconventions","https://www.facebook.com/bharatbeyondconventions","https://www.instagram.com/bharatbeyondconventions/","https://x.com/BharatBeyondC","https://whatsapp.com/channel/0029VbAERqv3GJP3g2bdgI3N"]}
 </script>
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/app/icon-bha-180.png">
 </head>
@@ -82,9 +82,13 @@
         <div class="title"><h2 id="lt">खोज के नतीजे</h2><p id="meta" class="muted" role="status"></p></div>
         <div id="grid" class="grid"></div>
       </section>
-      <section class="block" id="goldybana" hidden aria-labelledby="gb">
-        <div class="title"><h2 id="gb">गोल्डीबना एक्सप्लेनर</h2><a class="more" href="#explainers">सभी देखें →</a><span class="en" lang="en">Goldybana Explainers</span></div>
-        <div id="lead"></div>
+      <section class="block" id="news" aria-labelledby="nh">
+        <div class="title"><h2 id="nh">टॉप न्यूज़</h2>
+          <div class="tabs" id="news-tabs" role="group" aria-label="खबरें चुनें"><button type="button" data-tab="latest" aria-pressed="true">लेटेस्ट</button><button type="button" data-tab="top" aria-pressed="false">टॉप</button><button type="button" data-tab="new" aria-pressed="false">शहर</button></div>
+          <span class="en" lang="en">Top News</span></div>
+        <div class="places" id="places" aria-label="शहर चुनें" hidden></div>
+        <div id="news-list" class="grid six news-row"></div>
+        <p id="empty" class="muted" hidden>अभी कोई खबर नहीं है।</p>
       </section>
     </div>
 
@@ -98,13 +102,9 @@
   </div>
 
   <div class="wrap halves">
-    <section class="block" id="news" aria-labelledby="nh">
-      <div class="title"><h2 id="nh">टॉप न्यूज़</h2>
-        <div class="tabs" id="news-tabs" role="group" aria-label="खबरें चुनें"><button type="button" data-tab="latest" aria-pressed="true">लेटेस्ट</button><button type="button" data-tab="top" aria-pressed="false">टॉप</button><button type="button" data-tab="new" aria-pressed="false">शहर</button></div>
-        <span class="en" lang="en">Top News</span></div>
-      <div class="places" id="places" aria-label="शहर चुनें" hidden></div>
-      <div id="news-list" class="grid six news-row"></div>
-      <p id="empty" class="muted" hidden>अभी कोई खबर नहीं है।</p>
+    <section class="block" id="goldybana" hidden aria-labelledby="gb">
+      <div class="title"><h2 id="gb">गोल्डीबना एक्सप्लेनर</h2><a class="more" href="#explainers">सभी देखें →</a><span class="en" lang="en">Goldybana Explainers</span></div>
+      <div id="lead"></div>
     </section>
 
     <section class="block" id="popular" hidden aria-labelledby="pp">

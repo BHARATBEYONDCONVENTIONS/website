@@ -281,6 +281,8 @@ body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display
 #popular{background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 #ground{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
 #rajdhani{background:color-mix(in srgb,#4a6fa5 10%,var(--card))}
+.p-top #news{margin-top:24px}  /* level with the video box beside it */
+.halves #goldybana{margin-top:34px;padding-top:0}
 @media (max-width:560px){#news,#popular,#ground,#rajdhani{padding:16px 12px 18px}#ground,#rajdhani{width:calc(100% - 24px)}}
 #deep-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .deep #deep-grid .card strong{font-size:1rem}

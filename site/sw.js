@@ -1,7 +1,7 @@
 // Offline support for the installed app. News must be fresh, so the network comes first
 // and the saved copy is used only when there is no connection. Other sites are never touched.
-const CACHE = "bbc-v44";
-const SHELL = ["./", "style.css?v=35", "app.js?v=21", "pwa.js?v=3", "appbar.js?v=3", "reels.js?v=4", "preview.js?v=3", "manifest.webmanifest", "assets/logo-horizontal-light.svg",
+const CACHE = "bbc-v45";
+const SHELL = ["./", "style.css?v=36", "app.js?v=21", "pwa.js?v=3", "appbar.js?v=3", "reels.js?v=4", "preview.js?v=3", "manifest.webmanifest", "assets/logo-horizontal-light.svg",
   "assets/icon.svg", "assets/fonts/Mukta-ExtraBold.ttf", "data/videos.json", "data/social.json", "data/extras.json", "data/digest.json"];
 
 self.addEventListener("install", (e) => {
