@@ -192,7 +192,8 @@ function inbox() {
     }));
     localStorage.setItem("seen", String(Date.now()));
     $("bell-count").hidden = true;
-    $("inbox").showModal();
+    if (matchMedia("(max-width:920px)").matches) $("inbox").show();
+    else $("inbox").showModal();
   };
   $("inbox-close").onclick = () => $("inbox").close();
 }

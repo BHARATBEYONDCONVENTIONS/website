@@ -5,6 +5,7 @@
   const close = el("button", { type: "button", className: "reels-close", textContent: "✕", ariaLabel: "Close" });
   const box = el("dialog", { className: "reels" }, feed, close);
   box.setAttribute("aria-label", "News updates");
+  box.setAttribute("closedby", "closerequest");  // the phone's Back button closes it
   document.body.append(box);
 
   let clips = [], frame = null, at = -1, playing = false, muted = false, watch = null, done = null, last = 0, length = 0;

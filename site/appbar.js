@@ -12,6 +12,7 @@
   const body = el("ul");
   sheet.setAttribute("aria-labelledby", "sheet-title");
   sheet.append(el("div", { className: "inbox-head" }, title, close), body);
+  sheet.setAttribute("closedby", "closerequest");  // the phone's Back button closes it
   close.onclick = () => sheet.close();
 
   const row = (text, note, act) => {
@@ -61,7 +62,7 @@
     Settings: '<path fill-rule="evenodd" d="M10 2h4l.5 2.6 2 .8 2.2-1.5 2.8 2.8-1.500 2.200.8 2 2.600.5v4l-2.600.5-.8 2 1.500 2.200-2.800 2.800-2.200-1.500-2 .8-.5 2.600h-4l-.5-2.600-2-.8-2.200 1.500-2.800-2.800 1.500-2.200-.8-2-2.600-.5v-4l2.600-.5.8-2-1.500-2.200 2.800-2.800 2.200 1.500 2-.8zm2 6.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/>',
   };
   const home = () => {
-    if (document.querySelector(".sheet[open], .reels[open]")) return;
+    if (document.querySelector(".sheet[open], .reels[open], #inbox[open]")) return;
     [...bar.children].forEach((x, i) => (i ? x.removeAttribute("aria-current") : x.setAttribute("aria-current", "page")));
   };
   const bar = el("nav", { className: "appbar", ariaLabel: "App menu" });
@@ -74,6 +75,7 @@
     const b = el("button", { type: "button" }, el("i", {}, svg), el("span", { textContent: name }));
     b.onclick = () => {
       if (name !== "Updates") closeReels();
+      $("inbox").close();
       [...bar.children].forEach((x) => x.removeAttribute("aria-current"));
       b.setAttribute("aria-current", "page");
       act();
@@ -82,6 +84,6 @@
   });
   bar.firstChild.setAttribute("aria-current", "page");
   sheet.onclose = home;
-  addEventListener("keydown", (e) => { if (e.key === "Escape") { sheet.close(); closeReels(); } });
+  $("inbox").addEventListener("close", home);
   document.body.append(sheet, bar);
 })();
