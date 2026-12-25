@@ -301,6 +301,10 @@ dialog.short .frame{max-height:62vh}
 #player .player-actions{margin-top:6px;flex-wrap:nowrap}
 #player .btn{padding:2px 11px;font-size:.78rem}
 #player .btn[hidden]{display:none}
+#player-bar{display:flex;align-items:center;gap:8px;padding:4px 10px 0;background:var(--card)}
+#player-bar[hidden]{display:none}
+#player-seek{flex:1;min-width:0;height:22px;margin:0;accent-color:#e00;cursor:pointer}
+#player-clock{flex:none;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
 #player-share{display:inline-flex;align-items:center;gap:6px}
 #player-share svg{width:1.15em;height:1.15em;flex:none}
 #player-share{margin-left:auto}

@@ -58,6 +58,25 @@ function load(v, auto) {
   $("player-frame").append(p.frame);  // never moved afterwards: moving an iframe loads it again
   return p;
 }
+// Long videos get our own progress bar below the video, as YouTube's is hidden. Tap or drag it to move.
+const LONG = 300;  // seconds
+let seeking = false;
+const clock = (s) => (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + String(Math.floor(s / 60) % 60).padStart(s >= 3600 ? 2 : 1, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function progress(at = current?.last || 0) {
+  const length = current?.length || 0;
+  $("player-bar").hidden = !(length > LONG);
+  if (!(length > LONG)) return;
+  if (!seeking) $("player-seek").value = Math.round((at / length) * 1000);
+  $("player-clock").textContent = `${clock(at)} / ${clock(length)}`;
+}
+const sought = () => ($("player-seek").value / 1000) * current.length;
+$("player-seek").oninput = () => { seeking = true; progress(sought()); };
+$("player-seek").onchange = () => {
+  current.last = sought();
+  tell(current, { event: "command", func: "seekTo", args: [current.last, true] });
+  seeking = false;
+  progress();
+};
 // YouTube's own control bar is hidden, so the sound button is ours, below the video.
 let muted = false;
 function sound(off) {
@@ -73,6 +92,8 @@ function show(v) {
   current.over = current.playing = false;
   current.last = 0;
   players.forEach((p) => p.frame.classList.toggle("on", p === current));
+  seeking = false;
+  progress(0);
   if (loaded && current.ready) start(current);
 }
 addEventListener("message", (e) => {
@@ -93,6 +114,7 @@ addEventListener("message", (e) => {
     over ||= (current.length && t >= current.length - 0.4) || (v_short() && current.last > 3 && t < 1);
     current.last = t;
   }
+  progress();
   if (over && current.playing && !current.over) { current.over = true; step(1); }
 });
 const v_short = () => Boolean(queue[at]?.short);
@@ -389,6 +411,7 @@ $("today").textContent = new Date().toLocaleDateString("hi-IN", { weekday: "long
 $("player-prev").onclick = () => step(-1);
 $("player-next").onclick = () => step(1);
 $("player").onkeydown = (e) => {
+  if (e.target === $("player-seek")) return;  // the arrows move within the video there
   if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
 };
