@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:46:56+00:00",
+ "updated": "2026-12-25T09:54:23+00:00",
  "videos": [
   {
    "id": "-IidMyVwehA",
@@ -8,7 +8,12 @@
    "place": null,
    "headline": "New Year आते ही सब कुछ महंगा क्यों हो जाता है? जानिए Holiday Business और Dynamic Pricing का पूरा खेल",
    "programme": null,
-   "thumb": "-IidMyVwehA.jpg"
+   "thumb": "-IidMyVwehA.jpg",
+   "frames": [
+    "-IidMyVwehA-1.jpg",
+    "-IidMyVwehA-2.jpg",
+    "-IidMyVwehA-3.jpg"
+   ]
   },
   {
    "id": "RxiF3EmPCI0",
@@ -17,7 +22,12 @@
    "place": null,
    "headline": "क्या इंसाफ मिलने में पूरी जिंदगी लग सकती है? अदालतों में लंबित मामलों का सच",
    "programme": "The Deep Dive",
-   "thumb": "RxiF3EmPCI0.jpg"
+   "thumb": "RxiF3EmPCI0.jpg",
+   "frames": [
+    "RxiF3EmPCI0-1.jpg",
+    "RxiF3EmPCI0-2.jpg",
+    "RxiF3EmPCI0-3.jpg"
+   ]
   },
   {
    "id": "ODcwwLnw72Y",
@@ -26,7 +36,12 @@
    "place": "जयपुर",
    "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
    "programme": null,
-   "thumb": "ODcwwLnw72Y.jpg"
+   "thumb": "ODcwwLnw72Y.jpg",
+   "frames": [
+    "ODcwwLnw72Y-1.jpg",
+    "ODcwwLnw72Y-2.jpg",
+    "ODcwwLnw72Y-3.jpg"
+   ]
   },
   {
    "id": "D7qxWz0aFjs",
@@ -35,7 +50,12 @@
    "place": null,
    "headline": "Free Solar Electricity कितनी Free है? 300 यूनिट, सब्सिडी और Zero Bill का सच",
    "programme": "The Deep Dive",
-   "thumb": "D7qxWz0aFjs.jpg"
+   "thumb": "D7qxWz0aFjs.jpg",
+   "frames": [
+    "D7qxWz0aFjs-1.jpg",
+    "D7qxWz0aFjs-2.jpg",
+    "D7qxWz0aFjs-3.jpg"
+   ]
   },
   {
    "id": "yoXZ76DPWA0",
@@ -44,7 +64,12 @@
    "place": "डूंगरपुर",
    "headline": "विप्र फाउंडेशन का रक्तदान शिविर, 65 यूनिट रक्तदान और 200 ने लिया संकल्प",
    "programme": null,
-   "thumb": "yoXZ76DPWA0.jpg"
+   "thumb": "yoXZ76DPWA0.jpg",
+   "frames": [
+    "yoXZ76DPWA0-1.jpg",
+    "yoXZ76DPWA0-2.jpg",
+    "yoXZ76DPWA0-3.jpg"
+   ]
   },
   {
    "id": "zARpJ4x6eNA",
@@ -53,7 +78,12 @@
    "place": "कुशलगढ़",
    "headline": "काजलपाड़ा में दिनदहाड़े चोरी, एक किलो चांदी और 10 हजार रुपए नकद पार",
    "programme": null,
-   "thumb": "zARpJ4x6eNA.jpg"
+   "thumb": "zARpJ4x6eNA.jpg",
+   "frames": [
+    "zARpJ4x6eNA-1.jpg",
+    "zARpJ4x6eNA-2.jpg",
+    "zARpJ4x6eNA-3.jpg"
+   ]
   },
   {
    "id": "qVJX3yk3lqM",
@@ -62,7 +92,12 @@
    "place": "प्रतापगढ़",
    "headline": "नवनिर्वाचित सरपंच दलपत मीणा का अभिनंदन, ग्रामीणों ने जताई विकास की उम्मीद",
    "programme": null,
-   "thumb": "qVJX3yk3lqM.jpg"
+   "thumb": "qVJX3yk3lqM.jpg",
+   "frames": [
+    "qVJX3yk3lqM-1.jpg",
+    "qVJX3yk3lqM-2.jpg",
+    "qVJX3yk3lqM-3.jpg"
+   ]
   },
   {
    "id": "iIkGvsJIDNQ",
@@ -71,7 +106,12 @@
    "place": "भीलवाड़ा",
    "headline": "आसींद क्षेत्र में छाया घना कोहरा, नेशनल हाईवे पर कई वाहन भिड़े",
    "programme": null,
-   "thumb": "iIkGvsJIDNQ.jpg"
+   "thumb": "iIkGvsJIDNQ.jpg",
+   "frames": [
+    "iIkGvsJIDNQ-1.jpg",
+    "iIkGvsJIDNQ-2.jpg",
+    "iIkGvsJIDNQ-3.jpg"
+   ]
   },
   {
    "id": "hLkwd6l8j1o",
@@ -80,7 +120,12 @@
    "place": "बांसवाड़ा",
    "headline": "गनोड़ा और भुवासा में मनाया पेसा दिवस, ग्रामीणों को बताए ग्राम सभा के अधिकार",
    "programme": null,
-   "thumb": "hLkwd6l8j1o.jpg"
+   "thumb": "hLkwd6l8j1o.jpg",
+   "frames": [
+    "hLkwd6l8j1o-1.jpg",
+    "hLkwd6l8j1o-2.jpg",
+    "hLkwd6l8j1o-3.jpg"
+   ]
   },
   {
    "id": "ZuSpj199GU4",
@@ -89,7 +134,12 @@
    "place": "राजस्थान",
    "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
    "programme": null,
-   "thumb": "ZuSpj199GU4.jpg"
+   "thumb": "ZuSpj199GU4.jpg",
+   "frames": [
+    "ZuSpj199GU4-1.jpg",
+    "ZuSpj199GU4-2.jpg",
+    "ZuSpj199GU4-3.jpg"
+   ]
   },
   {
    "id": "BdorkDcH1uQ",
@@ -98,7 +148,12 @@
    "place": "जालोर",
    "headline": "उम्मेदाबाद में सफाई अभियान का शुभारंभ, ग्रामीणों से स्वच्छता बनाए रखने की अपील",
    "programme": null,
-   "thumb": "BdorkDcH1uQ.jpg"
+   "thumb": "BdorkDcH1uQ.jpg",
+   "frames": [
+    "BdorkDcH1uQ-1.jpg",
+    "BdorkDcH1uQ-2.jpg",
+    "BdorkDcH1uQ-3.jpg"
+   ]
   },
   {
    "id": "I1mA_7ZAM2Y",
@@ -107,7 +162,12 @@
    "place": "चूरू",
    "headline": "हाईकोर्ट के आदेश पर हटाया अतिक्रमण, आठ किलोमीटर तक चलेगा अभियान",
    "programme": null,
-   "thumb": "I1mA_7ZAM2Y.jpg"
+   "thumb": "I1mA_7ZAM2Y.jpg",
+   "frames": [
+    "I1mA_7ZAM2Y-1.jpg",
+    "I1mA_7ZAM2Y-2.jpg",
+    "I1mA_7ZAM2Y-3.jpg"
+   ]
   },
   {
    "id": "7eYgVpKRlOU",
@@ -116,7 +176,12 @@
    "place": "बांसवाड़ा",
    "headline": "न्यू लुक स्कूल में प्ले फेस्ट आयोजित, विद्यार्थियों ने दिखाई खेल और नृत्य प्रतिभा",
    "programme": null,
-   "thumb": "7eYgVpKRlOU.jpg"
+   "thumb": "7eYgVpKRlOU.jpg",
+   "frames": [
+    "7eYgVpKRlOU-1.jpg",
+    "7eYgVpKRlOU-2.jpg",
+    "7eYgVpKRlOU-3.jpg"
+   ]
   },
   {
    "id": "-8Rc_p_KlTM",
@@ -125,7 +190,12 @@
    "place": "उदयपुर",
    "headline": "सूरजपोल में नगर निगम की कार्रवाई, मकबरा कब्रिस्तान परिसर की दुकानें सीज",
    "programme": null,
-   "thumb": "-8Rc_p_KlTM.jpg"
+   "thumb": "-8Rc_p_KlTM.jpg",
+   "frames": [
+    "-8Rc_p_KlTM-1.jpg",
+    "-8Rc_p_KlTM-2.jpg",
+    "-8Rc_p_KlTM-3.jpg"
+   ]
   },
   {
    "id": "onqa-tnAX-Q",
@@ -134,7 +204,12 @@
    "place": "बांसवाड़ा",
    "headline": "कोविड स्वास्थ्य सहायकों का सांकेतिक धरना, नर्सिंग भर्ती में अनियमितताओं के आरोप",
    "programme": null,
-   "thumb": "onqa-tnAX-Q.jpg"
+   "thumb": "onqa-tnAX-Q.jpg",
+   "frames": [
+    "onqa-tnAX-Q-1.jpg",
+    "onqa-tnAX-Q-2.jpg",
+    "onqa-tnAX-Q-3.jpg"
+   ]
   },
   {
    "id": "nuz4JJjd9rk",
@@ -143,7 +218,12 @@
    "place": "दाहोद",
    "headline": "झालोद में रबी कृषि महोत्सव 2026 का आयोजन, किसानों को प्राकृतिक खेती अपनाने",
    "programme": null,
-   "thumb": "nuz4JJjd9rk.jpg"
+   "thumb": "nuz4JJjd9rk.jpg",
+   "frames": [
+    "nuz4JJjd9rk-1.jpg",
+    "nuz4JJjd9rk-2.jpg",
+    "nuz4JJjd9rk-3.jpg"
+   ]
   }
  ],
  "lists": {
@@ -156,7 +236,12 @@
     "published": "2026-12-13T01:10:41-08:00",
     "place": null,
     "summary": "",
-    "thumb": "cGCW7cUB2kg.jpg"
+    "thumb": "cGCW7cUB2kg.jpg",
+    "frames": [
+     "cGCW7cUB2kg-1.jpg",
+     "cGCW7cUB2kg-2.jpg",
+     "cGCW7cUB2kg-3.jpg"
+    ]
    },
    {
     "id": "hrKRvoHC97w",
@@ -166,7 +251,12 @@
     "published": "2026-12-10T03:40:23-08:00",
     "place": null,
     "summary": "",
-    "thumb": "hrKRvoHC97w.jpg"
+    "thumb": "hrKRvoHC97w.jpg",
+    "frames": [
+     "hrKRvoHC97w-1.jpg",
+     "hrKRvoHC97w-2.jpg",
+     "hrKRvoHC97w-3.jpg"
+    ]
    },
    {
     "id": "kpASWIPaREc",
@@ -176,7 +266,12 @@
     "published": "2026-12-05T00:37:53-08:00",
     "place": null,
     "summary": "",
-    "thumb": "kpASWIPaREc.jpg"
+    "thumb": "kpASWIPaREc.jpg",
+    "frames": [
+     "kpASWIPaREc-1.jpg",
+     "kpASWIPaREc-2.jpg",
+     "kpASWIPaREc-3.jpg"
+    ]
    },
    {
     "id": "4ecuJJbty_M",
@@ -186,7 +281,12 @@
     "published": "2026-12-03T00:55:00-08:00",
     "place": null,
     "summary": "",
-    "thumb": "4ecuJJbty_M.jpg"
+    "thumb": "4ecuJJbty_M.jpg",
+    "frames": [
+     "4ecuJJbty_M-1.jpg",
+     "4ecuJJbty_M-2.jpg",
+     "4ecuJJbty_M-3.jpg"
+    ]
    },
    {
     "id": "JtoQJK9kfmk",
@@ -196,7 +296,12 @@
     "published": "2026-12-02T01:57:36-08:00",
     "place": null,
     "summary": "",
-    "thumb": "JtoQJK9kfmk.jpg"
+    "thumb": "JtoQJK9kfmk.jpg",
+    "frames": [
+     "JtoQJK9kfmk-1.jpg",
+     "JtoQJK9kfmk-2.jpg",
+     "JtoQJK9kfmk-3.jpg"
+    ]
    },
    {
     "id": "wrvAl8P_WJY",
@@ -206,7 +311,12 @@
     "published": "2026-11-29T22:38:19-08:00",
     "place": null,
     "summary": "",
-    "thumb": "wrvAl8P_WJY.jpg"
+    "thumb": "wrvAl8P_WJY.jpg",
+    "frames": [
+     "wrvAl8P_WJY-1.jpg",
+     "wrvAl8P_WJY-2.jpg",
+     "wrvAl8P_WJY-3.jpg"
+    ]
    },
    {
     "id": "HhVbvo15fK4",
@@ -216,7 +326,12 @@
     "published": "2026-11-24T21:19:45-08:00",
     "place": null,
     "summary": "",
-    "thumb": "HhVbvo15fK4.jpg"
+    "thumb": "HhVbvo15fK4.jpg",
+    "frames": [
+     "HhVbvo15fK4-1.jpg",
+     "HhVbvo15fK4-2.jpg",
+     "HhVbvo15fK4-3.jpg"
+    ]
    }
   ],
   "khabarmach": [
@@ -227,7 +342,12 @@
     "published": "2026-12-25T00:44:59-08:00",
     "place": null,
     "summary": "",
-    "thumb": "-wXmz41Oy04.jpg"
+    "thumb": "-wXmz41Oy04.jpg",
+    "frames": [
+     "-wXmz41Oy04-1.jpg",
+     "-wXmz41Oy04-2.jpg",
+     "-wXmz41Oy04-3.jpg"
+    ]
    },
    {
     "id": "aDscW_PHkVo",
@@ -236,7 +356,12 @@
     "published": "2026-12-25T00:23:38-08:00",
     "place": null,
     "summary": "",
-    "thumb": "aDscW_PHkVo.jpg"
+    "thumb": "aDscW_PHkVo.jpg",
+    "frames": [
+     "aDscW_PHkVo-1.jpg",
+     "aDscW_PHkVo-2.jpg",
+     "aDscW_PHkVo-3.jpg"
+    ]
    },
    {
     "id": "q6wTAFrb8y8",
@@ -245,7 +370,12 @@
     "published": "2026-12-25T00:23:32-08:00",
     "place": null,
     "summary": "",
-    "thumb": "q6wTAFrb8y8.jpg"
+    "thumb": "q6wTAFrb8y8.jpg",
+    "frames": [
+     "q6wTAFrb8y8-1.jpg",
+     "q6wTAFrb8y8-2.jpg",
+     "q6wTAFrb8y8-3.jpg"
+    ]
    },
    {
     "id": "0VOfKAHXHeY",
@@ -254,7 +384,12 @@
     "published": "2026-12-25T00:14:02-08:00",
     "place": null,
     "summary": "",
-    "thumb": "0VOfKAHXHeY.jpg"
+    "thumb": "0VOfKAHXHeY.jpg",
+    "frames": [
+     "0VOfKAHXHeY-1.jpg",
+     "0VOfKAHXHeY-2.jpg",
+     "0VOfKAHXHeY-3.jpg"
+    ]
    },
    {
     "id": "G_qLq0shd0I",
@@ -263,7 +398,12 @@
     "published": "2026-12-25T00:14:00-08:00",
     "place": null,
     "summary": "",
-    "thumb": "G_qLq0shd0I.jpg"
+    "thumb": "G_qLq0shd0I.jpg",
+    "frames": [
+     "G_qLq0shd0I-1.jpg",
+     "G_qLq0shd0I-2.jpg",
+     "G_qLq0shd0I-3.jpg"
+    ]
    },
    {
     "id": "eooBFvRmI_U",
@@ -272,7 +412,12 @@
     "published": "2026-12-24T06:21:39-08:00",
     "place": null,
     "summary": "",
-    "thumb": "eooBFvRmI_U.jpg"
+    "thumb": "eooBFvRmI_U.jpg",
+    "frames": [
+     "eooBFvRmI_U-1.jpg",
+     "eooBFvRmI_U-2.jpg",
+     "eooBFvRmI_U-3.jpg"
+    ]
    },
    {
     "id": "YNCGFxKcKcE",
@@ -281,7 +426,12 @@
     "published": "2026-12-24T06:11:56-08:00",
     "place": null,
     "summary": "",
-    "thumb": "YNCGFxKcKcE.jpg"
+    "thumb": "YNCGFxKcKcE.jpg",
+    "frames": [
+     "YNCGFxKcKcE-1.jpg",
+     "YNCGFxKcKcE-2.jpg",
+     "YNCGFxKcKcE-3.jpg"
+    ]
    },
    {
     "id": "hGn9OD9X9go",
@@ -290,7 +440,12 @@
     "published": "2026-12-24T05:58:02-08:00",
     "place": null,
     "summary": "",
-    "thumb": "hGn9OD9X9go.jpg"
+    "thumb": "hGn9OD9X9go.jpg",
+    "frames": [
+     "hGn9OD9X9go-1.jpg",
+     "hGn9OD9X9go-2.jpg",
+     "hGn9OD9X9go-3.jpg"
+    ]
    },
    {
     "id": "cbObBsgphyI",
@@ -299,7 +454,12 @@
     "published": "2026-12-24T04:57:44-08:00",
     "place": null,
     "summary": "",
-    "thumb": "cbObBsgphyI.jpg"
+    "thumb": "cbObBsgphyI.jpg",
+    "frames": [
+     "cbObBsgphyI-1.jpg",
+     "cbObBsgphyI-2.jpg",
+     "cbObBsgphyI-3.jpg"
+    ]
    },
    {
     "id": "xzH_qsYng80",
@@ -308,7 +468,12 @@
     "published": "2026-12-24T04:52:20-08:00",
     "place": null,
     "summary": "",
-    "thumb": "xzH_qsYng80.jpg"
+    "thumb": "xzH_qsYng80.jpg",
+    "frames": [
+     "xzH_qsYng80-1.jpg",
+     "xzH_qsYng80-2.jpg",
+     "xzH_qsYng80-3.jpg"
+    ]
    },
    {
     "id": "FawMD2ECKQ8",
@@ -317,7 +482,12 @@
     "published": "2026-12-24T04:40:06-08:00",
     "place": null,
     "summary": "",
-    "thumb": "FawMD2ECKQ8.jpg"
+    "thumb": "FawMD2ECKQ8.jpg",
+    "frames": [
+     "FawMD2ECKQ8-1.jpg",
+     "FawMD2ECKQ8-2.jpg",
+     "FawMD2ECKQ8-3.jpg"
+    ]
    },
    {
     "id": "ed6HSprNIM8",
@@ -326,7 +496,12 @@
     "published": "2026-12-24T04:39:59-08:00",
     "place": null,
     "summary": "",
-    "thumb": "ed6HSprNIM8.jpg"
+    "thumb": "ed6HSprNIM8.jpg",
+    "frames": [
+     "ed6HSprNIM8-1.jpg",
+     "ed6HSprNIM8-2.jpg",
+     "ed6HSprNIM8-3.jpg"
+    ]
    }
   ],
   "popular": [
@@ -337,7 +512,12 @@
     "views": 43000,
     "place": null,
     "summary": "",
-    "thumb": "4ecuJJbty_M.jpg"
+    "thumb": "4ecuJJbty_M.jpg",
+    "frames": [
+     "4ecuJJbty_M-1.jpg",
+     "4ecuJJbty_M-2.jpg",
+     "4ecuJJbty_M-3.jpg"
+    ]
    },
    {
     "id": "VSJ67PgazQ8",
@@ -346,7 +526,12 @@
     "views": 16000,
     "place": null,
     "summary": "",
-    "thumb": "VSJ67PgazQ8.jpg"
+    "thumb": "VSJ67PgazQ8.jpg",
+    "frames": [
+     "VSJ67PgazQ8-1.jpg",
+     "VSJ67PgazQ8-2.jpg",
+     "VSJ67PgazQ8-3.jpg"
+    ]
    },
    {
     "id": "BuJkQcW_5NM",
@@ -355,7 +540,12 @@
     "views": 14000,
     "place": null,
     "summary": "",
-    "thumb": "BuJkQcW_5NM.jpg"
+    "thumb": "BuJkQcW_5NM.jpg",
+    "frames": [
+     "BuJkQcW_5NM-1.jpg",
+     "BuJkQcW_5NM-2.jpg",
+     "BuJkQcW_5NM-3.jpg"
+    ]
    },
    {
     "id": "8UFmllFG2YM",
@@ -364,7 +554,12 @@
     "views": 13000,
     "place": null,
     "summary": "",
-    "thumb": "8UFmllFG2YM.jpg"
+    "thumb": "8UFmllFG2YM.jpg",
+    "frames": [
+     "8UFmllFG2YM-1.jpg",
+     "8UFmllFG2YM-2.jpg",
+     "8UFmllFG2YM-3.jpg"
+    ]
    },
    {
     "id": "kpASWIPaREc",
@@ -373,7 +568,12 @@
     "views": 12000,
     "place": null,
     "summary": "",
-    "thumb": "kpASWIPaREc.jpg"
+    "thumb": "kpASWIPaREc.jpg",
+    "frames": [
+     "kpASWIPaREc-1.jpg",
+     "kpASWIPaREc-2.jpg",
+     "kpASWIPaREc-3.jpg"
+    ]
    },
    {
     "id": "KrKCoafhizU",
@@ -382,7 +582,12 @@
     "views": 2800,
     "place": null,
     "summary": "",
-    "thumb": "KrKCoafhizU.jpg"
+    "thumb": "KrKCoafhizU.jpg",
+    "frames": [
+     "KrKCoafhizU-1.jpg",
+     "KrKCoafhizU-2.jpg",
+     "KrKCoafhizU-3.jpg"
+    ]
    },
    {
     "id": "wrvAl8P_WJY",
@@ -391,7 +596,12 @@
     "views": 2500,
     "place": null,
     "summary": "",
-    "thumb": "wrvAl8P_WJY.jpg"
+    "thumb": "wrvAl8P_WJY.jpg",
+    "frames": [
+     "wrvAl8P_WJY-1.jpg",
+     "wrvAl8P_WJY-2.jpg",
+     "wrvAl8P_WJY-3.jpg"
+    ]
    },
    {
     "id": "HhVbvo15fK4",
@@ -400,7 +610,12 @@
     "views": 1600,
     "place": null,
     "summary": "",
-    "thumb": "HhVbvo15fK4.jpg"
+    "thumb": "HhVbvo15fK4.jpg",
+    "frames": [
+     "HhVbvo15fK4-1.jpg",
+     "HhVbvo15fK4-2.jpg",
+     "HhVbvo15fK4-3.jpg"
+    ]
    }
   ],
   "top": [
@@ -412,37 +627,57 @@
     "published": "2026-12-23T03:46:02-08:00",
     "place": "राजस्थान",
     "summary": "",
-    "thumb": "886impZj4AU.jpg"
+    "thumb": "886impZj4AU.jpg",
+    "frames": [
+     "886impZj4AU-1.jpg",
+     "886impZj4AU-2.jpg",
+     "886impZj4AU-3.jpg"
+    ]
    },
    {
     "id": "rEuh0OehCUQ",
     "headline": "रविंद्र सिंह भाटी का मेवाड़-वागड़ दौरा प्रस्तावित, EWS को लेकर करेंगे जनसभाएं",
     "short": false,
-    "views": 825,
+    "views": 827,
     "published": "2026-12-23T05:00:33-08:00",
     "place": "प्रतापगढ़",
     "summary": "",
-    "thumb": "rEuh0OehCUQ.jpg"
+    "thumb": "rEuh0OehCUQ.jpg",
+    "frames": [
+     "rEuh0OehCUQ-1.jpg",
+     "rEuh0OehCUQ-2.jpg",
+     "rEuh0OehCUQ-3.jpg"
+    ]
    },
    {
     "id": "iUfbBzVpcxA",
     "headline": "विधायक घोघरा का 2028 को लेकर बड़ा दावा, जिले की चारों सीटें जीतने का किया ऐलान",
     "short": false,
-    "views": 565,
+    "views": 561,
     "published": "2026-12-22T06:31:34-08:00",
     "place": "डूंगरपुर",
     "summary": "",
-    "thumb": "iUfbBzVpcxA.jpg"
+    "thumb": "iUfbBzVpcxA.jpg",
+    "frames": [
+     "iUfbBzVpcxA-1.jpg",
+     "iUfbBzVpcxA-2.jpg",
+     "iUfbBzVpcxA-3.jpg"
+    ]
    },
    {
     "id": "zARpJ4x6eNA",
     "headline": "काजलपाड़ा में दिनदहाड़े चोरी, एक किलो चांदी और 10 हजार रुपए नकद पार",
     "short": false,
-    "views": 482,
+    "views": 467,
     "published": "2026-12-24T13:34:42+00:00",
     "place": "कुशलगढ़",
     "summary": "",
-    "thumb": "zARpJ4x6eNA.jpg"
+    "thumb": "zARpJ4x6eNA.jpg",
+    "frames": [
+     "zARpJ4x6eNA-1.jpg",
+     "zARpJ4x6eNA-2.jpg",
+     "zARpJ4x6eNA-3.jpg"
+    ]
    },
    {
     "id": "9WQv2qaJ77g",
@@ -452,17 +687,27 @@
     "published": "2026-12-22T03:54:33-08:00",
     "place": "बांसवाड़ा",
     "summary": "",
-    "thumb": "9WQv2qaJ77g.jpg"
+    "thumb": "9WQv2qaJ77g.jpg",
+    "frames": [
+     "9WQv2qaJ77g-1.jpg",
+     "9WQv2qaJ77g-2.jpg",
+     "9WQv2qaJ77g-3.jpg"
+    ]
    },
    {
     "id": "UcCuFueDIxE",
     "headline": "अग्निकांड पीड़ित परिवार से मिले जनप्रतिनिधि, 16 हजार रुपए की आर्थिक सहायता और राशन",
     "short": false,
-    "views": 367,
+    "views": 370,
     "published": "2026-12-23T05:01:20-08:00",
     "place": "बांसवाड़ा",
     "summary": "",
-    "thumb": "UcCuFueDIxE.jpg"
+    "thumb": "UcCuFueDIxE.jpg",
+    "frames": [
+     "UcCuFueDIxE-1.jpg",
+     "UcCuFueDIxE-2.jpg",
+     "UcCuFueDIxE-3.jpg"
+    ]
    }
   ],
   "ground": [
@@ -474,7 +719,12 @@
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
-    "thumb": "ODcwwLnw72Y.jpg"
+    "thumb": "ODcwwLnw72Y.jpg",
+    "frames": [
+     "ODcwwLnw72Y-1.jpg",
+     "ODcwwLnw72Y-2.jpg",
+     "ODcwwLnw72Y-3.jpg"
+    ]
    },
    {
     "id": "m-MOK0kEMxU",
@@ -484,17 +734,27 @@
     "published": "2026-12-24T00:12:11-08:00",
     "place": "राजस्थान",
     "summary": "",
-    "thumb": "m-MOK0kEMxU.jpg"
+    "thumb": "m-MOK0kEMxU.jpg",
+    "frames": [
+     "m-MOK0kEMxU-1.jpg",
+     "m-MOK0kEMxU-2.jpg",
+     "m-MOK0kEMxU-3.jpg"
+    ]
    },
    {
     "id": "GITOS1Q1TNI",
     "headline": "स्टाइपेंड बढ़ाने की मांग पर पशु चिकित्सकों और वेटरनरी छात्रों का धरना",
     "short": false,
-    "views": 322,
+    "views": 328,
     "published": "2026-12-23T22:40:30-08:00",
     "place": "जयपुर",
     "summary": "",
-    "thumb": "GITOS1Q1TNI.jpg"
+    "thumb": "GITOS1Q1TNI.jpg",
+    "frames": [
+     "GITOS1Q1TNI-1.jpg",
+     "GITOS1Q1TNI-2.jpg",
+     "GITOS1Q1TNI-3.jpg"
+    ]
    },
    {
     "id": "Sk3dDpNXBYo",
@@ -504,17 +764,27 @@
     "published": "2026-12-23T06:42:58-08:00",
     "place": "जयपुर",
     "summary": "",
-    "thumb": "Sk3dDpNXBYo.jpg"
+    "thumb": "Sk3dDpNXBYo.jpg",
+    "frames": [
+     "Sk3dDpNXBYo-1.jpg",
+     "Sk3dDpNXBYo-2.jpg",
+     "Sk3dDpNXBYo-3.jpg"
+    ]
    },
    {
     "id": "Q3ufI_ekOr4",
     "headline": "बारां में नरेश मीणा समर्थित उम्मीदवार की जीत, करौली में कांग्रेस की हार, पूर्व मंत्री निष्कासित",
     "short": false,
-    "views": 539,
+    "views": 555,
     "published": "2026-12-23T05:25:59-08:00",
     "place": null,
     "summary": "",
-    "thumb": "Q3ufI_ekOr4.jpg"
+    "thumb": "Q3ufI_ekOr4.jpg",
+    "frames": [
+     "Q3ufI_ekOr4-1.jpg",
+     "Q3ufI_ekOr4-2.jpg",
+     "Q3ufI_ekOr4-3.jpg"
+    ]
    },
    {
     "id": "RZekwSChOVs",
@@ -524,7 +794,12 @@
     "published": "2026-12-22T07:04:33-08:00",
     "place": null,
     "summary": "",
-    "thumb": "RZekwSChOVs.jpg"
+    "thumb": "RZekwSChOVs.jpg",
+    "frames": [
+     "RZekwSChOVs-1.jpg",
+     "RZekwSChOVs-2.jpg",
+     "RZekwSChOVs-3.jpg"
+    ]
    }
   ],
   "rajdhani": [
@@ -532,31 +807,46 @@
     "id": "ZuSpj199GU4",
     "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
     "short": false,
-    "views": 54,
+    "views": 57,
     "published": "2026-12-24T04:14:06-08:00",
     "place": "राजस्थान",
     "summary": "",
-    "thumb": "ZuSpj199GU4.jpg"
+    "thumb": "ZuSpj199GU4.jpg",
+    "frames": [
+     "ZuSpj199GU4-1.jpg",
+     "ZuSpj199GU4-2.jpg",
+     "ZuSpj199GU4-3.jpg"
+    ]
    },
    {
     "id": "Uo4A7QOw_o4",
     "headline": "सी-वोटर सर्वे में मुख्यमंत्री भजनलाल शर्मा की रेटिंग माइनस 27, सीएम पद के लिए सचिन पायलट",
     "short": false,
-    "views": 467,
+    "views": 459,
     "published": "2026-12-23T05:04:31-08:00",
     "place": "राजस्थान",
     "summary": "",
-    "thumb": "Uo4A7QOw_o4.jpg"
+    "thumb": "Uo4A7QOw_o4.jpg",
+    "frames": [
+     "Uo4A7QOw_o4-1.jpg",
+     "Uo4A7QOw_o4-2.jpg",
+     "Uo4A7QOw_o4-3.jpg"
+    ]
    },
    {
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 340,
+    "views": 343,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
-    "thumb": "UUff7IjC-UA.jpg"
+    "thumb": "UUff7IjC-UA.jpg",
+    "frames": [
+     "UUff7IjC-UA-1.jpg",
+     "UUff7IjC-UA-2.jpg",
+     "UUff7IjC-UA-3.jpg"
+    ]
    },
    {
     "id": "pF5hM7PCkV8",
@@ -566,7 +856,12 @@
     "published": "2026-12-20T04:48:39-08:00",
     "place": null,
     "summary": "",
-    "thumb": "pF5hM7PCkV8.jpg"
+    "thumb": "pF5hM7PCkV8.jpg",
+    "frames": [
+     "pF5hM7PCkV8-1.jpg",
+     "pF5hM7PCkV8-2.jpg",
+     "pF5hM7PCkV8-3.jpg"
+    ]
    },
    {
     "id": "qX8lcIwt64k",
@@ -576,7 +871,12 @@
     "published": "2026-12-19T03:55:56-08:00",
     "place": null,
     "summary": "",
-    "thumb": "qX8lcIwt64k.jpg"
+    "thumb": "qX8lcIwt64k.jpg",
+    "frames": [
+     "qX8lcIwt64k-1.jpg",
+     "qX8lcIwt64k-2.jpg",
+     "qX8lcIwt64k-3.jpg"
+    ]
    },
    {
     "id": "rDIXQ19yeUQ",
@@ -586,7 +886,12 @@
     "published": "2026-12-18T04:45:31-08:00",
     "place": null,
     "summary": "",
-    "thumb": "rDIXQ19yeUQ.jpg"
+    "thumb": "rDIXQ19yeUQ.jpg",
+    "frames": [
+     "rDIXQ19yeUQ-1.jpg",
+     "rDIXQ19yeUQ-2.jpg",
+     "rDIXQ19yeUQ-3.jpg"
+    ]
    }
   ]
  },
