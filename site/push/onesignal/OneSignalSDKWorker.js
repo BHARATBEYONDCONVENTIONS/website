@@ -7,7 +7,7 @@ self.addEventListener("notificationclick", (e) => {
     const box = await caches.open("bbc-alert");
     await box.put("/alert-link", new Response(JSON.stringify({ url, at: Date.now() })));
     const open = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    if (open[0]) open[0].postMessage({ alertLink: url });
+    open.forEach((w) => w.postMessage({ alertLink: url }));  // only the one on screen takes it
   })());
 });
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");

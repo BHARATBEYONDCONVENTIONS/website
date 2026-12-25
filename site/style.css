@@ -277,7 +277,6 @@ body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display
 /* each section on its own panel, as The Deep Dive is */
 #news,#popular,#ground,#rajdhani{margin-top:34px;padding:22px 20px 26px;border-radius:14px;border:1px solid var(--line);color:var(--ink)}
 #ground,#rajdhani{width:calc(100% - 36px);max-width:1204px}
-.halves{align-items:stretch}
 #news{background:var(--card)}
 #popular{background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 #ground{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
@@ -287,3 +286,8 @@ body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display
 .deep #deep-grid .card strong{font-size:1rem}
 @media (max-width:1100px){#deep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){#deep-grid{grid-template-columns:minmax(0,1fr)}}
+/* phones: the search box takes what is left, with the bell right beside it and inside the margin */
+@media (max-width:560px){.bar{gap:8px}#q{flex:1;min-width:0;width:auto}.bell{margin-right:-4px}}
+/* the bell belongs with the search box */
+.bell{margin-left:-12px;padding-left:2px}
+@media (max-width:560px){.bell{margin-left:-6px}}

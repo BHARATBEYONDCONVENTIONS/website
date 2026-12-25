@@ -33,7 +33,7 @@ function rowOf(a, v) {
   const row = [...a.parentElement.children].map((x) => x.video).filter(Boolean);
   if (row.length > 1) return row;
   // the big video and the tall one stand alone, so take the list they come from
-  return [lists.goldybana, lists.khabarmach, news, videos].find((list) => list && list.some((x) => x.id === v.id)) || [v];
+  return [lists.goldybana, lists.khabarmach, news, videos, lists.cities].find((list) => list && list.some((x) => x.id === v.id)) || [v];
 }
 function step(by) {
   if (queue[at + by]) play(queue[at + by]);
@@ -155,10 +155,11 @@ function newsList() {
   $("news-tabs").hidden = !top.length;
   $("places").hidden = tab !== "new";
   const featured = (lists.khabarmach || [])[0];  // already shown in the tall video above
-  // a city's news comes first, however old; other places' latest fill any boxes it leaves empty
-  const rest = news.filter((v) => !apart.has(v.id) && v !== featured);
-  const list = tab === "top" ? top : !place ? rest
-    : [...news.filter((v) => !apart.has(v.id) && v.place === place), ...rest.filter((v) => v.place !== place)];
+  // a city: only its own news, today's first and then the earlier ones
+  const older = (lists.cities || []).filter((v) => v.place === place);
+  const own = [...new Map([...older, ...news.filter((v) => v.place === place)].map((v) => [v.id, v])).values()]
+    .sort((a, b) => new Date(b.published) - new Date(a.published));
+  const list = tab === "top" ? top : (place ? own : news.filter((v) => v !== featured)).filter((v) => !apart.has(v.id));
   $("news-list").replaceChildren(...list.slice(0, 6).map((v) => tile(v, "card")));
   $("empty").hidden = Boolean(list.length);
 }
@@ -393,7 +394,8 @@ loadSocial();
 
 /* ---------- An alert opens its video here, in the player: ?v=<video id> ---------- */
 async function openLinked(url) {
-  const id = new URL(url).searchParams.get("v");
+  const to = new URL(url);
+  const id = to.searchParams.get("v") || to.pathname.match(/\/v\/([\w-]{11})\/?$/)?.[1];  // older alerts link to the video's own page
   if (!/^[\w-]{11}$/.test(id || "") || ($("player").open && queue[at]?.id === id)) return;
   await loaded;
   const has = (list) => list?.some((v) => v.id === id);
@@ -414,9 +416,7 @@ if (new URLSearchParams(location.search).has("v")) history.replaceState(null, ""
 // The installed app is only brought forward by an alert on some computers, so it opens the link itself.
 window.launchQueue?.setConsumer(({ targetURL }) => {
   if (!targetURL || targetURL === location.href) return;
-  const to = new URL(targetURL);
-  if (to.searchParams.has("v")) openLinked(targetURL);
-  else if (to.pathname.includes("/v/")) location.assign(targetURL);
+  openLinked(targetURL);
 });
 
 // The link of a just-tapped alert, left by push/onesignal/OneSignalSDKWorker.js.
@@ -434,8 +434,6 @@ takeAlert();
 addEventListener("focus", takeAlert);
 document.addEventListener("visibilitychange", takeAlert);
 navigator.serviceWorker?.addEventListener("message", (e) => {
-  if (typeof e.data?.alertLink !== "string") return;
-  caches.open("bbc-alert").then((box) => box.delete("/alert-link")).catch(() => {});
-  openLinked(e.data.alertLink);
+  if (typeof e.data?.alertLink === "string") takeAlert();  // a hidden window leaves it for the one on screen
 });
 navigator.serviceWorker?.startMessages();

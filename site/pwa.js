@@ -9,6 +9,9 @@
   const say = (text) => { note.textContent = text; note.hidden = !text; };
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // A browser may keep an old alert worker for a day, so look for a newer one at every open.
+  navigator.serviceWorker?.getRegistration(new URL("push/onesignal/", location.href))
+    .then((r) => r?.update()).catch(() => {});
 
   let prompt = null, installed = false;
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false; localStorage.removeItem("installed"); });

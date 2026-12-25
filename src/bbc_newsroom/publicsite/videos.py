@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -224,6 +225,50 @@ def top_news(sources: list, existing: list, now: datetime, get=fetch, count: int
     return out
 
 
+AGE = (("mo", 30 * 86400), ("y", 365 * 86400), ("w", 7 * 86400), ("d", 86400), ("h", 3600), ("m", 60), ("s", 1))
+
+
+def age(text: str) -> int:
+    """"2 wk ago" or "12 days ago" as seconds, so search results can be put newest first."""
+    found = re.search(r"(\d+)\s*([a-z]+)", text or "")
+    unit = next((size for name, size in AGE if found and found[2].startswith(name)), None)
+    return int(found[1]) * unit if unit else 10**10
+
+
+def city_news(search: str, places: list, existing: list, get=fetch, hidden=lambda ident: False, count: int = 6) -> list:
+    """Earlier stories for each city, found by searching the news channel for its name."""
+    known = {v["id"]: v for v in existing}
+    out = []
+    for place in places:
+        kept = [v for v in existing if v.get("place") == place]
+        try:
+            page = get(search + urllib.parse.quote(place))
+            found = re.search(r"var ytInitialData = (\{.*?\});</script>", page.decode("utf-8", "replace"), re.S)
+            results = []
+            for node in walk(json.loads(found.group(1))) if found else ():
+                video = node.get("videoRenderer")
+                try:
+                    ident, title = video["videoId"], video["title"]["runs"][0]["text"]
+                except (TypeError, KeyError, IndexError):
+                    continue
+                if VIDEO_ID.fullmatch(ident) and place in title and not PROGRAMME.search(title):
+                    results.append((age(video.get("publishedTimeText", {}).get("simpleText")), ident, title))
+            mine = []
+            for _, ident, title in sorted(results):
+                if len(mine) == count:
+                    break
+                if hidden(ident):
+                    continue
+                date = known.get(ident, {}).get("published") or published(ident, get)
+                if date:
+                    headline = " ".join(re.sub(r"\*+|#\S+", "", split_title(title)["headline"]).split())
+                    mine.append({"id": ident, "published": date, "place": place, "headline": headline, "summary": ""})
+            out += mine or kept
+        except (OSError, ValueError):
+            out += kept  # keep the last copy for this city
+    return out
+
+
 def thumbnail(ident: str, folder: Path, get=fetch, sizes=SIZES) -> str | None:
     """The best picture YouTube has, saved once; None leaves the card without one."""
     target = folder / f"{ident}.jpg"
@@ -268,7 +313,7 @@ def heads(channel: str, playlists: dict, get=fetch) -> list:
 
 
 def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playlists: dict | None = None,
-        popular: list | None = None) -> list:
+        popular: list | None = None, search: str | None = None) -> list:
     """Each source that fails keeps what it had; returns the names of the ones that failed."""
     out, folder = site / "data" / "videos.json", site / "assets" / "thumbs"
     try:
@@ -321,14 +366,19 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
             failed.append("top")
     if len(failed) == 1 + len(playlists or {}) + bool(popular) + bool(news):
         raise ValueError("nothing could be read")
+    if search:
+        current = [v for v in videos if not v.get("programme")] + lists.get("khabarmach", [])
+        places = sorted({v["place"] for v in current if v.get("place")})
+        lists["cities"] = city_news(search, places, lists.get("cities", []), get, hidden)
     # also drops restricted videos from the feed and from copies kept from earlier imports
     videos = [v for v in videos if not hidden(v["id"])]
     lists = {name: [v for v in group if not hidden(v["id"])] for name, group in lists.items()}
     everything = videos + [v for group in lists.values() for v in group]
+    from_search = {v["id"] for v in lists.get("cities", [])} - {v["id"] for v in videos}
     for video in everything:
         sizes = ("oar2", *SIZES) if video.get("short") else SIZES
         video["thumb"] = thumbnail(video["id"], folder, get, sizes)
-        video["frames"] = frames(video["id"], folder, get)
+        video["frames"] = [] if video["id"] in from_search else frames(video["id"], folder, get)
     write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections,
                 "restricted": sorted(hidden.found), "seen": seen})
     used = {v["thumb"] for v in everything} | {name for v in everything for name in v["frames"]}
@@ -362,7 +412,7 @@ def main(argv=None) -> int:
         print("No new upload.")
         return 0
     try:
-        failed = run(site, config["youtube"]["channelId"], playlists=config.get("playlists"), popular=config.get("popular"))
+        failed = run(site, config["youtube"]["channelId"], playlists=config.get("playlists"), popular=config.get("popular"), search=config.get("citySearch"))
     except (OSError, ValueError) as error:
         print(f"Nothing read, site left as it was: {type(error).__name__}", file=sys.stderr)
         return 1
