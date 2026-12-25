@@ -250,11 +250,24 @@ dialog.short .frame{aspect-ratio:9/16;max-height:68vh;width:100%}
 .row-btn small{color:var(--muted)}
 @media (max-width:920px){
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-.appbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 0 calc(4px + env(safe-area-inset-bottom))}
+.appbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;box-sizing:border-box;height:calc(60px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);padding:6px 0 calc(4px + env(safe-area-inset-bottom))}
 .appbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font:700 .75rem var(--head);cursor:pointer;padding:0}
 .appbar i{display:grid;place-items:center;width:58px;height:30px;border-radius:999px}
 .appbar svg{width:22px;height:22px;fill:currentColor}
 .appbar [aria-current]{color:var(--ink)}
 .appbar [aria-current] i{background:rgba(185,5,38,.14);color:var(--text-accent)}
 }
+.reels{width:min(460px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
+.reels-feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.reel{display:flex;flex-direction:column;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.reel-video{position:relative;flex:1;min-height:0;background:#000 center/contain no-repeat}
+.reel-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel-tap{position:absolute;inset:0;z-index:1;width:100%;border:0;background:transparent;cursor:pointer}
+.reel-text{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.reel-text strong{flex:1 0 100%;font-family:var(--head);line-height:1.35}
+.reel-text time{margin-right:auto;font-size:.8rem;color:#b9bec7}
+.reel-text button{border:1px solid #555;border-radius:999px;background:none;color:#fff;font:700 .85rem var(--head);padding:6px 12px;cursor:pointer}
+.reels-close{position:absolute;top:6px;right:8px;z-index:2;border:0;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:1.3rem;padding:6px 12px;cursor:pointer}
+dialog.sheet,dialog.reels{position:fixed;top:0;bottom:auto;left:0;right:0;z-index:30;height:calc(100dvh - 60px - env(safe-area-inset-bottom));max-height:none;margin:0 auto;overflow:auto;overscroll-behavior:contain}
+dialog.reels{overflow:hidden}
 @media print{.appbar,.top,.ticker,.places,.channels,#wa-band,dialog{display:none!important}}
