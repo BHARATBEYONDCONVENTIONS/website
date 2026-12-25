@@ -33,11 +33,16 @@ def fresh(before: dict, after: dict, now: datetime) -> list:
 
 
 def message(video: dict, app_id: str) -> dict:
+    thumb = video.get("thumb")
+    # the video's picture beside the words and, when the alert is opened out, large below them
+    picture = {"chrome_web_icon": f"{SITE}/assets/thumbs/{thumb}", "chrome_web_image": f"{SITE}/assets/thumbs/{thumb}"} if thumb else {}
     return {
+        **picture,
+        "web_push_topic": video["id"],  # otherwise each alert replaces the one before
         "app_id": app_id,
         "target_channel": "push",
         "included_segments": ["Total Users"],
-        "headings": {"en": "Bharat Beyond Conventions"},
+        "headings": {"en": video.get("place") or "ताज़ा वीडियो"},
         "contents": {"en": video["headline"]},
         "url": f"{SITE}/v/{video['id']}/",
         "idempotency_key": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{SITE}/v/{video['id']}/")),
