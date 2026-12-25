@@ -272,3 +272,4 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 dialog.sheet,dialog.reels,#inbox:not(:modal){position:fixed;top:0;bottom:auto;left:0;right:0;z-index:30;height:calc(100dvh - 60px - env(safe-area-inset-bottom));max-height:none;margin:0 auto;overflow:auto;overscroll-behavior:contain}
 dialog.reels{overflow:hidden}
 @media print{.appbar,.top,.ticker,.places,.channels,#wa-band,dialog{display:none!important}}
+body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display:none!important}

@@ -83,7 +83,7 @@ function explainer(v) {
   picture.append(el("i", { className: "play", ariaHidden: "true" }));
   if (v.seconds) picture.append(el("span", { className: "length", textContent: `${Math.floor(v.seconds / 60)}:${String(v.seconds % 60).padStart(2, "0")}` }));
   shot.append(picture);
-  const tag = el("a", { className: "tag", href: "https://www.youtube.com/playlist?list=PLBcmCWdtuUsA", target: "_blank", rel: "noopener noreferrer", textContent: "गोल्डीबना एक्सप्लेनर ›" });
+  const tag = el("a", { className: "tag", href: "#explainers", textContent: "गोल्डीबना एक्सप्लेनर ›" });
   const url = encodeURIComponent(page(v)), text = encodeURIComponent(v.headline);
   const send = (name, href) => {
     const a = el("a", { href, target: "_blank", rel: "noopener noreferrer", title: name + " पर शेयर करें" }, icon(name));
@@ -147,6 +147,7 @@ async function loadVideos() {
   news = [...videos.filter((v) => !v.programme), ...(lists.khabarmach || [])].sort((a, b) => new Date(b.published) - new Date(a.published));
   const first = (lists.goldybana || [])[0];
   $("goldybana").hidden = !first;
+  $("explainers-grid").replaceChildren(...(lists.goldybana || []).map((v) => tile(v, "card")));
   if (first) $("lead").replaceChildren(explainer(first));
   const clip = (lists.khabarmach || [])[0];
   $("clipbox").hidden = !clip;
@@ -173,6 +174,17 @@ async function loadVideos() {
   menu();
 }
 // Menu entries for sections that have nothing to show stay out of the way.
+// "#explainers" is a page of its own: every Goldybana explainer, with the rest of the home page put away.
+function route() {
+  const on = location.hash === "#explainers", was = !$("explainers").hidden;
+  document.body.classList.toggle("page-explainers", on);
+  $("explainers").hidden = !on;
+  if (on) scrollTo({ top: 0, behavior: "instant" });
+  // the section asked for was still put away when the browser tried to scroll to it
+  else if (was && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+addEventListener("hashchange", route);
+route();
 const menu = () => document.querySelectorAll("[data-needs]").forEach((a) => (a.hidden = $(a.dataset.needs).hidden));
 
 /* ---------- The bell: what is new on the site, newest first ---------- */
@@ -234,15 +246,13 @@ async function loadExtras() {
   let x;
   try { x = await fetchJson("data/extras.json"); } catch { return; }
   const ok = (list) => (Array.isArray(list) ? list : []).filter((i) => i && i.approved === true && typeof i.text === "string");
-  const leads = ok(x.leads), topics = ok(x.explainers);
+  const leads = ok(x.leads);
   const dates = ok(x.dates).map((d) => ({ ...d, at: when(d.when, x.digest) })).filter((d) => d.at && d.at.end >= new Date());
   $("leads-box").hidden = !leads.length;
   $("leads").replaceChildren(...leads.map((l) => el("article", { className: "story" }, el("h3", { textContent: l.text }))));
   $("dates-box").hidden = !dates.length;
   dates.sort((a, b) => a.at.end - b.at.end).slice(0, 10).forEach((d) => $("dates").append(el("li", {},
     el("span", { className: "leaf" }, el("b", { textContent: d.at.day }), el("small", { textContent: d.at.month })), el("span", { textContent: d.text }))));
-  $("explain-box").hidden = !topics.length;
-  topics.forEach((t) => $("explainers").append(el("li", { textContent: t.text })));
 }
 
 /* ---------- Social ---------- */

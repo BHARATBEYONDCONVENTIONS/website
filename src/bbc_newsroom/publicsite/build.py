@@ -98,7 +98,7 @@ def run(site: Path, out: Path) -> Path:
     if extras.exists():
         data = json.loads(extras.read_text(encoding="utf-8"))
         public = {k: [i for i in v if i.get("approved") is True] if isinstance(v, list) else v
-                  for k, v in data.items()}
+                  for k, v in data.items() if k != "explainers"}  # planned explainers stay in the newsroom
         extras.write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
     pages(out)
     return out

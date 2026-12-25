@@ -13,7 +13,7 @@
     if (document.hidden || document.querySelector("dialog[open]")) return;
     document.querySelectorAll("a.tile").forEach((a) => {
       const img = a.querySelector(".shot img"), names = a.video?.frames?.filter((n) => /^[\w-]{11}-[123]\.jpg$/.test(n));
-      if (!img || !names?.length || !isExplainer(a.video.id) || !seen(img.parentElement)) return;
+      if (a.closest("#explainers") || !img || !names?.length || !isExplainer(a.video.id) || !seen(img.parentElement)) return;
       const all = [a.video.thumb, ...names];
       const at = ((a.frame || 0) + 1) % all.length;
       const next = new Image();

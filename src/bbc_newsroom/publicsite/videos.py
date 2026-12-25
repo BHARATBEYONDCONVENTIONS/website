@@ -29,7 +29,7 @@ VIDEO_ID = re.compile(r"[\w-]{11}")
 
 PLAYLIST = "https://www.youtube.com/playlist?list="
 WATCH = "https://www.youtube.com/watch?v="
-SHOW = {"goldybana": 8, "khabarmach": 12, "ground": 6, "rajdhani": 6}
+SHOW = {"goldybana": 100, "khabarmach": 12, "ground": 6, "rajdhani": 6}
 OWN_SECTION = ("ground", "rajdhani")  # their videos have a section each, so they stay out of the news  # newest items shown from each playlist
 # "Most watched" is for programmes, not news: a title needs one of these words, or the video is an explainer.
 PROGRAMME = re.compile(r"deep dive|interview|इंटरव्यू|ground report|ग्राउंड रिपोर्ट", re.I)

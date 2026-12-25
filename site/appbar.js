@@ -66,7 +66,7 @@
     [...bar.children].forEach((x, i) => (i ? x.removeAttribute("aria-current") : x.setAttribute("aria-current", "page")));
   };
   const bar = el("nav", { className: "appbar", ariaLabel: "App menu" });
-  const acts = { Home: () => { sheet.close(); scrollTo({ top: 0, behavior: "smooth" }); }, Topics: topics, Videos: videoList, Updates: () => { sheet.close(); openReels(home); }, Settings: settings };
+  const acts = { Home: () => { sheet.close(); if (location.hash === "#explainers") location.hash = "#top"; scrollTo({ top: 0, behavior: "smooth" }); }, Topics: topics, Videos: videoList, Updates: () => { sheet.close(); openReels(home); }, Settings: settings };
   Object.entries(acts).forEach(([name, act]) => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");

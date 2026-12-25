@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Bharat Beyond Conventions","alternateName":"BBC Rajasthan","slogan":"जनता की आवाज़। जनता का विश्वास।","inLanguage":"hi",
  "sameAs":["https://www.youtube.com/@bharatbeyondconventions","https://www.facebook.com/bharatbeyondconventions","https://www.instagram.com/bharatbeyondconventions/","https://x.com/BharatBeyondC","https://whatsapp.com/channel/0029VbAERqv3GJP3g2bdgI3N"]}
 </script>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/app/icon-bha-180.png">
 </head>
@@ -39,7 +39,7 @@
   </div>
   <nav class="sections" aria-label="सेक्शन">
     <div class="wrap">
-      <a href="#top">होम</a><a href="#goldybana" data-needs="goldybana">Goldybana Explainers</a><a href="#news">टॉप न्यूज़</a><a href="#popular" data-needs="popular">सबसे ज़्यादा देखे गए</a><a href="#ground" data-needs="ground">ग्राउंड रिपोर्ट</a><a href="#rajdhani" data-needs="rajdhani">राजधानी रिपोर्ट</a><a href="#deep" data-needs="deep">द डीप डाइव</a><a href="#digest" data-needs="digest">डेली डाइजेस्ट</a><a href="#calendar">तारीखें</a><a href="#social">फॉलो करें</a><a href="#about">हमारे बारे में</a>
+      <a href="#top">होम</a><a href="#explainers" data-needs="goldybana">Goldybana Explainers</a><a href="#news">टॉप न्यूज़</a><a href="#popular" data-needs="popular">सबसे ज़्यादा देखे गए</a><a href="#ground" data-needs="ground">ग्राउंड रिपोर्ट</a><a href="#rajdhani" data-needs="rajdhani">राजधानी रिपोर्ट</a><a href="#deep" data-needs="deep">द डीप डाइव</a><a href="#digest" data-needs="digest">डेली डाइजेस्ट</a><a href="#calendar">तारीखें</a><a href="#social">फॉलो करें</a><a href="#about">हमारे बारे में</a>
     </div>
   </nav>
 </header>
@@ -72,6 +72,10 @@
 </dialog>
 
 <main id="top">
+  <section class="wrap block" id="explainers" hidden aria-labelledby="ex">
+    <div class="title"><h2 id="ex">गोल्डीबना एक्सप्लेनर</h2><a class="more" href="#top">← होम</a><span class="en" lang="en">Goldybana Explainers</span></div>
+    <div id="explainers-grid" class="grid"></div>
+  </section>
   <div class="wrap portal">
     <div class="p-top">
       <section class="block" id="latest" hidden aria-labelledby="lt">
@@ -79,7 +83,7 @@
         <div id="grid" class="grid"></div>
       </section>
       <section class="block" id="goldybana" hidden aria-labelledby="gb">
-        <div class="title"><h2 id="gb">गोल्डीबना एक्सप्लेनर</h2><a class="more" href="https://www.youtube.com/playlist?list=PLBcmCWdtuUsA" target="_blank" rel="noopener noreferrer">सभी देखें →</a><span class="en" lang="en">Goldybana Explainers</span></div>
+        <div class="title"><h2 id="gb">गोल्डीबना एक्सप्लेनर</h2><a class="more" href="#explainers">सभी देखें →</a><span class="en" lang="en">Goldybana Explainers</span></div>
         <div id="lead"></div>
       </section>
     </div>
@@ -141,10 +145,6 @@
       <div class="title"><h2>आने वाली तारीखें</h2><span class="en" lang="en">Upcoming Dates</span></div>
       <ul id="dates" class="dates"></ul>
     </div>
-    <div id="explain-box" hidden>
-      <div class="title"><h2>आने वाले एक्सप्लेनर</h2><span class="en" lang="en">Coming Explainers</span></div>
-      <ol id="explainers" class="topics"></ol>
-    </div>
   </section>
 
   <section class="wrap" id="wa-band" hidden>
@@ -198,10 +198,10 @@
     </div>
   </div>
 </dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 <script src="pwa.js?v=2"></script>
 <script src="reels.js?v=3"></script>
-<script src="appbar.js?v=2"></script>
-<script src="preview.js?v=2"></script>
+<script src="appbar.js?v=3"></script>
+<script src="preview.js?v=3"></script>
 </body>
 </html>
