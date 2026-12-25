@@ -259,6 +259,14 @@ def frames(ident: str, folder: Path, get=fetch) -> list:
     return names
 
 
+def heads(channel: str, playlists: dict, get=fetch) -> list:
+    """The ids of the newest few uploads, listed or not."""
+    newest = parse(get(FEED + channel))[:3]
+    if "khabarmach" in playlists:
+        newest += parse_playlist(get(PLAYLIST + playlists["khabarmach"]))[:3]
+    return [v["id"] for v in newest]
+
+
 def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playlists: dict | None = None,
         popular: list | None = None) -> list:
     """Each source that fails keeps what it had; returns the names of the ones that failed."""
@@ -270,6 +278,11 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     videos, lists = data.get("videos", []), data.get("lists", {})
     moment, failed = now or datetime.now(timezone.utc), []
     hidden = Restricted(get, data.get("restricted", []))
+    # taken first, so an upload that arrives during this read still counts as new next time
+    try:
+        seen = heads(channel, playlists or {}, get)
+    except (OSError, ValueError, ET.ParseError):
+        seen = data.get("seen", [])
     try:
         fresh = parse(get(FEED + channel))
         if not fresh:
@@ -317,7 +330,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
         video["thumb"] = thumbnail(video["id"], folder, get, sizes)
         video["frames"] = frames(video["id"], folder, get)
     write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections,
-                "restricted": sorted(hidden.found)})
+                "restricted": sorted(hidden.found), "seen": seen})
     used = {v["thumb"] for v in everything} | {name for v in everything for name in v["frames"]}
     for old in folder.glob("*.jpg"):
         if old.name not in used:
@@ -331,11 +344,9 @@ def nothing_new(site: Path, channel: str, playlists: dict, get=fetch, now: datet
         data = json.loads((site / "data" / "videos.json").read_text(encoding="utf-8"))
         if (now or datetime.now(timezone.utc)) - datetime.fromisoformat(data["updated"]) > timedelta(minutes=25):
             return False  # due for the full read anyway: view counts and removed videos
-        known = {v["id"] for group in [data["videos"], *data["lists"].values()] for v in group} | set(data.get("restricted", []))
-        newest = parse(get(FEED + channel))[:3]
-        if "khabarmach" in playlists:
-            newest += parse_playlist(get(PLAYLIST + playlists["khabarmach"]))[:3]
-        return bool(newest) and all(v["id"] in known for v in newest)
+        known = {v["id"] for group in [data["videos"], *data["lists"].values()] for v in group} | set(data.get("restricted", [])) | set(data.get("seen", []))
+        newest = heads(channel, playlists, get)
+        return bool(newest) and all(ident in known for ident in newest)
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
         return False
 
