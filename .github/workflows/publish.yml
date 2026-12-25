@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Note what the site shows now
+        run: cp site/data/videos.json "$RUNNER_TEMP/before.json"
       - name: Read the channels
         continue-on-error: true
         run: python -m bbc_newsroom.publicsite.videos --site site ${{ github.event_name == 'schedule' && '--if-new' || '' }}
@@ -46,3 +48,10 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v5
         if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'
+      # after the publish, so the link in the alert already works
+      - name: Alert readers to new videos
+        if: steps.keep.outputs.changed == 'yes'
+        continue-on-error: true
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: python -m bbc_newsroom.publicsite.alerts --site site --before "$RUNNER_TEMP/before.json"
