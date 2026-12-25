@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-25T12:45:28+00:00",
+ "updated": "2026-12-25T12:52:44+00:00",
  "videos": [
+  {
+   "id": "U5Zh1eovkNA",
+   "published": "2026-12-25T12:48:37+00:00",
+   "summary": "बांसवाड़ा के साईं बाबा मंदिर में नववर्ष 2027 के कैलेंडर का विमोचन किया गया। इस अवसर पर साईं बाबा की प्रतिमा का विशेष वस्त्रों, आभूषणों और फूलों की मालाओं से आकर्षक शृंगार किया गया। अतिथियों का साफा, पुष्पमाला और धार्मिक ",
+   "place": "बांसवाड़ा",
+   "headline": "साईं बाबा मंदिर में नववर्ष 2027 के कैलेंडर का विमोचन",
+   "programme": null,
+   "thumb": "U5Zh1eovkNA.jpg",
+   "frames": [
+    "U5Zh1eovkNA-1.jpg",
+    "U5Zh1eovkNA-2.jpg",
+    "U5Zh1eovkNA-3.jpg"
+   ]
+  },
   {
    "id": "0pYI5YzGVfE",
    "published": "2026-12-25T12:45:16+00:00",
@@ -9,7 +23,11 @@
    "headline": "राजस्थान 38 पंचायत समितियों में उपप्रधान के चुनाव, करौली में कांग्रेस के भीतर बगावत के संकेत",
    "programme": null,
    "thumb": "0pYI5YzGVfE.jpg",
-   "frames": []
+   "frames": [
+    "0pYI5YzGVfE-1.jpg",
+    "0pYI5YzGVfE-2.jpg",
+    "0pYI5YzGVfE-3.jpg"
+   ]
   },
   {
    "id": "IjfI20dz49o",
@@ -687,7 +705,7 @@
     "id": "BuJkQcW_5NM",
     "headline": "बांसवाड़ा में ट्रेन का 15 साल लंबा इंतजार! आखिर कब दौड़ेगी रेल? | The Deep Dive",
     "short": false,
-    "views": 15000,
+    "views": 14000,
     "place": null,
     "summary": "",
     "thumb": "BuJkQcW_5NM.jpg",
@@ -788,7 +806,7 @@
     "id": "rEuh0OehCUQ",
     "headline": "रविंद्र सिंह भाटी का मेवाड़-वागड़ दौरा प्रस्तावित, EWS को लेकर करेंगे जनसभाएं",
     "short": false,
-    "views": 850,
+    "views": 870,
     "published": "2026-12-23T05:00:33-08:00",
     "place": "प्रतापगढ़",
     "summary": "",
@@ -833,7 +851,7 @@
     "id": "UcCuFueDIxE",
     "headline": "अग्निकांड पीड़ित परिवार से मिले जनप्रतिनिधि, 16 हजार रुपए की आर्थिक सहायता और राशन",
     "short": false,
-    "views": 372,
+    "views": 381,
     "published": "2026-12-23T05:01:20-08:00",
     "place": "बांसवाड़ा",
     "summary": "",
@@ -848,7 +866,7 @@
     "id": "hLkwd6l8j1o",
     "headline": "गनोड़ा और भुवासा में मनाया पेसा दिवस, ग्रामीणों को बताए ग्राम सभा के अधिकार",
     "short": false,
-    "views": 221,
+    "views": 222,
     "published": "2026-12-24T12:16:04+00:00",
     "place": "बांसवाड़ा",
     "summary": "",
@@ -865,7 +883,7 @@
     "id": "ODcwwLnw72Y",
     "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
     "short": false,
-    "views": 40,
+    "views": 41,
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -895,7 +913,7 @@
     "id": "GITOS1Q1TNI",
     "headline": "स्टाइपेंड बढ़ाने की मांग पर पशु चिकित्सकों और वेटरनरी छात्रों का धरना",
     "short": false,
-    "views": 336,
+    "views": 340,
     "published": "2026-12-23T22:40:30-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -910,7 +928,7 @@
     "id": "Sk3dDpNXBYo",
     "headline": "भारत-अमेरिका ट्रेड डील पर बोले अरुण चतुर्वेदी, राजस्थान के किसानों को मिलेगा नया बाजार",
     "short": false,
-    "views": 36,
+    "views": 31,
     "published": "2026-12-23T06:42:58-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -940,7 +958,7 @@
     "id": "RZekwSChOVs",
     "headline": "भजनलाल सरकार के 3 साल पूरे, कितनी संतुष्ट है शाहपुरा की जनता? | Exclusive Ground Report",
     "short": false,
-    "views": 95,
+    "views": 94,
     "published": "2026-12-22T07:04:33-08:00",
     "place": null,
     "summary": "",
@@ -957,7 +975,7 @@
     "id": "ZuSpj199GU4",
     "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
     "short": false,
-    "views": 68,
+    "views": 59,
     "published": "2026-12-24T04:14:06-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -987,7 +1005,7 @@
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 352,
+    "views": 360,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -1064,7 +1082,7 @@
     "id": "D7qxWz0aFjs",
     "headline": "Free Solar Electricity कितनी Free है? 300 यूनिट, सब्सिडी और Zero Bill का सच",
     "short": false,
-    "views": 43,
+    "views": 42,
     "published": "2026-12-24T06:07:17-08:00",
     "place": null,
     "summary": "",
@@ -1094,7 +1112,7 @@
     "id": "L5x3tQhU-Sg",
     "headline": "दस मिनट में Delivery... लेकिन India आखिर Order क्या कर रहा है?",
     "short": false,
-    "views": 152,
+    "views": 153,
     "published": "2026-12-22T03:48:27-08:00",
     "place": null,
     "summary": "",
@@ -1109,7 +1127,7 @@
     "id": "8zQOUd88XdA",
     "headline": "बांसवाड़ा में सोना... फैसला विदेश में क्यों?",
     "short": false,
-    "views": 337,
+    "views": 338,
     "published": "2026-12-21T22:49:56-08:00",
     "place": null,
     "summary": "",
@@ -1319,7 +1337,7 @@
     "id": "uWXSkQvnHoY",
     "headline": "16 दिसंबर से खरमास शुरू, आखिर एक महीने तक शादियां क्यों नहीं होतीं?",
     "short": false,
-    "views": 188,
+    "views": 187,
     "published": "2026-12-14T04:50:25-08:00",
     "place": null,
     "summary": "",
@@ -1334,7 +1352,7 @@
     "id": "BuJkQcW_5NM",
     "headline": "बांसवाड़ा में ट्रेन का 15 साल लंबा इंतजार! आखिर कब दौड़ेगी रेल?",
     "short": false,
-    "views": 15000,
+    "views": 14000,
     "published": "2026-12-13T23:56:40-08:00",
     "place": null,
     "summary": "",
@@ -1519,21 +1537,21 @@
     "frames": []
    },
    {
-    "id": "wSz3yXNjD48",
-    "published": "2026-12-12T04:50:43-08:00",
-    "place": "जयपुर",
-    "headline": "राहुल गांधी के जयपुर दौरे ने राजस्थान में बढ़ाई हलचल! क्या बदलने वाला है मुख्यमंत्री?",
-    "summary": "",
-    "thumb": "wSz3yXNjD48.jpg",
-    "frames": []
-   },
-   {
     "id": "_uUh_uKjTfY",
     "published": "2026-12-12T04:46:04-08:00",
     "place": "जयपुर",
     "headline": "जयपुर एयरपोर्ट से बाहर निकलते ही राहुल गांधी ने एक बच्चे को अपने पास बुलाकर बातचीत की।",
     "summary": "",
     "thumb": "_uUh_uKjTfY.jpg",
+    "frames": []
+   },
+   {
+    "id": "wSz3yXNjD48",
+    "published": "2026-12-12T04:50:43-08:00",
+    "place": "जयपुर",
+    "headline": "राहुल गांधी के जयपुर दौरे ने राजस्थान में बढ़ाई हलचल! क्या बदलने वाला है मुख्यमंत्री?",
+    "summary": "",
+    "thumb": "wSz3yXNjD48.jpg",
     "frames": []
    },
    {
@@ -1564,6 +1582,15 @@
     "frames": []
    },
    {
+    "id": "E9CCQfoDnkc",
+    "published": "2026-12-12T21:31:47-08:00",
+    "place": "डूंगरपुर",
+    "headline": "डूंगरपुर के गैंजी गांव के तालाब में फिर दिखा मगरमच्छ, शिकायत के बाद भी Rescue नहीं!",
+    "summary": "",
+    "thumb": "E9CCQfoDnkc.jpg",
+    "frames": []
+   },
+   {
     "id": "EjIM3sT3AZE",
     "published": "2026-12-12T05:50:12-08:00",
     "place": "डूंगरपुर",
@@ -1579,15 +1606,6 @@
     "headline": "डूंगरपुर में निशा हत्याकांड को लेकर 8वें दिन धरना समाप्त!",
     "summary": "",
     "thumb": "TKl795nh4WA.jpg",
-    "frames": []
-   },
-   {
-    "id": "r-c2gmK7qmU",
-    "published": "2026-12-07T02:11:56-08:00",
-    "place": "डूंगरपुर",
-    "headline": "डूंगरपुर में 1250 से अधिक लोग सरकारी योजनाओं से जुड़े! कलेक्टर बोले—डूंगरपुर देश में प्रथम स्थान",
-    "summary": "",
-    "thumb": "r-c2gmK7qmU.jpg",
     "frames": []
    },
    {
@@ -1636,21 +1654,21 @@
     "frames": []
    },
    {
-    "id": "96DRMXGKszM",
-    "published": "2026-12-04T04:48:05-08:00",
-    "place": "प्रतापगढ़",
-    "headline": "प्रतापगढ़ कृषि मंडी के चबूतरों पर व्यापारियों के कब्जे का आरोप! सड़क पर अनाज रखने को मजबूर किसान।",
-    "summary": "",
-    "thumb": "96DRMXGKszM.jpg",
-    "frames": []
-   },
-   {
     "id": "j5v9ekOF0iU",
     "published": "2026-12-07T02:10:26-08:00",
     "place": "प्रतापगढ़",
     "headline": "प्रतापगढ़ पंचायत समिति की प्रधान संगीता मीणा ने संभाला पदभार! राजस्व मंत्री हेमंत मीणा",
     "summary": "",
     "thumb": "j5v9ekOF0iU.jpg",
+    "frames": []
+   },
+   {
+    "id": "96DRMXGKszM",
+    "published": "2026-12-04T04:48:05-08:00",
+    "place": "प्रतापगढ़",
+    "headline": "प्रतापगढ़ कृषि मंडी के चबूतरों पर व्यापारियों के कब्जे का आरोप! सड़क पर अनाज रखने को मजबूर किसान।",
+    "summary": "",
+    "thumb": "96DRMXGKszM.jpg",
     "frames": []
    },
    {
@@ -1850,11 +1868,11 @@
   "NGOtkA30KD0"
  ],
  "seen": [
+  "U5Zh1eovkNA",
   "0pYI5YzGVfE",
   "IjfI20dz49o",
-  "DatUxQu3moM",
+  "WkkD-4c-T3Y",
   "miWXC0ZAlfs",
-  "tzYGlPVXYjI",
-  "2EFtxl40p4k"
+  "tzYGlPVXYjI"
  ]
 }
