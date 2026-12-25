@@ -241,6 +241,24 @@ def thumbnail(ident: str, folder: Path, get=fetch, sizes=SIZES) -> str | None:
     return None
 
 
+def frames(ident: str, folder: Path, get=fetch) -> list:
+    """Three stills YouTube takes along the video, saved once, for the moving preview."""
+    names = []
+    for n in (1, 2, 3):
+        target = folder / f"{ident}-{n}.jpg"
+        if not target.exists():
+            try:
+                data = get(THUMB.format(id=ident, size=f"hq{n}"))
+            except OSError:
+                continue
+            if not data.startswith(b"\xff\xd8"):
+                continue
+            folder.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        names.append(target.name)
+    return names
+
+
 def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playlists: dict | None = None,
         popular: list | None = None) -> list:
     """Each source that fails keeps what it had; returns the names of the ones that failed."""
@@ -297,9 +315,10 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     for video in everything:
         sizes = ("oar2", *SIZES) if video.get("short") else SIZES
         video["thumb"] = thumbnail(video["id"], folder, get, sizes)
+        video["frames"] = frames(video["id"], folder, get)
     write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections,
                 "restricted": sorted(hidden.found)})
-    used = {v["thumb"] for v in everything}
+    used = {v["thumb"] for v in everything} | {name for v in everything for name in v["frames"]}
     for old in folder.glob("*.jpg"):
         if old.name not in used:
             old.unlink()
