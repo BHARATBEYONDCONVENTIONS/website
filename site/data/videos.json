@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:36:43+00:00",
+ "updated": "2026-12-25T10:43:50+00:00",
  "videos": [
   {
    "id": "e-H2HKJHe8M",
@@ -364,6 +364,34 @@
   ],
   "khabarmach": [
    {
+    "id": "HckuRJX-ekE",
+    "headline": "एबुका मगरमच्छ किसी की नहीं सुनता! 🐊",
+    "short": true,
+    "published": "2026-12-25T02:40:45-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "HckuRJX-ekE.jpg",
+    "frames": [
+     "HckuRJX-ekE-1.jpg",
+     "HckuRJX-ekE-2.jpg",
+     "HckuRJX-ekE-3.jpg"
+    ]
+   },
+   {
+    "id": "-FvqSEPlyJ4",
+    "headline": "चापाकल को ही छत पर पहुंचा दिया! 😂",
+    "short": true,
+    "published": "2026-12-25T02:20:51-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "-FvqSEPlyJ4.jpg",
+    "frames": [
+     "-FvqSEPlyJ4-1.jpg",
+     "-FvqSEPlyJ4-2.jpg",
+     "-FvqSEPlyJ4-3.jpg"
+    ]
+   },
+   {
     "id": "-wXmz41Oy04",
     "headline": "टायर फटने से पलटी स्लीपर बस, 20 यात्री घायल",
     "short": true,
@@ -502,34 +530,6 @@
      "xzH_qsYng80-2.jpg",
      "xzH_qsYng80-3.jpg"
     ]
-   },
-   {
-    "id": "FawMD2ECKQ8",
-    "headline": "माराडोना की मौत के मामले में डॉक्टर समेत 3 को सजा",
-    "short": true,
-    "published": "2026-12-24T04:40:06-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "FawMD2ECKQ8.jpg",
-    "frames": [
-     "FawMD2ECKQ8-1.jpg",
-     "FawMD2ECKQ8-2.jpg",
-     "FawMD2ECKQ8-3.jpg"
-    ]
-   },
-   {
-    "id": "ed6HSprNIM8",
-    "headline": "गोगुंदा में करंट से कर्मचारी की मौत, ग्रामीणों में आक्रोश",
-    "short": true,
-    "published": "2026-12-24T04:39:59-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "ed6HSprNIM8.jpg",
-    "frames": [
-     "ed6HSprNIM8-1.jpg",
-     "ed6HSprNIM8-2.jpg",
-     "ed6HSprNIM8-3.jpg"
-    ]
    }
   ],
   "popular": [
@@ -666,7 +666,7 @@
     "id": "rEuh0OehCUQ",
     "headline": "रविंद्र सिंह भाटी का मेवाड़-वागड़ दौरा प्रस्तावित, EWS को लेकर करेंगे जनसभाएं",
     "short": false,
-    "views": 826,
+    "views": 858,
     "published": "2026-12-23T05:00:33-08:00",
     "place": "प्रतापगढ़",
     "summary": "",
@@ -696,7 +696,7 @@
     "id": "zARpJ4x6eNA",
     "headline": "काजलपाड़ा में दिनदहाड़े चोरी, एक किलो चांदी और 10 हजार रुपए नकद पार",
     "short": false,
-    "views": 494,
+    "views": 493,
     "published": "2026-12-24T13:34:42+00:00",
     "place": "कुशलगढ़",
     "summary": "",
@@ -705,6 +705,21 @@
      "zARpJ4x6eNA-1.jpg",
      "zARpJ4x6eNA-2.jpg",
      "zARpJ4x6eNA-3.jpg"
+    ]
+   },
+   {
+    "id": "UcCuFueDIxE",
+    "headline": "अग्निकांड पीड़ित परिवार से मिले जनप्रतिनिधि, 16 हजार रुपए की आर्थिक सहायता और राशन",
+    "short": false,
+    "views": 377,
+    "published": "2026-12-23T05:01:20-08:00",
+    "place": "बांसवाड़ा",
+    "summary": "",
+    "thumb": "UcCuFueDIxE.jpg",
+    "frames": [
+     "UcCuFueDIxE-1.jpg",
+     "UcCuFueDIxE-2.jpg",
+     "UcCuFueDIxE-3.jpg"
     ]
    },
    {
@@ -721,21 +736,6 @@
      "9WQv2qaJ77g-2.jpg",
      "9WQv2qaJ77g-3.jpg"
     ]
-   },
-   {
-    "id": "UcCuFueDIxE",
-    "headline": "अग्निकांड पीड़ित परिवार से मिले जनप्रतिनिधि, 16 हजार रुपए की आर्थिक सहायता और राशन",
-    "short": false,
-    "views": 372,
-    "published": "2026-12-23T05:01:20-08:00",
-    "place": "बांसवाड़ा",
-    "summary": "",
-    "thumb": "UcCuFueDIxE.jpg",
-    "frames": [
-     "UcCuFueDIxE-1.jpg",
-     "UcCuFueDIxE-2.jpg",
-     "UcCuFueDIxE-3.jpg"
-    ]
    }
   ],
   "ground": [
@@ -743,7 +743,7 @@
     "id": "ODcwwLnw72Y",
     "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
     "short": false,
-    "views": 41,
+    "views": 40,
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -773,7 +773,7 @@
     "id": "GITOS1Q1TNI",
     "headline": "स्टाइपेंड बढ़ाने की मांग पर पशु चिकित्सकों और वेटरनरी छात्रों का धरना",
     "short": false,
-    "views": 328,
+    "views": 322,
     "published": "2026-12-23T22:40:30-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -803,7 +803,7 @@
     "id": "Q3ufI_ekOr4",
     "headline": "बारां में नरेश मीणा समर्थित उम्मीदवार की जीत, करौली में कांग्रेस की हार, पूर्व मंत्री निष्कासित",
     "short": false,
-    "views": 573,
+    "views": 596,
     "published": "2026-12-23T05:25:59-08:00",
     "place": null,
     "summary": "",
@@ -835,7 +835,7 @@
     "id": "ZuSpj199GU4",
     "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
     "short": false,
-    "views": 59,
+    "views": 54,
     "published": "2026-12-24T04:14:06-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -850,7 +850,7 @@
     "id": "Uo4A7QOw_o4",
     "headline": "सी-वोटर सर्वे में मुख्यमंत्री भजनलाल शर्मा की रेटिंग माइनस 27, सीएम पद के लिए सचिन पायलट",
     "short": false,
-    "views": 470,
+    "views": 467,
     "published": "2026-12-23T05:04:31-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -865,7 +865,7 @@
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 344,
+    "views": 340,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
