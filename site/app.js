@@ -387,3 +387,8 @@ loadVideos();
 loadDigest();
 loadExtras();
 loadSocial();
+
+// An alert or a shared link opening the installed app: go to the video it points at.
+window.launchQueue?.setConsumer(({ targetURL }) => {
+  if (targetURL && targetURL !== location.href && new URL(targetURL).pathname.includes("/v/")) location.assign(targetURL);
+});

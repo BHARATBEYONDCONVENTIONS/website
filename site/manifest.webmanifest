@@ -8,7 +8,7 @@
   "scope": "./",
   "display": "standalone",
   "handle_links": "preferred",
-  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "launch_handler": { "client_mode": ["focus-existing", "auto"] },
   "background_color": "#faf6ec",
   "theme_color": "#22272e",
   "categories": ["news"],

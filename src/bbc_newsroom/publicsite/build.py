@@ -45,19 +45,45 @@ PAGE = """<!doctype html>
 <main class="wrap watch{shape}">
 <a id="play" class="shot" href="https://www.youtube.com/watch?v={ident}"><img src="../../assets/thumbs/{thumb}" alt=""><i class="play" aria-hidden="true"></i></a>
 <h1>{title}</h1>
+<p id="sound" hidden><button class="btn" type="button">🔊 आवाज़ चालू करें</button></p>
 <p><a class="btn" href="../../">सभी खबरें देखें</a></p>
 </main>
 <script>
-document.getElementById("play").onclick = function (e) {{
-  e.preventDefault();
-  var f = document.createElement("iframe");
-  f.src = "https://www.youtube-nocookie.com/embed/{ident}?autoplay=1";
-  f.allow = "autoplay; encrypted-media; picture-in-picture";
-  f.allowFullscreen = true;
-  f.title = document.querySelector("h1").textContent;
-  f.className = "shot";
-  this.replaceWith(f);
-}};
+// Starts the video by itself, for readers who tapped an alert or a shared link. Where the phone
+// or browser will not start it with sound, it plays muted and offers a button for the sound.
+(function () {{
+  window.launchQueue?.setConsumer(({{ targetURL }}) => {{
+    if (targetURL && targetURL !== location.href && new URL(targetURL).pathname.includes("/v/")) location.assign(targetURL);
+  }});
+  var frame = document.createElement("iframe"), sound = document.getElementById("sound"), started = false;
+  var link = document.getElementById("play");
+  function send(message) {{ frame.contentWindow.postMessage(JSON.stringify(message), "https://www.youtube-nocookie.com"); }}
+  function command(name) {{ send({{ event: "command", func: name, args: [] }}); }}
+  frame.allow = "autoplay; encrypted-media; picture-in-picture";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.title = document.querySelector("h1").textContent;
+  frame.className = "shot";
+  addEventListener("message", function (e) {{
+    if (e.source !== frame.contentWindow) return;
+    var data;
+    try {{ data = JSON.parse(e.data); }} catch (error) {{ return; }}
+    var state = data.event === "onStateChange" ? data.info : data.info && data.info.playerState;
+    if (state === 1 || state === 3) started = true;
+  }});
+  frame.onload = function () {{
+    send({{ event: "listening", id: "{ident}" }});
+    setTimeout(function () {{
+      if (started) return;
+      command("mute");
+      command("playVideo");
+      sound.hidden = false;
+    }}, 2500);
+  }};
+  sound.onclick = function () {{ command("unMute"); command("playVideo"); sound.hidden = true; }};
+  frame.src = "https://www.youtube-nocookie.com/embed/{ident}?autoplay=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  link.replaceWith(frame);
+}})();
 </script>
 </body>
 </html>
