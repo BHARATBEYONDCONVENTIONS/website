@@ -82,7 +82,7 @@ function explainer(v) {
   picture.append(el("i", { className: "play", ariaHidden: "true" }));
   if (v.seconds) picture.append(el("span", { className: "length", textContent: `${Math.floor(v.seconds / 60)}:${String(v.seconds % 60).padStart(2, "0")}` }));
   shot.append(picture);
-  const tag = el("a", { className: "tag", href: "https://www.youtube.com/playlist?list=PLBcmCWdtuUsA", target: "_blank", rel: "noopener noreferrer", textContent: "गोल्डीबाना एक्सप्लेनर ›" });
+  const tag = el("a", { className: "tag", href: "https://www.youtube.com/playlist?list=PLBcmCWdtuUsA", target: "_blank", rel: "noopener noreferrer", textContent: "गोल्डीबना एक्सप्लेनर ›" });
   const url = encodeURIComponent(page(v)), text = encodeURIComponent(v.headline);
   const send = (name, href) => {
     const a = el("a", { href, target: "_blank", rel: "noopener noreferrer", title: name + " पर शेयर करें" }, icon(name));
