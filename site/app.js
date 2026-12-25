@@ -38,6 +38,55 @@ function rowOf(a, v) {
 function step(by) {
   if (queue[at + by]) play(queue[at + by]);
 }
+// The player for the video on screen and, once that is running, one loaded ahead for the next.
+const players = new Map();  // video id -> { frame, ready }
+let current = null;
+const tell = (p, msg) => p.frame.contentWindow?.postMessage(JSON.stringify(msg), "https://www.youtube-nocookie.com");
+const start = (p) => tell(p, { event: "command", func: "playVideo", args: [] });
+function load(v, auto) {
+  if (players.has(v.id)) return players.get(v.id);
+  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=${auto ? 1 : 0}&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  const p = { ready: false, frame: el("iframe", { title: v.headline, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true,
+    referrerPolicy: "strict-origin-when-cross-origin", src }) };
+  p.frame.onload = () => {
+    p.ready = true;
+    tell(p, { event: "listening", id: v.id });  // asks YouTube to report when the video plays and ends
+    if (p === current && !auto) start(p);
+  };
+  players.set(v.id, p);
+  $("player-frame").append(p.frame);  // never moved afterwards: moving an iframe loads it again
+  return p;
+}
+function show(v) {
+  const next = queue[at + 1];
+  players.forEach((p, id) => { if (id !== v.id && id !== next?.id) { p.frame.remove(); players.delete(id); } });
+  const loaded = players.has(v.id);
+  current = load(v, true);
+  current.over = current.playing = false;
+  current.last = 0;
+  players.forEach((p) => p.frame.classList.toggle("on", p === current));
+  if (loaded && current.ready) start(current);
+}
+addEventListener("message", (e) => {
+  if (!current || e.source !== current.frame.contentWindow) return;
+  let data;
+  try { data = JSON.parse(e.data); } catch { return; }
+  const state = data.event === "onStateChange" ? data.info : data.info?.playerState;
+  if (data.info?.duration > 0) current.length = data.info.duration;
+  if (state === 1) {
+    current.playing = true;
+    if (queue[at + 1]) load(queue[at + 1], false);
+  }
+  // Shorts start again instead of ending, so also move on when the clock reaches the end or jumps back to the start
+  const t = data.info?.currentTime;
+  let over = state === 0;
+  if (typeof t === "number") {
+    over ||= (current.length && t >= current.length - 0.4) || (v_short() && current.last > 3 && t < 1);
+    current.last = t;
+  }
+  if (over && current.playing && !current.over) { current.over = true; step(1); }
+});
+const v_short = () => Boolean(queue[at]?.short);
 function play(v, list) {
   if (list) queue = list;
   at = queue.findIndex((x) => x.id === v.id);
@@ -47,8 +96,7 @@ function play(v, list) {
   $("player-title").textContent = v.headline;
   $("player-open").href = watch(v);
   $("player-share").onclick = (e) => share(v.headline, page(v), e.target);
-  $("player-frame").replaceChildren(el("iframe", { title: v.headline, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true,
-    referrerPolicy: "strict-origin-when-cross-origin", src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1` }));
+  show(v);
   if (!$("player").open) $("player").showModal();
 }
 // A real link, so it still works without scripts or in a new tab; a plain click plays it here.
@@ -322,7 +370,7 @@ $("player").onkeydown = (e) => {
 };
 $("player-close").onclick = () => $("player").close();
 $("player").onclick = (e) => { if (e.target === $("player")) $("player").close(); };
-$("player").onclose = () => $("player-frame").replaceChildren();  // stops the sound
+$("player").onclose = () => { $("player-frame").replaceChildren(); players.clear(); current = null; };  // stops the sound
 loadVideos();
 loadDigest();
 loadExtras();

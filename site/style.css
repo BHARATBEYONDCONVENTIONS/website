@@ -140,8 +140,9 @@ h2{font-size:1.55rem}
 
 dialog{width:min(960px,94vw);padding:0;border:2px solid var(--gold);border-radius:14px;background:var(--card);color:var(--ink);overflow:hidden}
 dialog::backdrop{background:rgba(10,12,16,.82)}
-.frame{aspect-ratio:16/9;background:#000}
-.frame iframe{width:100%;height:100%;border:0;display:block}
+.frame{position:relative;aspect-ratio:16/9;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;pointer-events:none}
+.frame iframe.on{opacity:1;pointer-events:auto}
 .player-info{padding:14px 18px 18px}
 .player-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .steps{position:fixed;left:22px;right:22px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
@@ -273,3 +274,12 @@ dialog.sheet,dialog.reels,#inbox:not(:modal){position:fixed;top:0;bottom:auto;le
 dialog.reels{overflow:hidden}
 @media print{.appbar,.top,.ticker,.places,.channels,#wa-band,dialog{display:none!important}}
 body.page-explainers .ticker,body.page-explainers main>:not(#explainers){display:none!important}
+/* each section on its own panel, as The Deep Dive is */
+#news,#popular,#ground,#rajdhani{margin-top:34px;padding:22px 20px 26px;border-radius:14px;border:1px solid var(--line);color:var(--ink)}
+#ground,#rajdhani{width:calc(100% - 36px);max-width:1204px}
+.halves{align-items:stretch}
+#news{background:var(--card)}
+#popular{background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+#ground{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+#rajdhani{background:color-mix(in srgb,#4a6fa5 10%,var(--card))}
+@media (max-width:560px){#news,#popular,#ground,#rajdhani{padding:16px 12px 18px}#ground,#rajdhani{width:calc(100% - 24px)}}
