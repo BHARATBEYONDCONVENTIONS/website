@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,16 +28,21 @@ jobs:
           python-version: '3.12'
       - name: Read the channels
         continue-on-error: true
-        run: python -m bbc_newsroom.publicsite.videos --site site
+        run: python -m bbc_newsroom.publicsite.videos --site site ${{ github.event_name == 'schedule' && '--if-new' || '' }}
       - name: Keep what was read
+        id: keep
         run: |
           git config user.name "site refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/videos.json site/assets/thumbs
-          git diff --cached --quiet || (git commit -m "Refresh videos" && git push)
+          git diff --cached --quiet || (git commit -m "Refresh videos" && git push && echo "changed=yes" >> "$GITHUB_OUTPUT")
+      # a scheduled look that found nothing does not publish the same site again
       - name: Build
+        if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'
         run: python -m bbc_newsroom.publicsite.build --site site --out dist
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'
         with:
           path: dist
       - uses: actions/deploy-pages@v5
+        if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'

@@ -183,9 +183,19 @@ function section(name, box, items, kind) {
   $(name).hidden = !items.length;
   $(box).replaceChildren(...items.map((v) => tile(v, kind)));
 }
+// New uploads reach an app that is already open: it reloads when nothing is being watched, read or searched.
+const idsOf = (d) => [...(d.videos || []), ...Object.values(d.lists || {}).flat()].map((v) => v.id).sort().join();
+let have = null;
+async function lookForNew() {
+  if (have === null || document.hidden || document.querySelector("dialog[open]") || $("q").value || scrollY > 200) return;
+  try { if (idsOf(await fetchJson("data/videos.json")) !== have) location.reload(); } catch { /* offline: try later */ }
+}
+setInterval(lookForNew, 180000);
+document.addEventListener("visibilitychange", lookForNew);
 async function loadVideos() {
   try {
     const data = await fetchJson("data/videos.json");
+    have = idsOf(data);
     videos = Array.isArray(data.videos) ? data.videos : [];
     lists = data.lists || {};
     apart = new Set(Object.values(data.section_ids || {}).flat());

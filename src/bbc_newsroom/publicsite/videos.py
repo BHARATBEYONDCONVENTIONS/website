@@ -325,12 +325,31 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     return failed
 
 
+def nothing_new(site: Path, channel: str, playlists: dict, get=fetch, now: datetime | None = None) -> bool:
+    """A quick look, so that the site can be checked often: the newest uploads are already on it."""
+    try:
+        data = json.loads((site / "data" / "videos.json").read_text(encoding="utf-8"))
+        if (now or datetime.now(timezone.utc)) - datetime.fromisoformat(data["updated"]) > timedelta(minutes=25):
+            return False  # due for the full read anyway: view counts and removed videos
+        known = {v["id"] for group in [data["videos"], *data["lists"].values()] for v in group} | set(data.get("restricted", []))
+        newest = parse(get(FEED + channel))[:3]
+        if "khabarmach" in playlists:
+            newest += parse_playlist(get(PLAYLIST + playlists["khabarmach"]))[:3]
+        return bool(newest) and all(v["id"] in known for v in newest)
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
+        return False
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--site", default="site")
+    ap.add_argument("--if-new", action="store_true", help="read everything only when there is a new upload")
     args = ap.parse_args(argv)
     site = Path(args.site)
     config = json.loads((site / "data" / "social.json").read_text(encoding="utf-8"))
+    if args.if_new and nothing_new(site, config["youtube"]["channelId"], config.get("playlists") or {}):
+        print("No new upload.")
+        return 0
     try:
         failed = run(site, config["youtube"]["channelId"], playlists=config.get("playlists"), popular=config.get("popular"))
     except (OSError, ValueError) as error:
