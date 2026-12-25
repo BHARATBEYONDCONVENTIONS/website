@@ -1,0 +1,112 @@
+"""The copy of the site that goes online: everything in site/ except notes and unapproved items.
+
+Anything in the uploaded folder can be downloaded, whether or not a page shows it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import tempfile
+from html import escape
+from pathlib import Path
+
+
+def write(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False, suffix=".tmp") as handle:
+        json.dump(data, handle, ensure_ascii=False, indent=1)
+    Path(handle.name).replace(path)  # the site never reads a half-written file
+
+
+# One page per video, so a forwarded link opens the website and shows the picture and headline.
+# YouTube's player loads only when the reader presses play.
+PAGE = """<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | Bharat Beyond Conventions</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bharat Beyond Conventions">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{text}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a href="../../"><img class="logo" src="../../assets/logo-horizontal-light.svg" alt="Bharat Beyond Conventions"></a></div></header>
+<main class="wrap watch{shape}">
+<a id="play" class="shot" href="https://www.youtube.com/watch?v={ident}"><img src="../../assets/thumbs/{thumb}" alt=""><i class="play" aria-hidden="true"></i></a>
+<h1>{title}</h1>
+<p><a class="btn" href="../../">सभी खबरें देखें</a></p>
+</main>
+<script>
+document.getElementById("play").onclick = function (e) {{
+  e.preventDefault();
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/{ident}?autoplay=1";
+  f.allow = "autoplay; encrypted-media; picture-in-picture";
+  f.allowFullscreen = true;
+  f.title = document.querySelector("h1").textContent;
+  f.className = "shot";
+  this.replaceWith(f);
+}};
+</script>
+</body>
+</html>
+"""
+
+
+def pages(site: Path) -> int:
+    """Writes v/<video id>/index.html for every video in data/videos.json."""
+    try:
+        data = json.loads((site / "data" / "videos.json").read_text(encoding="utf-8"))
+        base = json.loads((site / "data" / "social.json").read_text(encoding="utf-8")).get("siteUrl", "")
+    except (OSError, ValueError):
+        return 0
+    found = {v["id"]: v for group in [data.get("videos", []), *data.get("lists", {}).values()]
+             for v in group if re.fullmatch(r"[\w-]{11}", v.get("id", ""))}
+    base = base.rstrip("/") + "/" if base else ""
+    for ident, video in found.items():
+        thumb = video.get("thumb") or f"{ident}.jpg"
+        folder = site / "v" / ident
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(PAGE.format(
+            ident=ident, thumb=escape(thumb), title=escape(video.get("headline", "")),
+            text=escape(video.get("summary") or "जनता की आवाज़। जनता का विश्वास।"),
+            url=escape(f"{base}v/{ident}/"), image=escape(f"{base}assets/thumbs/{thumb}"),
+            shape=" short" if video.get("short") else ""), encoding="utf-8")
+    return len(found)
+
+
+def run(site: Path, out: Path) -> Path:
+    if out.exists():
+        shutil.rmtree(out)
+    shutil.copytree(site, out, ignore=shutil.ignore_patterns("*.md", "*.tmp"))
+    extras = out / "data" / "extras.json"
+    if extras.exists():
+        data = json.loads(extras.read_text(encoding="utf-8"))
+        public = {k: [i for i in v if i.get("approved") is True] if isinstance(v, list) else v
+                  for k, v in data.items()}
+        extras.write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
+    pages(out)
+    return out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, default=Path("site"))
+    parser.add_argument("--out", type=Path, default=Path("dist/public-site"))
+    args = parser.parse_args()
+    print(run(args.site, args.out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

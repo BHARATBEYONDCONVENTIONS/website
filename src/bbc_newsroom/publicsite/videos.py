@@ -1,0 +1,288 @@
+"""The newsroom's own latest videos for the public site, with their pictures saved next to it.
+
+YouTube's public feed holds only the channel's newest 15, so earlier imports are kept for KEEP_DAYS.
+Playlists named in social.json (other programmes) are read from their public playlist page.
+    python -m bbc_newsroom.publicsite.videos --site site
+"""
+import argparse
+import json
+import re
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from bbc_newsroom.publicsite import build
+
+from .build import write
+
+FEED = "https://www.youtube.com/feeds/videos.xml?channel_id="
+THUMB = "https://i.ytimg.com/vi/{id}/{size}.jpg"
+SIZES = ("maxresdefault", "sddefault", "hqdefault")
+KEEP_DAYS = 14
+NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015",
+      "m": "http://search.yahoo.com/mrss/"}
+VIDEO_ID = re.compile(r"[\w-]{11}")
+
+
+PLAYLIST = "https://www.youtube.com/playlist?list="
+WATCH = "https://www.youtube.com/watch?v="
+SHOW = {"goldybana": 8, "khabarmach": 12, "ground": 6, "rajdhani": 6}
+OWN_SECTION = ("ground", "rajdhani")  # their videos have a section each, so they stay out of the news  # newest items shown from each playlist
+# "Most watched" is for programmes, not news: a title needs one of these words, or the video is an explainer.
+PROGRAMME = re.compile(r"deep dive|interview|इंटरव्यू|ground report|ग्राउंड रिपोर्ट", re.I)
+MOST = 8
+TOP_DAYS = 3  # "top news" is the most viewed news published this recently
+
+
+def count_views(text: str) -> dict:
+    """"31k" or "1.2K views" as a number, under "views"; nothing when the text is something else."""
+    found = re.fullmatch(r"([\d.]+)([KkMm]?)(?: views)?", text or "")
+    if not found:
+        return {}
+    return {"views": int(float(found[1]) * {"": 1, "k": 1000, "m": 1000000}[found[2].lower()])}
+
+
+def fetch(url: str, tries: int = 3) -> bytes:
+    """YouTube's feed now and then answers 404 or 503 for a while; try again before giving up."""
+    request = urllib.request.Request(url, headers={"User-Agent": "newsroom-site/1.0"})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read(5_000_000)
+        except OSError:
+            if attempt == tries - 1 or "feeds" not in url:
+                raise
+            time.sleep(5 * (attempt + 1))
+
+
+def split_title(title: str) -> dict:
+    """"जगह : शीर्षक | The Deep Dive" into place, headline and programme."""
+    title = " ".join(title.split())
+    programme = None
+    head, bar, tail = title.rpartition("|")
+    if bar and "deep dive" in tail.casefold():
+        title, programme = head.strip(), "The Deep Dive"
+    place, colon, rest = title.partition(" : ")
+    if not (colon and rest.strip() and len(place) <= 24):
+        place, rest = None, title
+    return {"place": place.strip() if place else None, "headline": rest.strip(), "programme": programme}
+
+
+def parse(feed: bytes) -> list:
+    out = []
+    for entry in ET.fromstring(feed).findall("a:entry", NS):
+        ident = entry.findtext("y:videoId", default="", namespaces=NS)
+        title = entry.findtext("a:title", default="", namespaces=NS)
+        published = entry.findtext("a:published", default="", namespaces=NS)
+        if not (VIDEO_ID.fullmatch(ident) and title and published):
+            continue
+        text = entry.findtext("m:group/m:description", default="", namespaces=NS)
+        summary = " ".join(re.sub(r"(#|https?://)\S+", "", text.split("\n\n")[0]).split())
+        out.append({"id": ident, "published": published, "summary": summary[:220], **split_title(title)})
+    return out
+
+
+def merge(existing: list, fresh: list, now: datetime) -> list:
+    keep = {v["id"]: v for v in existing}
+    keep.update({v["id"]: {**keep.get(v["id"], {}), **v} for v in fresh})
+    limit = now - timedelta(days=KEEP_DAYS)
+    recent = (v for v in keep.values() if datetime.fromisoformat(v["published"]) > limit)
+    return sorted(recent, key=lambda v: datetime.fromisoformat(v["published"]), reverse=True)
+
+
+def walk(node):
+    if isinstance(node, dict):
+        yield node
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            yield from walk(child)
+
+
+def parse_playlist(page: bytes) -> list:
+    """Videos and Shorts of a playlist page, in the page's order."""
+    found = re.search(r"var ytInitialData = (\{.*?\});</script>", page.decode("utf-8", "replace"), re.S)
+    if not found:
+        raise ValueError("not a playlist page")
+    out = []
+    for node in walk(json.loads(found.group(1))):
+        extra = {}
+        try:
+            if "playlistVideoRenderer" in node:
+                video = node["playlistVideoRenderer"]
+                ident, title, short = video["videoId"], video["title"]["runs"][0]["text"], False
+            elif "shortsLockupViewModel" in node:
+                video = node["shortsLockupViewModel"]
+                ident = video["onTap"]["innertubeCommand"]["reelWatchEndpoint"]["videoId"]
+                title, short = video["overlayMetadata"]["primaryText"]["content"], True
+                extra = count_views(video["overlayMetadata"].get("secondaryText", {}).get("content"))
+            elif "lockupViewModel" in node:
+                video = node["lockupViewModel"]
+                meta = video["metadata"]["lockupMetadataViewModel"]
+                ident, title, short = video["contentId"], meta["title"]["content"], False
+                rows = meta["metadata"]["contentMetadataViewModel"]["metadataRows"]
+                texts = [p.get("text", {}).get("content", "") for r in rows for p in r.get("metadataParts", [])]
+                extra = next(filter(None, map(count_views, texts)), {})
+            else:
+                continue
+        except (KeyError, IndexError, TypeError):
+            continue  # a removed or private entry
+        title = " ".join(title.replace("*", "").split())
+        if VIDEO_ID.fullmatch(ident) and title:
+            out.append({"id": ident, "headline": title, "short": short, **extra})
+    return out
+
+
+def published(ident: str, get=fetch) -> str | None:
+    found = re.search(rb'"publishDate":"([^"]+)"', get(WATCH + ident))
+    return found.group(1).decode() if found else None
+
+
+def playlist(ident: str, existing: list, count: int, get=fetch) -> list:
+    known = {v["id"]: v for v in existing}
+    out = []
+    for video in parse_playlist(get(PLAYLIST + ident))[:count]:
+        date = known.get(video["id"], {}).get("published") or published(video["id"], get)
+        if date:
+            parts = split_title(video["headline"])
+            out.append({**video, "published": date, "place": parts["place"], "headline": parts["headline"], "summary": ""})
+    if not out:
+        raise ValueError("the playlist has no videos")
+    return sorted(out, key=lambda v: datetime.fromisoformat(v["published"]), reverse=True)
+
+
+def most_watched(popular: list, explainers: set, get=fetch) -> list:
+    """The most viewed programmes across the channels' popular lists."""
+    found = {}
+    for ident in popular:
+        for video in parse_playlist(get(PLAYLIST + ident)):
+            if "views" in video and (video["id"] in explainers or PROGRAMME.search(video["headline"])):
+                found[video["id"]] = {**video, "place": None, "summary": ""}
+    if not found:
+        raise ValueError("no programmes in the popular lists")
+    return sorted(found.values(), key=lambda v: v["views"], reverse=True)[:MOST]
+
+
+def top_news(sources: list, existing: list, now: datetime, get=fetch, count: int = 6,
+             skip: set = frozenset()) -> list:
+    """The most viewed recent news. sources are playlist ids: the channel's popular list and news playlists."""
+    found = {}
+    for ident in sources:
+        for video in parse_playlist(get(PLAYLIST + ident)):
+            if "views" in video and video["id"] not in skip and not PROGRAMME.search(video["headline"]):
+                found[video["id"]] = video
+    known = {v["id"]: v for v in existing}
+    limit, out = now - timedelta(days=TOP_DAYS), []
+    for video in sorted(found.values(), key=lambda v: v["views"], reverse=True)[:40]:
+        date = known.get(video["id"], {}).get("published") or published(video["id"], get)
+        if date and datetime.fromisoformat(date) > limit:
+            parts = split_title(video["headline"])
+            out.append({**video, "published": date, "place": parts["place"], "headline": parts["headline"], "summary": ""})
+        if len(out) == count:
+            break
+    if not out:
+        raise ValueError("no recent news with view counts")
+    return out
+
+
+def thumbnail(ident: str, folder: Path, get=fetch, sizes=SIZES) -> str | None:
+    """The best picture YouTube has, saved once; None leaves the card without one."""
+    target = folder / f"{ident}.jpg"
+    if target.exists():
+        return target.name
+    for size in sizes:
+        try:
+            data = get(THUMB.format(id=ident, size=size))
+        except OSError:
+            continue
+        if data.startswith(b"\xff\xd8"):
+            folder.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            return target.name
+    return None
+
+
+def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playlists: dict | None = None,
+        popular: list | None = None) -> list:
+    """Each source that fails keeps what it had; returns the names of the ones that failed."""
+    out, folder = site / "data" / "videos.json", site / "assets" / "thumbs"
+    try:
+        data = json.loads(out.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    videos, lists = data.get("videos", []), data.get("lists", {})
+    moment, failed = now or datetime.now(timezone.utc), []
+    try:
+        fresh = parse(get(FEED + channel))
+        if not fresh:
+            raise ValueError("the feed has no videos")
+        videos = merge(videos, fresh, moment)
+    except (OSError, ValueError, ET.ParseError):
+        failed.append("channel")
+    for name, ident in (playlists or {}).items():
+        try:
+            lists[name] = playlist(ident, lists.get(name, []), SHOW.get(name, 12), get)
+        except (OSError, ValueError):
+            failed.append(name)
+    if popular:
+        try:
+            explainers = {v["id"] for v in lists.get("goldybana", [])}
+            if "goldybana" in (playlists or {}):
+                explainers |= {v["id"] for v in parse_playlist(get(PLAYLIST + playlists["goldybana"]))}
+            lists["popular"] = most_watched(popular, explainers, get)
+        except (OSError, ValueError):
+            failed.append("popular")
+    previous = data.get("section_ids", {})
+    sections = {}
+    for name in OWN_SECTION:
+        if name not in (playlists or {}):
+            continue
+        sections[name] = previous.get(name, [])
+        try:
+            sections[name] = [v["id"] for v in parse_playlist(get(PLAYLIST + playlists[name]))] or sections[name]
+        except (OSError, ValueError):
+            pass  # keep the last list
+    news = (popular or [])[:1] + [p for name, p in (playlists or {}).items() if name == "khabarmach"]
+    if news:
+        try:
+            lists["top"] = top_news(news, lists.get("top", []) + videos + lists.get("khabarmach", []), moment, get, skip={i for ids in sections.values() for i in ids})
+        except (OSError, ValueError):
+            failed.append("top")
+    if len(failed) == 1 + len(playlists or {}) + bool(popular) + bool(news):
+        raise ValueError("nothing could be read")
+    everything = videos + [v for group in lists.values() for v in group]
+    for video in everything:
+        sizes = ("oar2", *SIZES) if video.get("short") else SIZES
+        video["thumb"] = thumbnail(video["id"], folder, get, sizes)
+    write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections})
+    used = {v["thumb"] for v in everything}
+    for old in folder.glob("*.jpg"):
+        if old.name not in used:
+            old.unlink()
+    return failed
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--site", default="site")
+    args = ap.parse_args(argv)
+    site = Path(args.site)
+    config = json.loads((site / "data" / "social.json").read_text(encoding="utf-8"))
+    try:
+        failed = run(site, config["youtube"]["channelId"], playlists=config.get("playlists"), popular=config.get("popular"))
+    except (OSError, ValueError) as error:
+        print(f"Nothing read, site left as it was: {type(error).__name__}", file=sys.stderr)
+        return 1
+    build.pages(site)
+    data = json.loads((site / "data" / "videos.json").read_text(encoding="utf-8"))
+    print(f"channel {len(data['videos'])}, " + ", ".join(f"{k} {len(v)}" for k, v in data["lists"].items()))
+    if failed:
+        print("Kept the last copy for: " + ", ".join(failed), file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

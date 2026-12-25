@@ -1,0 +1,242 @@
+"use strict";
+// Everything from the data files is inserted as text, never as HTML.
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props);
+  kids.forEach((k) => node.append(k));
+  return node;
+};
+const https = (u) => { try { const x = new URL(u); return x.protocol === "https:" ? x : null; } catch { return null; } };
+const fetchJson = (path) => fetch(path, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(path); return r.json(); });
+const dayName = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+/* ---------- Videos ---------- */
+let videos = [], apart = new Set(), lists = {}, news = [], place = "", tab = "top";
+const watch = (v) => "https://www.youtube.com/watch?v=" + v.id;
+// The link readers forward: the video's own page on this website.
+const page = (v) => new URL(`v/${encodeURIComponent(v.id)}/`, location.href.split("#")[0]).href;
+function ago(iso) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (mins < 60) return `${mins} मिनट पहले`;
+  if (mins < 1440) return `${Math.floor(mins / 60)} घंटे पहले`;
+  return new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "long" });
+}
+async function share(title, url, button) {
+  if (navigator.share) return navigator.share({ title, url }).catch(() => {});
+  try { await navigator.clipboard.writeText(url); button.textContent = "लिंक कॉपी हुआ"; } catch { button.textContent = "कॉपी नहीं हुआ"; }
+  setTimeout(() => (button.textContent = "शेयर करें"), 1800);
+}
+function play(v) {
+  $("player").classList.toggle("short", Boolean(v.short));
+  $("player-title").textContent = v.headline;
+  $("player-open").href = watch(v);
+  $("player-share").onclick = (e) => share(v.headline, page(v), e.target);
+  $("player-frame").replaceChildren(el("iframe", { title: v.headline, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true,
+    referrerPolicy: "strict-origin-when-cross-origin", src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1` }));
+  $("player").showModal();
+}
+// A real link, so it still works without scripts or in a new tab; a plain click plays it here.
+function tile(v, kind, eager) {
+  const a = el("a", { className: "tile " + kind, href: page(v), target: "_blank", rel: "noopener" });
+  const shot = el("span", { className: "shot" });
+  if (/^[\w-]{11}\.jpg$/.test(v.thumb || "")) shot.append(el("img", { src: "assets/thumbs/" + v.thumb, alt: "", loading: eager ? "eager" : "lazy", decoding: "async" }));
+  shot.append(el("i", { className: "play", ariaHidden: "true" }));
+  const text = el("span", { className: "text" });
+  const label = v.place || (v.short && kind !== "clip" ? "खबरमच" : "");
+  if (label) text.append(el("span", { className: "stamp", textContent: label }));
+  text.append(el("strong", { textContent: v.headline }));
+  if (kind === "lead" && v.summary) text.append(el("span", { className: "summary", textContent: v.summary }));
+  if (v.views) text.append(el("small", { textContent: new Intl.NumberFormat("hi-IN", { notation: "compact" }).format(v.views) + " व्यूज़" }));
+  else text.append(el("time", { dateTime: v.published, textContent: ago(v.published) }));
+  a.append(shot, text);
+  return clickable(a, v);
+}
+function clickable(a, v) {
+  a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); play(v); };
+  return a;
+}
+function newsList() {
+  // "top" is the most viewed of the week; "new" is by time and can be narrowed to a district.
+  const top = lists.top || [];
+  if (!top.length) tab = "new";
+  $("news-tabs").hidden = !top.length;
+  $("places").hidden = tab !== "new";
+  const featured = (lists.khabarmach || [])[0];  // already shown in the tall video above
+  const list = tab === "top" ? top : news.filter((v) => !apart.has(v.id) && (place ? v.place === place : v !== featured));
+  $("news-list").replaceChildren(...list.slice(0, 6).map((v) => tile(v, "card")));
+  $("empty").hidden = Boolean(list.length);
+}
+function search() {
+  const needle = $("q").value.trim().toLowerCase();
+  const all = new Map([...videos, ...Object.values(lists).flat()].map((v) => [v.id, v]));
+  const list = needle ? [...all.values()].filter((v) => `${v.headline} ${v.place || ""} ${v.summary || ""}`.toLowerCase().includes(needle)) : [];
+  $("latest").hidden = !needle;
+  $("grid").replaceChildren(...list.map((v) => tile(v, "card")));
+  $("meta").textContent = needle ? (list.length ? `${list.length} वीडियो` : "कोई खबर नहीं मिली।") : "";
+}
+function places() {
+  const count = new Map();
+  news.forEach((v) => !apart.has(v.id) && v.place && count.set(v.place, (count.get(v.place) || 0) + 1));
+  const names = ["", ...[...count.keys()].sort((a, b) => count.get(b) - count.get(a))];
+  const buttons = names.map((name) => {
+    const b = el("button", { type: "button", textContent: name || "सभी" });
+    b.setAttribute("aria-pressed", name === place);
+    b.onclick = () => { place = name; buttons.forEach((x, i) => x.setAttribute("aria-pressed", names[i] === place)); newsList(); };
+    return b;
+  });
+  $("places").replaceChildren(...buttons);
+}
+function section(name, box, items, kind) {
+  $(name).hidden = !items.length;
+  $(box).replaceChildren(...items.map((v) => tile(v, kind)));
+}
+async function loadVideos() {
+  try {
+    const data = await fetchJson("data/videos.json");
+    videos = Array.isArray(data.videos) ? data.videos : [];
+    lists = data.lists || {};
+    apart = new Set(Object.values(data.section_ids || {}).flat());
+    if (data.updated) $("updated").textContent = "अपडेट: " + new Date(data.updated).toLocaleString("hi-IN");
+  } catch { videos = []; }
+  // News: the channel's own videos that are not programmes, plus Khabarmach's news Shorts, newest first.
+  news = [...videos.filter((v) => !v.programme), ...(lists.khabarmach || [])].sort((a, b) => new Date(b.published) - new Date(a.published));
+  const first = (lists.goldybana || [])[0];
+  $("goldybana").hidden = !first;
+  if (first) $("lead").replaceChildren(tile(first, "lead", true));
+  const clip = (lists.khabarmach || [])[0];
+  $("clipbox").hidden = !clip;
+  if (clip) $("clip").replaceChildren(tile(clip, "clip", true));
+  section("ground", "ground-grid", (lists.ground || []).slice(0, 6), "card");
+  section("rajdhani", "rajdhani-grid", (lists.rajdhani || []).slice(0, 6), "card");
+  section("popular", "popular-grid", (lists.popular || []).slice(0, 6), "card");
+  section("deep", "deep-grid", videos.filter((v) => v.programme).slice(0, 4), "card");
+  // two copies, so the strip loops without a gap; the second is hidden from screen readers
+  const run = news.slice(0, 8);
+  [...run, ...run].forEach((v, i) => {
+    const a = el("a", { href: page(v), textContent: v.headline });
+    if (i >= run.length) { a.ariaHidden = "true"; a.tabIndex = -1; }
+    a.onclick = (e) => { e.preventDefault(); play(v); };
+    $("ticker-items").append(a);
+  });
+  $("ticker").hidden = !run.length;
+  places();
+  const tabs = [...$("news-tabs").children];
+  tabs.forEach((b) => (b.onclick = () => { tab = b.dataset.tab; tabs.forEach((x) => x.setAttribute("aria-pressed", x === b)); newsList(); }));
+  newsList();
+  $("q").oninput = () => { search(); if ($("q").value) $("latest").scrollIntoView({ block: "start" }); };
+  menu();
+}
+// Menu entries for sections that have nothing to show stay out of the way.
+const menu = () => document.querySelectorAll("[data-needs]").forEach((a) => (a.hidden = $(a.dataset.needs).hidden));
+
+/* ---------- Daily digest text columns (shown once the exporter has run) ---------- */
+async function loadDigest() {
+  let data;
+  try { data = await fetchJson("data/digest.json"); } catch { return; }
+  const articles = Array.isArray(data.articles) ? data.articles : [];
+  const days = [...new Set(articles.map((a) => a.date))].sort().reverse();
+  if (!days.length) return;
+  const show = (day) => $("columns").replaceChildren(...articles.filter((a) => a.date === day).map((a) => {
+    const node = el("article", { className: "story", id: a.id });
+    if (a.place) node.append(el("span", { className: "stamp", textContent: a.place }));
+    node.append(el("h3", { textContent: a.headline }), ...a.body.map((line) => el("p", { textContent: line })));
+    return node;
+  }));
+  days.forEach((d) => $("day").append(el("option", { value: d, textContent: dayName(d) })));
+  $("day").onchange = () => show($("day").value);
+  show(days[0]);
+  $("digest").hidden = false;
+  menu();
+}
+
+/* ---------- Extras from the internal digest (only items marked approved) ---------- */
+const MONTHS = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+// "22-30 दिसंबर" or "1-2 मई 2027"; a month earlier than the digest's own belongs to the next year.
+function when(label, digest) {
+  const m = /^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(\S+)(?:\s+(\d{4}))?/.exec(label || "");
+  const base = /(\S+)\s+(\d{4})$/.exec(digest || "");
+  if (!m || !base || MONTHS.indexOf(m[3]) < 0) return null;
+  const month = MONTHS.indexOf(m[3]);
+  const year = m[4] ? +m[4] : +base[2] + (month < MONTHS.indexOf(base[1]) ? 1 : 0);
+  return { day: m[2] ? `${m[1]}-${m[2]}` : m[1], month: m[3], end: new Date(year, month, +(m[2] || m[1]), 23, 59) };
+}
+async function loadExtras() {
+  let x;
+  try { x = await fetchJson("data/extras.json"); } catch { return; }
+  const ok = (list) => (Array.isArray(list) ? list : []).filter((i) => i && i.approved === true && typeof i.text === "string");
+  const leads = ok(x.leads), topics = ok(x.explainers);
+  const dates = ok(x.dates).map((d) => ({ ...d, at: when(d.when, x.digest) })).filter((d) => d.at && d.at.end >= new Date());
+  $("leads-box").hidden = !leads.length;
+  $("leads").replaceChildren(...leads.map((l) => el("article", { className: "story" }, el("h3", { textContent: l.text }))));
+  $("dates-box").hidden = !dates.length;
+  dates.sort((a, b) => a.at.end - b.at.end).slice(0, 10).forEach((d) => $("dates").append(el("li", {},
+    el("span", { className: "leaf" }, el("b", { textContent: d.at.day }), el("small", { textContent: d.at.month })), el("span", { textContent: d.text }))));
+  $("explain-box").hidden = !topics.length;
+  topics.forEach((t) => $("explainers").append(el("li", { textContent: t.text })));
+}
+
+/* ---------- Social ---------- */
+// Plain links with icons; nothing is loaded from those sites. The icon markup is fixed here, never data.
+const ICONS = {
+  YouTube: '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#b90526"/>',
+  Facebook: '<path fill="currentColor" d="M14 22v-8h3l.5-3.5H14V8.4c0-1 .3-1.7 1.8-1.7h1.9V3.6c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.4h-3V14h3v8z"/>',
+  Instagram: '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/>',
+  X: '<path fill="currentColor" d="M3 3h5l4.500 6.100L17.800 3H20l-6.500 7.400L21 21h-5l-4.800-6.600L5.400 21H3.200l6.900-7.900z"/>',
+  WhatsApp: '<path fill="none" stroke="currentColor" stroke-width="2" d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.200z"/><path fill="currentColor" d="M9 7.500c.4 0 .7 0 .9.500l.8 1.900-.8 1.100c.8 1.600 1.900 2.700 3.600 3.500l.9-1.100 2 .9c0 1.200-.9 2.100-2.100 2.100-3.300-.2-7.100-4-7.100-6.900 0-.9.8-2 1.800-2z"/>',
+};
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = ICONS[name];
+  return svg;
+}
+function link(url, label) { return el("a", { href: url.href, target: "_blank", rel: "noopener noreferrer", textContent: label }); }
+async function loadSocial() {
+  let cfg = {};
+  try { cfg = await fetchJson("data/social.json"); } catch { /* shown as empty below */ }
+  const profiles = [
+    ["YouTube", "YT", https((cfg.youtube || {}).url)],
+    ["Facebook", "f", https((cfg.facebook || {}).pageUrl)],
+    ["Instagram", "IG", https((cfg.instagram || {}).profileUrl)],
+    ["X", "X", /^[A-Za-z0-9_]{1,15}$/.test((cfg.x || {}).handle || "") ? new URL("https://x.com/" + cfg.x.handle) : null],
+    ["WhatsApp", "WA", https((cfg.whatsapp || {}).channelUrl)],
+  ].filter((p) => p[2]);
+  // YouTube and X have links that ask the visitor to subscribe / follow at once. The others have none,
+  // so their page opens, where the follow button is one tap away.
+  const follow = (name, url) => {
+    if (name === "X") return new URL("https://x.com/intent/follow?screen_name=" + cfg.x.handle);
+    const to = new URL(url);
+    if (name === "YouTube") to.searchParams.set("sub_confirmation", "1");
+    return to;
+  };
+  const icons = profiles.map(([name, , url]) => {
+    const handle = name === "WhatsApp" ? "WhatsApp चैनल" : "@" + url.pathname.split("/").filter(Boolean).pop().replace(/^@/, "");
+    const action = name === "YouTube" ? "सब्सक्राइब करें" : name === "WhatsApp" ? "जॉइन करें" : "फॉलो करें";
+    const a = link(follow(name, url), "");
+    a.className = "follow";
+    a.setAttribute("aria-label", `${name} ${handle} — ${action}`);
+    a.append(el("span", { className: "social-icon" }, icon(name)), el("span", { className: "who" }, el("small", { textContent: handle }), el("b", { textContent: action })));
+    return a;
+  });
+  $("channels").replaceChildren(...icons);
+  $("nosocial").hidden = profiles.length > 0;
+  $("chips").replaceChildren(...profiles.map(([name, , url]) => {
+    const a = link(follow(name, url), "");
+    const label = name + (name === "YouTube" ? " सब्सक्राइब करें" : " पर फॉलो करें");
+    a.className = "chip"; a.setAttribute("aria-label", label); a.title = label; a.append(icon(name)); return a;
+  }));
+  const wa = profiles.find((p) => p[0] === "WhatsApp");
+  if (wa) { $("wa-link").href = wa[2].href; $("wa-band").hidden = false; }
+  $("foot-links").replaceChildren(...profiles.map(([name, , url]) => link(url, name)));
+}
+
+$("year").textContent = new Date().getFullYear();
+$("today").textContent = new Date().toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long" });
+$("player-close").onclick = () => $("player").close();
+$("player").onclick = (e) => { if (e.target === $("player")) $("player").close(); };
+$("player").onclose = () => $("player-frame").replaceChildren();  // stops the sound
+loadVideos();
+loadDigest();
+loadExtras();
+loadSocial();

@@ -1,0 +1,11 @@
+{
+  "youtube":   { "channelId": "UCgDqaCMJQ4XDVGPSCghCtgw", "url": "https://www.youtube.com/@bharatbeyondconventions" },
+  "facebook":  { "pageUrl": "https://www.facebook.com/bharatbeyondconventions" },
+  "instagram": { "profileUrl": "https://www.instagram.com/bharatbeyondconventions/", "postUrls": [] },
+  "x":         { "handle": "BharatBeyondC" },
+  "whatsapp":  { "channelUrl": "https://whatsapp.com/channel/0029VbAERqv3GJP3g2bdgI3N" },
+  "playlists": { "ground": "PLepaBMTpMFRs", "rajdhani": "PLH2HQRjtQRpM", "goldybana": "PLBcmCWdtuUsA", "khabarmach": "PLcRhnYlfKQhU" },
+  "popular": ["UULPgDqaCMJQ4XDVGPSCghCtgw", "UULP9_1v0uqCgwoBiwzqR9FeaQ"],
+  "onesignalAppId": "e114d77c-5220-4e38-a8b6-3413474678ed",
+  "siteUrl": "https://bharatbeyond.news"
+}

@@ -1,0 +1,89 @@
+"use strict";
+// Installing the site as an app, and news alerts through OneSignal.
+(() => {
+  const installBtn = document.getElementById("install");
+  const alertBtn = document.getElementById("alerts");
+  const note = document.getElementById("app-note");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const say = (text) => { note.textContent = text; note.hidden = !text; };
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  let prompt = null, installed = false;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false; });
+  addEventListener("appinstalled", () => { installed = true; installBtn.hidden = true; say("ऐप इंस्टॉल हो गया।"); });
+  // In a browser tab readers are offered both the app and updates.
+  if (!standalone) installBtn.hidden = false;
+  installBtn.onclick = async () => {
+    if (!prompt) return say(ios ? "iPhone पर: Safari में शेयर बटन दबाएं, फिर “Add to Home Screen” चुनें।"
+      : "ब्राउज़र के मेनू (⋮) में “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें। पहले से इंस्टॉल हो तो ऐप खोलें।");
+    prompt.prompt();
+    if ((await prompt.userChoice).outcome === "accepted") installBtn.hidden = true;
+    prompt = null;
+  };
+
+  // Alerts stay hidden until an app ID is set. OneSignal's code loads only after the reader asks.
+  let appId = "", sdk = null;
+  const load = () => sdk || (sdk = new Promise((resolve, reject) => {
+    const base = new URL(".", location.href).pathname;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async (OneSignal) => {
+      try {
+        await OneSignal.init({
+          appId,
+          serviceWorkerPath: base.slice(1) + "push/onesignal/OneSignalSDKWorker.js",
+          serviceWorkerParam: { scope: base + "push/onesignal/" },
+          allowLocalhostAsSecureOrigin: location.hostname === "localhost",
+          promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false }] } },
+        });
+        resolve(OneSignal);
+      } catch (error) { reject(error); }
+    });
+    const script = Object.assign(document.createElement("script"), { src: "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js", defer: true });
+    script.onerror = () => { sdk = null; reject(new Error("blocked")); };
+    document.head.append(script);
+  }));
+  const label = (on) => { alertBtn.textContent = on ? "🔔 Notifications On (बंद करें)" : "🔔 Allow Notifications"; alertBtn.setAttribute("aria-pressed", on); };
+  alertBtn.onclick = async () => {
+    if (ios && !standalone) return say("iPhone पर सूचना के लिए पहले ऐप को Home Screen पर जोड़ें, फिर वहीं से खोलें।");
+    if (!("Notification" in window)) return say("इस ब्राउज़र में सूचना उपलब्ध नहीं है।");
+    alertBtn.disabled = true;
+    try {
+      // Ask while the tap is still fresh; some browsers refuse a prompt that waits for a download.
+      if (Notification.permission === "default") await Notification.requestPermission();
+      const OneSignal = await load();
+      const push = OneSignal.User.PushSubscription;
+      const on = Boolean(push.optedIn);
+      await (on ? push.optOut() : push.optIn());
+      const now = !on && Notification.permission === "granted";
+      localStorage.setItem("alerts", now ? "1" : "");
+      label(now);
+      say(Notification.permission === "denied" ? "सूचना रोकी गई है। ब्राउज़र की साइट सेटिंग से अनुमति दें।" : "");
+    } catch { say("सूचना सेवा से संपर्क नहीं हो पाया। थोड़ी देर बाद कोशिश करें।"); }
+    alertBtn.disabled = false;
+  };
+  // A popup on the first visit; closing it keeps it away for a week. The footer button opens it again.
+  const popup = document.getElementById("ask");
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const open = () => { say(""); popup.showModal(); };
+  function ask() {
+    if (Date.now() - Number(localStorage.getItem("asked") || 0) < WEEK) return;
+    const answered = !appId || window.Notification?.permission !== "default";  // unsupported, or already answered
+    if (answered && (standalone || installed)) return;
+    setTimeout(() => { if (!document.querySelector("dialog[open]")) open(); }, 1500);  // never over a playing video
+  }
+  popup.onclose = () => localStorage.setItem("asked", String(Date.now()));
+  popup.onclick = (e) => { if (e.target === popup) popup.close(); };
+  document.getElementById("ask-no").onclick = () => popup.close();
+  document.getElementById("ask-open").onclick = open;
+  fetch("data/social.json", { cache: "no-cache" }).then((r) => r.json()).then((config) => {
+    appId = String(config.onesignalAppId || "");
+    if (!appId) return ask();
+    alertBtn.hidden = false;
+    const on = localStorage.getItem("alerts") === "1" && window.Notification?.permission === "granted";
+    label(on);
+    if (on) load().catch(() => {});  // keeps an existing subscription working
+    ask();
+  }).catch(() => {});
+})();

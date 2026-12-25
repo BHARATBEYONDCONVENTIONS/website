@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bharat Beyond Conventions | डेली डाइजेस्ट</title>
+<meta name="description" content="Bharat Beyond Conventions का डेली डाइजेस्ट: आज की मुख्य खबरें, आने वाली तारीखें और एक्सप्लेनर। जनता की आवाज़। जनता का विश्वास।">
+<meta name="theme-color" content="#22272e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bharat Beyond Conventions">
+<meta property="og:title" content="Bharat Beyond Conventions | डेली डाइजेस्ट">
+<meta property="og:description" content="खबरों से आगे, सुर्खियों के पीछे। आज की खबरें, तारीखें और एक्सप्लेनर।">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/Mukta-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Bharat Beyond Conventions","alternateName":"BBC Rajasthan","slogan":"जनता की आवाज़। जनता का विश्वास।","inLanguage":"hi",
+ "sameAs":["https://www.youtube.com/@bharatbeyondconventions","https://www.facebook.com/bharatbeyondconventions","https://www.instagram.com/bharatbeyondconventions/","https://x.com/BharatBeyondC","https://whatsapp.com/channel/0029VbAERqv3GJP3g2bdgI3N"]}
+</script>
+<link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/app/icon-180.png">
+</head>
+<body>
+<a class="skip" href="#latest">मुख्य सामग्री पर जाएं</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Bharat Beyond Conventions">
+      <img class="logo" src="assets/logo-horizontal-light.svg" alt="Bharat Beyond Conventions" width="1120" height="340">
+    </a>
+    <span id="today" class="today"></span>
+    <input id="q" type="search" placeholder="खबर खोजें…" autocomplete="off" aria-label="खबरें खोजें">
+    <div id="chips" class="chips" aria-label="सोशल मीडिया"></div>
+  </div>
+  <nav class="sections" aria-label="सेक्शन">
+    <div class="wrap">
+      <a href="#top">होम</a><a href="#goldybana" data-needs="goldybana">Goldybana Explainers</a><a href="#news">टॉप न्यूज़</a><a href="#popular" data-needs="popular">सबसे ज़्यादा देखे गए</a><a href="#ground" data-needs="ground">ग्राउंड रिपोर्ट</a><a href="#rajdhani" data-needs="rajdhani">राजधानी रिपोर्ट</a><a href="#deep" data-needs="deep">द डीप डाइव</a><a href="#digest" data-needs="digest">डेली डाइजेस्ट</a><a href="#calendar">तारीखें</a><a href="#social">फॉलो करें</a><a href="#about">हमारे बारे में</a>
+    </div>
+  </nav>
+</header>
+
+<div class="ticker" id="ticker" hidden>
+  <div class="wrap">
+    <b>ताज़ा</b>
+    <div class="track"><div id="ticker-items" class="run"></div></div>
+  </div>
+</div>
+
+<dialog class="ask" id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title">खबरें सबसे पहले पाएं</h2>
+  <p>ऐप इंस्टॉल करें और नई खबर, एक्सप्लेनर की सूचना पाएं।</p>
+  <button id="alerts" class="btn gold" type="button" hidden></button>
+  <button id="install" class="btn" type="button" hidden>⬇ ऐप इंस्टॉल करें</button>
+  <span id="app-note" class="muted" role="status" hidden></span>
+  <button id="ask-no" class="btn ghost" type="button">बाद में</button>
+</dialog>
+
+<main id="top">
+  <div class="wrap portal">
+    <div class="p-top">
+      <section class="block" id="latest" hidden aria-labelledby="lt">
+        <div class="title"><h2 id="lt">खोज के नतीजे</h2><p id="meta" class="muted" role="status"></p></div>
+        <div id="grid" class="grid"></div>
+      </section>
+      <section class="block" id="goldybana" hidden aria-labelledby="gb">
+        <div class="title"><h2 id="gb">गोल्डीबाना एक्सप्लेनर</h2><a class="more" href="https://www.youtube.com/playlist?list=PLBcmCWdtuUsA" target="_blank" rel="noopener noreferrer">सभी देखें →</a><span class="en" lang="en">Goldybana Explainers</span></div>
+        <div id="lead"></div>
+      </section>
+    </div>
+
+    <aside class="p-news" aria-label="ताज़ा वीडियो">
+      <div class="clipbox" id="clipbox" hidden>
+        <div class="cliphead"><h2>वीडियो</h2><a href="https://www.youtube.com/playlist?list=PLcRhnYlfKQhU" target="_blank" rel="noopener noreferrer">और देखें</a></div>
+        <div id="clip"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="wrap halves">
+    <section class="block" id="news" aria-labelledby="nh">
+      <div class="title"><h2 id="nh">टॉप न्यूज़</h2>
+        <div class="tabs" id="news-tabs" role="group" aria-label="खबरें चुनें"><button type="button" data-tab="top" aria-pressed="true">टॉप</button><button type="button" data-tab="new" aria-pressed="false">ताज़ा</button></div>
+        <span class="en" lang="en">Top News</span></div>
+      <div class="places" id="places" aria-label="शहर चुनें" hidden></div>
+      <div id="news-list" class="grid six news-row"></div>
+      <p id="empty" class="muted" hidden>अभी कोई खबर नहीं है।</p>
+    </section>
+
+    <section class="block" id="popular" hidden aria-labelledby="pp">
+      <div class="title"><h2 id="pp">सबसे ज़्यादा देखे गए वीडियो</h2><span class="en" lang="en">Most Watched Videos</span></div>
+      <div id="popular-grid" class="grid six"></div>
+    </section>
+  </div>
+
+  <section class="wrap block" id="ground" hidden aria-labelledby="gr">
+    <div class="title"><h2 id="gr">ग्राउंड रिपोर्ट</h2><a class="more" href="https://www.youtube.com/playlist?list=PLepaBMTpMFRs" target="_blank" rel="noopener noreferrer">सभी देखें →</a><span class="en" lang="en">Ground Reports</span></div>
+    <div id="ground-grid" class="grid six wide"></div>
+  </section>
+
+  <section class="wrap block" id="rajdhani" hidden aria-labelledby="rr">
+    <div class="title"><h2 id="rr">राजधानी रिपोर्ट</h2><a class="more" href="https://www.youtube.com/playlist?list=PLH2HQRjtQRpM" target="_blank" rel="noopener noreferrer">सभी देखें →</a><span class="en" lang="en">Rajdhani Report</span></div>
+    <div id="rajdhani-grid" class="grid six wide"></div>
+  </section>
+
+  <div class="wrap">
+    <section class="deep block" id="deep" hidden aria-labelledby="dd">
+      <div class="title"><h2 id="dd">द डीप डाइव</h2><span class="en" lang="en">The Deep Dive</span></div>
+      <div id="deep-grid" class="grid two"></div>
+    </section>
+  </div>
+
+  <section class="wrap block" id="digest" hidden aria-labelledby="dh">
+    <div class="title"><h2 id="dh">डेली डाइजेस्ट</h2><select id="day" aria-label="तारीख चुनें"></select><span class="en" lang="en">Daily Digest</span></div>
+    <div id="columns" class="columns"></div>
+  </section>
+
+  <section class="wrap block" id="leads-box" hidden aria-labelledby="lh">
+    <div class="title"><h2 id="lh">मुख्य संकेत</h2><span class="en" lang="en">Story Leads</span></div>
+    <div id="leads" class="columns"></div>
+  </section>
+
+  <section class="wrap block calendar" id="calendar">
+    <div id="dates-box" hidden>
+      <div class="title"><h2>आने वाली तारीखें</h2><span class="en" lang="en">Upcoming Dates</span></div>
+      <ul id="dates" class="dates"></ul>
+    </div>
+    <div id="explain-box" hidden>
+      <div class="title"><h2>आने वाले एक्सप्लेनर</h2><span class="en" lang="en">Coming Explainers</span></div>
+      <ol id="explainers" class="topics"></ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="wa-band" hidden>
+    <div class="band">
+      <div><h2>खबरें सीधे आपके फ़ोन पर</h2><p>हमारा WhatsApp चैनल जॉइन करें।</p></div>
+      <a id="wa-link" class="btn gold" target="_blank" rel="noopener noreferrer">चैनल जॉइन करें</a>
+    </div>
+  </section>
+
+  <section class="wrap block" id="social" aria-labelledby="sh">
+    <div class="title"><h2 id="sh">हमें फॉलो करें</h2><span class="en" lang="en">Follow Us</span></div>
+    <div id="channels" class="channels"></div>
+    <p id="nosocial" class="muted" hidden>सोशल लिंक अभी जोड़े नहीं गए हैं।</p>
+  </section>
+
+  <section class="about" id="about" aria-label="हमारे बारे में">
+    <div class="wrap">
+      <p class="kicker">BBC Rajasthan अब Bharat Beyond Conventions</p>
+      <h2 class="motto">जनता की आवाज़। जनता का विश्वास।</h2>
+      <p>खबरों से आगे, सुर्खियों के पीछे। राजनीति, अर्थव्यवस्था, समाज और बदलते भारत को गहराई से समझने की एक स्वतंत्र पत्रकारिता पहल।</p>
+      <ul class="tags" aria-label="हमारे फॉर्मेट"><li>Ground Reports</li><li>Exclusive Interviews</li><li>Investigations</li><li>In-depth Explainers</li></ul>
+      <p class="tagline">Beyond the Headlines. Beyond the Obvious. Beyond Conventions.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img class="logo" src="assets/logo-horizontal-light.svg" alt="Bharat Beyond Conventions" width="1120" height="340" loading="lazy">
+    <div id="foot-links" class="foot-links"></div>
+    <button id="ask-open" class="btn gold" type="button">🔔 सूचना और ऐप</button>
+  </div>
+  <div class="wrap legal">
+    <span id="updated"></span>
+    <span>तारीखें और विषय समाचार पत्रों की समीक्षा पर आधारित हैं। © <span id="year"></span> Bharat Beyond Conventions</span>
+  </div>
+</footer>
+
+<dialog id="player" aria-labelledby="player-title">
+  <div id="player-frame" class="frame"></div>
+  <div class="player-info">
+    <h3 id="player-title"></h3>
+    <div class="player-actions">
+      <button id="player-share" class="btn" type="button">शेयर करें</button>
+      <a id="player-open" class="btn ghost" target="_blank" rel="noopener noreferrer">YouTube पर देखें</a>
+      <button id="player-close" class="btn ghost" type="button">बंद करें</button>
+    </div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
