@@ -26,14 +26,29 @@ async function share(title, url, button) {
   try { await navigator.clipboard.writeText(url); button.textContent = "लिंक कॉपी हुआ"; } catch { button.textContent = "कॉपी नहीं हुआ"; }
   setTimeout(() => (button.textContent = "शेयर करें"), 1800);
 }
-function play(v) {
+// The videos the arrows step through: the row the video was opened from.
+let queue = [], at = 0;
+function rowOf(a, v) {
+  const row = [...a.parentElement.children].map((x) => x.video).filter(Boolean);
+  if (row.length > 1) return row;
+  // the big video and the tall one stand alone, so take the list they come from
+  return [lists.goldybana, lists.khabarmach, news, videos].find((list) => list && list.some((x) => x.id === v.id)) || [v];
+}
+function step(by) {
+  if (queue[at + by]) play(queue[at + by]);
+}
+function play(v, list) {
+  if (list) queue = list;
+  at = queue.findIndex((x) => x.id === v.id);
+  $("player-prev").disabled = at <= 0;
+  $("player-next").disabled = at >= queue.length - 1;
   $("player").classList.toggle("short", Boolean(v.short));
   $("player-title").textContent = v.headline;
   $("player-open").href = watch(v);
   $("player-share").onclick = (e) => share(v.headline, page(v), e.target);
   $("player-frame").replaceChildren(el("iframe", { title: v.headline, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true,
     referrerPolicy: "strict-origin-when-cross-origin", src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1` }));
-  $("player").showModal();
+  if (!$("player").open) $("player").showModal();
 }
 // A real link, so it still works without scripts or in a new tab; a plain click plays it here.
 function tile(v, kind, eager) {
@@ -52,8 +67,37 @@ function tile(v, kind, eager) {
   return clickable(a, v);
 }
 function clickable(a, v) {
-  a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); play(v); };
+  a.video = v;
+  a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); play(v, rowOf(a, v)); };
   return a;
+}
+// The explainer card: headline with a coloured lead-in, the picture, then the tag and share icons.
+function explainer(v) {
+  const cut = /^(.{12,}?(?:[?!:]|\s\|))\s*(.+)$/.exec(v.headline);
+  const head = el("h3", {}, el("em", { textContent: cut ? cut[1].replace(/\s*\|$/, ":") : v.headline }), cut ? " " + cut[2] : "");
+  const shot = el("a", { className: "tile", href: page(v), target: "_blank", rel: "noopener" });
+  shot.setAttribute("aria-label", v.headline);
+  const picture = el("span", { className: "shot" });
+  if (/^[\w-]{11}\.jpg$/.test(v.thumb || "")) picture.append(el("img", { src: "assets/thumbs/" + v.thumb, alt: "", decoding: "async" }));
+  picture.append(el("i", { className: "play", ariaHidden: "true" }));
+  if (v.seconds) picture.append(el("span", { className: "length", textContent: `${Math.floor(v.seconds / 60)}:${String(v.seconds % 60).padStart(2, "0")}` }));
+  shot.append(picture);
+  const tag = el("a", { className: "tag", href: "https://www.youtube.com/playlist?list=PLBcmCWdtuUsA", target: "_blank", rel: "noopener noreferrer", textContent: "गोल्डीबाना एक्सप्लेनर ›" });
+  const url = encodeURIComponent(page(v)), text = encodeURIComponent(v.headline);
+  const send = (name, href) => {
+    const a = el("a", { href, target: "_blank", rel: "noopener noreferrer", title: name + " पर शेयर करें" }, icon(name));
+    a.setAttribute("aria-label", a.title);
+    return a;
+  };
+  const copy = el("button", { type: "button", title: "लिंक कॉपी करें" }, icon("Link"));
+  copy.setAttribute("aria-label", copy.title);
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(page(v)); copy.title = "लिंक कॉपी हुआ"; copy.classList.add("done"); } catch { copy.title = "कॉपी नहीं हुआ"; }
+    setTimeout(() => copy.classList.remove("done"), 1500);
+  };
+  const actions = el("span", { className: "actions" }, send("Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + url),
+    send("X", `https://twitter.com/intent/tweet?url=${url}&text=${text}`), copy);
+  return el("article", { className: "explainer" }, head, clickable(shot, v), el("div", { className: "foot-row" }, tag, actions));
 }
 function newsList() {
   // "top" is the most viewed of the week; "new" is by time and can be narrowed to a district.
@@ -102,7 +146,7 @@ async function loadVideos() {
   news = [...videos.filter((v) => !v.programme), ...(lists.khabarmach || [])].sort((a, b) => new Date(b.published) - new Date(a.published));
   const first = (lists.goldybana || [])[0];
   $("goldybana").hidden = !first;
-  if (first) $("lead").replaceChildren(tile(first, "lead", true));
+  if (first) $("lead").replaceChildren(explainer(first));
   const clip = (lists.khabarmach || [])[0];
   $("clipbox").hidden = !clip;
   if (clip) $("clip").replaceChildren(tile(clip, "clip", true));
@@ -115,7 +159,7 @@ async function loadVideos() {
   [...run, ...run].forEach((v, i) => {
     const a = el("a", { href: page(v), textContent: v.headline });
     if (i >= run.length) { a.ariaHidden = "true"; a.tabIndex = -1; }
-    a.onclick = (e) => { e.preventDefault(); play(v); };
+    a.onclick = (e) => { e.preventDefault(); play(v, news); };
     $("ticker-items").append(a);
   });
   $("ticker").hidden = !run.length;
@@ -178,6 +222,7 @@ async function loadExtras() {
 /* ---------- Social ---------- */
 // Plain links with icons; nothing is loaded from those sites. The icon markup is fixed here, never data.
 const ICONS = {
+  Link: '<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1.200 1.200"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1.200-1.200"/></g>',
   YouTube: '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#b90526"/>',
   Facebook: '<path fill="currentColor" d="M14 22v-8h3l.5-3.5H14V8.4c0-1 .3-1.7 1.8-1.7h1.9V3.6c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.4h-3V14h3v8z"/>',
   Instagram: '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/>',
@@ -233,6 +278,12 @@ async function loadSocial() {
 
 $("year").textContent = new Date().getFullYear();
 $("today").textContent = new Date().toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long" });
+$("player-prev").onclick = () => step(-1);
+$("player-next").onclick = () => step(1);
+$("player").onkeydown = (e) => {
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
+};
 $("player-close").onclick = () => $("player").close();
 $("player").onclick = (e) => { if (e.target === $("player")) $("player").close(); };
 $("player").onclose = () => $("player-frame").replaceChildren();  // stops the sound

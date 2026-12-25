@@ -14,7 +14,9 @@
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false; localStorage.removeItem("installed"); });
   addEventListener("appinstalled", () => { installed = true; localStorage.setItem("installed", "1"); installBtn.hidden = true; say("ऐप इंस्टॉल हो गया।"); });
   // In a browser tab readers are offered both the app and updates.
-  if (!standalone) installBtn.hidden = false;
+  // Where the browser can tell, the button waits for it to say the app is not installed (the event above).
+  // Elsewhere (iPhone) it cannot be known, so the button shows unless this browser saw the install.
+  if (!standalone && !("onbeforeinstallprompt" in window) && !localStorage.getItem("installed")) installBtn.hidden = false;
   installBtn.onclick = async () => {
     if (!prompt) return say(ios ? "iPhone पर: Safari में शेयर बटन दबाएं, फिर “Add to Home Screen” चुनें।"
       : "ब्राउज़र के मेनू (⋮) में “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें। पहले से इंस्टॉल हो तो ऐप खोलें।");
@@ -44,7 +46,8 @@
     script.onerror = () => { sdk = null; reject(new Error("blocked")); };
     document.head.append(script);
   }));
-  const label = (on) => { alertBtn.textContent = on ? "🔔 Notifications On (बंद करें)" : "🔔 Allow Notifications"; alertBtn.setAttribute("aria-pressed", on); };
+  // The button is only for readers who have not turned alerts on.
+  const enabled = () => localStorage.getItem("alerts") === "1" && window.Notification?.permission === "granted";
   alertBtn.onclick = async () => {
     if (ios && !standalone) return say("iPhone पर सूचना के लिए पहले ऐप को Home Screen पर जोड़ें, फिर वहीं से खोलें।");
     if (!("Notification" in window)) return say("इस ब्राउज़र में सूचना उपलब्ध नहीं है।");
@@ -53,24 +56,33 @@
       // Ask while the tap is still fresh; some browsers refuse a prompt that waits for a download.
       if (Notification.permission === "default") await Notification.requestPermission();
       const OneSignal = await load();
-      const push = OneSignal.User.PushSubscription;
-      const on = Boolean(push.optedIn);
-      await (on ? push.optOut() : push.optIn());
-      const now = !on && Notification.permission === "granted";
-      localStorage.setItem("alerts", now ? "1" : "");
-      label(now);
-      say(Notification.permission === "denied" ? "सूचना रोकी गई है। ब्राउज़र की साइट सेटिंग से अनुमति दें।" : "");
+      if (Notification.permission === "granted") {
+        await OneSignal.User.PushSubscription.optIn();
+        localStorage.setItem("alerts", "1");
+        alertBtn.hidden = true;
+        say("सूचना चालू हो गई।");
+      } else if (Notification.permission === "denied") {
+        alertBtn.hidden = true;
+        say("सूचना रोकी गई है। ब्राउज़र की साइट सेटिंग से अनुमति दें।");
+      }
     } catch { say("सूचना सेवा से संपर्क नहीं हो पाया। थोड़ी देर बाद कोशिश करें।"); }
     alertBtn.disabled = false;
   };
   // Asked on every visit until the app is installed and alerts are answered; closing it lasts for this visit.
   const popup = document.getElementById("ask");
-  const open = () => { say(""); popup.showModal(); };
+  const open = () => {
+    say("");
+    document.getElementById("ask-text").textContent = installBtn.hidden ? "नई खबर और एक्सप्लेनर की सूचना पाएं।" : "ऐप इंस्टॉल करें और नई खबर, एक्सप्लेनर की सूचना पाएं।";
+    popup.showModal();
+  };
   function ask() {
     if (sessionStorage.getItem("asked")) return;
     const answered = !appId || window.Notification?.permission !== "default";  // unsupported, or already answered
-    if (answered && (standalone || installed || localStorage.getItem("installed"))) return;
-    setTimeout(() => { if (!document.querySelector("dialog[open]")) open(); }, 1500);  // never over a playing video
+    // decided after the wait, when the browser has said whether the app can be installed
+    setTimeout(() => {
+      if (answered && installBtn.hidden) return;
+      if (!document.querySelector("dialog[open]")) open();  // never over a playing video
+    }, 1500);
   }
   popup.onclose = () => sessionStorage.setItem("asked", "1");
   popup.onclick = (e) => { if (e.target === popup) popup.close(); };
@@ -79,10 +91,8 @@
   fetch("data/social.json", { cache: "no-cache" }).then((r) => r.json()).then((config) => {
     appId = String(config.onesignalAppId || "");
     if (!appId) return ask();
-    alertBtn.hidden = false;
-    const on = localStorage.getItem("alerts") === "1" && window.Notification?.permission === "granted";
-    label(on);
-    if (on) load().catch(() => {});  // keeps an existing subscription working
+    alertBtn.hidden = enabled();
+    if (enabled()) load().catch(() => {});  // keeps an existing subscription working
     ask();
   }).catch(() => {});
 })();

@@ -143,6 +143,12 @@ dialog::backdrop{background:rgba(10,12,16,.82)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .player-info{padding:14px 18px 18px}
 .player-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.steps{position:fixed;left:22px;right:22px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.steps button{pointer-events:auto}
+.steps button{width:52px;height:52px;border-radius:50%;border:0;background:#e4e4e4;color:#111;font:700 1.5rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.steps button:hover:not(:disabled){background:var(--gold)}
+.steps button:disabled{opacity:.35;cursor:default}
+@media (max-width:1100px){.steps{top:auto;transform:none;bottom:14px;left:14px;right:14px}.steps button{width:46px;height:46px}}
 
 .searching{display:none}
 .more{margin-left:auto;font-weight:700;font-size:.9rem;color:var(--text-accent);text-decoration:none;white-space:nowrap}
@@ -155,7 +161,22 @@ dialog.short .frame{aspect-ratio:9/16;max-height:68vh;width:100%}
 .portal{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"top news";column-gap:26px;align-items:start}
 .p-top{grid-area:top}.p-news{grid-area:news}
 .portal .block{padding-top:24px}
-#goldybana .lead{display:block}
+.explainer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px}
+.explainer h3{font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.45;margin-bottom:12px}
+.explainer h3 em{font-style:normal;color:var(--text-accent)}
+.explainer .shot{border-radius:8px}
+.explainer .play{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:66px;height:66px;background:rgba(0,0,0,.72)}
+.explainer .play::after{left:23px;top:18px;border-width:13px 0 13px 21px}
+.explainer .tile:hover .play{background:var(--accent)}
+.length{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;font:600 .85rem/1.5 system-ui,sans-serif;padding:0 8px;border-radius:5px}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-weight:700;font-size:.88rem;text-decoration:none}
+.tag:hover{border-color:var(--gold)}
+.actions{display:flex;gap:6px}
+.actions a,.actions button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.actions a:hover,.actions button:hover{background:var(--line);color:var(--ink)}
+.actions button.done{background:var(--gold);color:#22272e}
+.actions svg{width:20px;height:20px}
 .en{margin-left:auto;text-align:right;font:700 .95rem/1.4 system-ui,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .title .more{margin-left:0}
 .newshead{display:flex;align-items:baseline;gap:10px}
@@ -194,10 +215,15 @@ dialog.short .frame{aspect-ratio:9/16;max-height:68vh;width:100%}
 @media (max-width:920px){.today{display:none}#q{margin-left:auto;width:170px}.chips{display:none}}
 @media (max-width:560px){.logo{height:36px}#q{width:150px}.bar{min-height:58px}html{scroll-padding-top:110px}.strip{grid-auto-columns:160px}.title{flex-wrap:wrap}.grid,.grid.two,.calendar{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:38% minmax(0,1fr)}.band{padding:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.run{animation:none}.track{overflow-x:auto}}
-.ask{width:min(380px,calc(100vw - 32px));padding:24px 22px;text-align:center;border-radius:16px}
-.ask[open]{display:flex;flex-direction:column;gap:10px}
-.ask h2{font-size:1.35rem}
+.ask{width:min(390px,calc(100vw - 32px));text-align:center;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ask-head{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px 16px;background:linear-gradient(160deg,var(--navy) 55%,var(--deep));color:var(--cream);border-bottom:4px solid var(--gold)}
+.ask-head .logo{height:58px}
+.ask-head span{font-size:.82rem;font-weight:700}
+.ask-body{display:flex;flex-direction:column;gap:10px;padding:18px 22px 20px}
+.ask h2{font-size:1.45rem;color:var(--text-accent)}
 .ask p{margin:0 0 6px;color:var(--muted)}
+.ask .btn{padding:11px 15px;border-radius:999px;font-size:1rem}
+.ask .btn.ghost{border:0;padding:4px;color:var(--muted);font-size:.9rem}
 .watch{max-width:860px;padding-top:20px;padding-bottom:40px}
 .watch .shot{display:block;width:100%;border:0;aspect-ratio:16/9}
 .watch.short{max-width:420px}

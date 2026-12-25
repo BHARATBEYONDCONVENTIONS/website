@@ -114,6 +114,9 @@ def parse_playlist(page: bytes) -> list:
             if "playlistVideoRenderer" in node:
                 video = node["playlistVideoRenderer"]
                 ident, title, short = video["videoId"], video["title"]["runs"][0]["text"], False
+                seconds = video.get("lengthSeconds")
+                if str(seconds).isdigit():
+                    extra = {"seconds": int(seconds)}
             elif "shortsLockupViewModel" in node:
                 video = node["shortsLockupViewModel"]
                 ident = video["onTap"]["innertubeCommand"]["reelWatchEndpoint"]["videoId"]
@@ -136,15 +139,42 @@ def parse_playlist(page: bytes) -> list:
     return out
 
 
+class Restricted:
+    """Says which videos YouTube restricts (age limit, not family safe); those are never shown.
+
+    A page that cannot be read leaves the earlier verdict standing.
+    """
+
+    def __init__(self, get, before=()):
+        self.get, self.found, self.checked = get, set(before), set()
+
+    def __call__(self, ident: str) -> bool:
+        if ident not in self.checked:
+            self.checked.add(ident)
+            try:
+                page = self.get(WATCH + ident)
+            except OSError:
+                page = b""
+            if b'"isFamilySafe":false' in page or b"desktopLegacyAgeGateReason" in page:
+                self.found.add(ident)
+            elif b'"isFamilySafe":true' in page:
+                self.found.discard(ident)
+        return ident in self.found
+
+
 def published(ident: str, get=fetch) -> str | None:
     found = re.search(rb'"publishDate":"([^"]+)"', get(WATCH + ident))
     return found.group(1).decode() if found else None
 
 
-def playlist(ident: str, existing: list, count: int, get=fetch) -> list:
+def playlist(ident: str, existing: list, count: int, get=fetch, hidden=lambda ident: False) -> list:
     known = {v["id"]: v for v in existing}
     out = []
-    for video in parse_playlist(get(PLAYLIST + ident))[:count]:
+    for video in parse_playlist(get(PLAYLIST + ident)):
+        if len(out) == count:
+            break
+        if hidden(video["id"]):
+            continue
         date = known.get(video["id"], {}).get("published") or published(video["id"], get)
         if date:
             parts = split_title(video["headline"])
@@ -154,7 +184,7 @@ def playlist(ident: str, existing: list, count: int, get=fetch) -> list:
     return sorted(out, key=lambda v: datetime.fromisoformat(v["published"]), reverse=True)
 
 
-def most_watched(popular: list, explainers: set, get=fetch) -> list:
+def most_watched(popular: list, explainers: set, get=fetch, hidden=lambda ident: False) -> list:
     """The most viewed programmes across the channels' popular lists."""
     found = {}
     for ident in popular:
@@ -163,11 +193,17 @@ def most_watched(popular: list, explainers: set, get=fetch) -> list:
                 found[video["id"]] = {**video, "place": None, "summary": ""}
     if not found:
         raise ValueError("no programmes in the popular lists")
-    return sorted(found.values(), key=lambda v: v["views"], reverse=True)[:MOST]
+    out = []
+    for video in sorted(found.values(), key=lambda v: v["views"], reverse=True):
+        if not hidden(video["id"]):
+            out.append(video)
+        if len(out) == MOST:
+            break
+    return out
 
 
 def top_news(sources: list, existing: list, now: datetime, get=fetch, count: int = 6,
-             skip: set = frozenset()) -> list:
+             skip: set = frozenset(), hidden=lambda ident: False) -> list:
     """The most viewed recent news. sources are playlist ids: the channel's popular list and news playlists."""
     found = {}
     for ident in sources:
@@ -178,7 +214,7 @@ def top_news(sources: list, existing: list, now: datetime, get=fetch, count: int
     limit, out = now - timedelta(days=TOP_DAYS), []
     for video in sorted(found.values(), key=lambda v: v["views"], reverse=True)[:40]:
         date = known.get(video["id"], {}).get("published") or published(video["id"], get)
-        if date and datetime.fromisoformat(date) > limit:
+        if date and datetime.fromisoformat(date) > limit and not hidden(video["id"]):
             parts = split_title(video["headline"])
             out.append({**video, "published": date, "place": parts["place"], "headline": parts["headline"], "summary": ""})
         if len(out) == count:
@@ -215,6 +251,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
         data = {}
     videos, lists = data.get("videos", []), data.get("lists", {})
     moment, failed = now or datetime.now(timezone.utc), []
+    hidden = Restricted(get, data.get("restricted", []))
     try:
         fresh = parse(get(FEED + channel))
         if not fresh:
@@ -224,7 +261,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
         failed.append("channel")
     for name, ident in (playlists or {}).items():
         try:
-            lists[name] = playlist(ident, lists.get(name, []), SHOW.get(name, 12), get)
+            lists[name] = playlist(ident, lists.get(name, []), SHOW.get(name, 12), get, hidden)
         except (OSError, ValueError):
             failed.append(name)
     if popular:
@@ -232,7 +269,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
             explainers = {v["id"] for v in lists.get("goldybana", [])}
             if "goldybana" in (playlists or {}):
                 explainers |= {v["id"] for v in parse_playlist(get(PLAYLIST + playlists["goldybana"]))}
-            lists["popular"] = most_watched(popular, explainers, get)
+            lists["popular"] = most_watched(popular, explainers, get, hidden)
         except (OSError, ValueError):
             failed.append("popular")
     previous = data.get("section_ids", {})
@@ -248,16 +285,20 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     news = (popular or [])[:1] + [p for name, p in (playlists or {}).items() if name == "khabarmach"]
     if news:
         try:
-            lists["top"] = top_news(news, lists.get("top", []) + videos + lists.get("khabarmach", []), moment, get, skip={i for ids in sections.values() for i in ids})
+            lists["top"] = top_news(news, lists.get("top", []) + videos + lists.get("khabarmach", []), moment, get, skip={i for ids in sections.values() for i in ids}, hidden=hidden)
         except (OSError, ValueError):
             failed.append("top")
     if len(failed) == 1 + len(playlists or {}) + bool(popular) + bool(news):
         raise ValueError("nothing could be read")
+    # also drops restricted videos from the feed and from copies kept from earlier imports
+    videos = [v for v in videos if not hidden(v["id"])]
+    lists = {name: [v for v in group if not hidden(v["id"])] for name, group in lists.items()}
     everything = videos + [v for group in lists.values() for v in group]
     for video in everything:
         sizes = ("oar2", *SIZES) if video.get("short") else SIZES
         video["thumb"] = thumbnail(video["id"], folder, get, sizes)
-    write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections})
+    write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections,
+                "restricted": sorted(hidden.found)})
     used = {v["thumb"] for v in everything}
     for old in folder.glob("*.jpg"):
         if old.name not in used:

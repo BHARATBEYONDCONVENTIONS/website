@@ -23,8 +23,9 @@ def write(path: Path, data: dict) -> None:
 # One page per video, so a forwarded link opens the website and shows the picture and headline.
 # YouTube's player loads only when the reader presses play.
 PAGE = """<!doctype html>
-<html lang="hi">
+<html lang="hi" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Bharat Beyond Conventions</title>
@@ -73,6 +74,10 @@ def pages(site: Path) -> int:
     found = {v["id"]: v for group in [data.get("videos", []), *data.get("lists", {}).values()]
              for v in group if re.fullmatch(r"[\w-]{11}", v.get("id", ""))}
     base = base.rstrip("/") + "/" if base else ""
+    for ident in data.get("restricted", []):  # a restricted video loses its page and picture
+        if re.fullmatch(r"[\w-]{11}", ident):
+            shutil.rmtree(site / "v" / ident, ignore_errors=True)
+            (site / "assets" / "thumbs" / f"{ident}.jpg").unlink(missing_ok=True)
     for ident, video in found.items():
         thumb = video.get("thumb") or f"{ident}.jpg"
         folder = site / "v" / ident

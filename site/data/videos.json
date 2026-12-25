@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:32:18+00:00",
+ "updated": "2026-12-25T09:26:23+00:00",
  "videos": [
   {
    "id": "-IidMyVwehA",
@@ -152,6 +152,7 @@
     "id": "cGCW7cUB2kg",
     "headline": "Jio के सामने Airtel कैसे टिका रहा? | सुनील भारती मित्तल की कहानी",
     "short": false,
+    "seconds": 1357,
     "published": "2026-12-13T01:10:41-08:00",
     "place": null,
     "summary": "",
@@ -161,6 +162,7 @@
     "id": "hrKRvoHC97w",
     "headline": "10 मिनट की Delivery vs आपकी किराना दुकान | Blinkit का असली गणित",
     "short": false,
+    "seconds": 1424,
     "published": "2026-12-10T03:40:23-08:00",
     "place": null,
     "summary": "",
@@ -170,6 +172,7 @@
     "id": "kpASWIPaREc",
     "headline": "पड़ोसियों से मुकाबले को तैयार राजस्थान? | India's Next Energy Powerhouse",
     "short": false,
+    "seconds": 676,
     "published": "2026-12-05T00:37:53-08:00",
     "place": null,
     "summary": "",
@@ -179,6 +182,7 @@
     "id": "4ecuJJbty_M",
     "headline": "7 महीने में हार से जीत तक: BJP से सीखिए 7 Management Lessons",
     "short": false,
+    "seconds": 785,
     "published": "2026-12-03T00:55:00-08:00",
     "place": null,
     "summary": "",
@@ -188,6 +192,7 @@
     "id": "JtoQJK9kfmk",
     "headline": "बोल Pencil... तेरी Seat Cancel! | एक Pencil कैसे बदलती है Election का Result?",
     "short": false,
+    "seconds": 623,
     "published": "2026-12-02T01:57:36-08:00",
     "place": null,
     "summary": "",
@@ -197,6 +202,7 @@
     "id": "wrvAl8P_WJY",
     "headline": "5 सीटों वाला Kingmaker, 14-14 पर लॉटरी और Resort Politics | ज़िला प्रमुख चुनाव का पूरा गणित",
     "short": false,
+    "seconds": 830,
     "published": "2026-11-29T22:38:19-08:00",
     "place": null,
     "summary": "",
@@ -206,6 +212,7 @@
     "id": "HhVbvo15fK4",
     "headline": "दुश्मन से दोस्ती? BJP + BAP का अजीब गणित | बांसवाड़ा, डूंगरपुर, प्रतापगढ़, सलूंबर",
     "short": false,
+    "seconds": 324,
     "published": "2026-11-24T21:19:45-08:00",
     "place": null,
     "summary": "",
@@ -221,15 +228,6 @@
     "place": null,
     "summary": "",
     "thumb": "-wXmz41Oy04.jpg"
-   },
-   {
-    "id": "NGOtkA30KD0",
-    "headline": "ट्रेन में रील बनाने का जुनून पड़ा भारी!",
-    "short": true,
-    "published": "2026-12-25T00:44:53-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "NGOtkA30KD0.jpg"
    },
    {
     "id": "aDscW_PHkVo",
@@ -320,6 +318,15 @@
     "place": null,
     "summary": "",
     "thumb": "FawMD2ECKQ8.jpg"
+   },
+   {
+    "id": "ed6HSprNIM8",
+    "headline": "गोगुंदा में करंट से कर्मचारी की मौत, ग्रामीणों में आक्रोश",
+    "short": true,
+    "published": "2026-12-24T04:39:59-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "ed6HSprNIM8.jpg"
    }
   ],
   "popular": [
@@ -401,7 +408,7 @@
     "id": "886impZj4AU",
     "headline": "नर्सिंग और पैरामेडिकल के 23 हजार पदों पर भर्ती की मांग, मुख्यमंत्री के नाम भेजा ज्ञापन",
     "short": false,
-    "views": 1300,
+    "views": 1200,
     "published": "2026-12-23T03:46:02-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -411,7 +418,7 @@
     "id": "rEuh0OehCUQ",
     "headline": "रविंद्र सिंह भाटी का मेवाड़-वागड़ दौरा प्रस्तावित, EWS को लेकर करेंगे जनसभाएं",
     "short": false,
-    "views": 825,
+    "views": 832,
     "published": "2026-12-23T05:00:33-08:00",
     "place": "प्रतापगढ़",
     "summary": "",
@@ -421,7 +428,7 @@
     "id": "iUfbBzVpcxA",
     "headline": "विधायक घोघरा का 2028 को लेकर बड़ा दावा, जिले की चारों सीटें जीतने का किया ऐलान",
     "short": false,
-    "views": 565,
+    "views": 562,
     "published": "2026-12-22T06:31:34-08:00",
     "place": "डूंगरपुर",
     "summary": "",
@@ -431,7 +438,7 @@
     "id": "zARpJ4x6eNA",
     "headline": "काजलपाड़ा में दिनदहाड़े चोरी, एक किलो चांदी और 10 हजार रुपए नकद पार",
     "short": false,
-    "views": 482,
+    "views": 465,
     "published": "2026-12-24T13:34:42+00:00",
     "place": "कुशलगढ़",
     "summary": "",
@@ -441,7 +448,7 @@
     "id": "9WQv2qaJ77g",
     "headline": "कच्चे मकान में लगी भीषण आग, 13 वर्षीय बालक की मौत और लाखों का नुकसान",
     "short": false,
-    "views": 372,
+    "views": 370,
     "published": "2026-12-22T03:54:33-08:00",
     "place": "बांसवाड़ा",
     "summary": "",
@@ -463,7 +470,7 @@
     "id": "ODcwwLnw72Y",
     "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
     "short": false,
-    "views": 40,
+    "views": 39,
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -503,7 +510,7 @@
     "id": "Q3ufI_ekOr4",
     "headline": "बारां में नरेश मीणा समर्थित उम्मीदवार की जीत, करौली में कांग्रेस की हार, पूर्व मंत्री निष्कासित",
     "short": false,
-    "views": 539,
+    "views": 549,
     "published": "2026-12-23T05:25:59-08:00",
     "place": null,
     "summary": "",
@@ -513,7 +520,7 @@
     "id": "RZekwSChOVs",
     "headline": "भजनलाल सरकार के 3 साल पूरे, कितनी संतुष्ट है शाहपुरा की जनता? | Exclusive Ground Report",
     "short": false,
-    "views": 92,
+    "views": 89,
     "published": "2026-12-22T07:04:33-08:00",
     "place": null,
     "summary": "",
@@ -525,7 +532,7 @@
     "id": "ZuSpj199GU4",
     "headline": "पंचायत चुनाव में हार पर बीजेपी का मंथन, संगठन में फेरबदल की चर्चा",
     "short": false,
-    "views": 54,
+    "views": 47,
     "published": "2026-12-24T04:14:06-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -535,7 +542,7 @@
     "id": "Uo4A7QOw_o4",
     "headline": "सी-वोटर सर्वे में मुख्यमंत्री भजनलाल शर्मा की रेटिंग माइनस 27, सीएम पद के लिए सचिन पायलट",
     "short": false,
-    "views": 467,
+    "views": 463,
     "published": "2026-12-23T05:04:31-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -545,7 +552,7 @@
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 340,
+    "views": 343,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -618,5 +625,8 @@
    "WSyOpwx5N7g",
    "DokCWKn24-M"
   ]
- }
+ },
+ "restricted": [
+  "NGOtkA30KD0"
+ ]
 }

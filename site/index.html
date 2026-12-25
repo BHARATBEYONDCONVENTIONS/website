@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bharat Beyond Conventions | डेली डाइजेस्ट</title>
@@ -50,12 +51,18 @@
 </div>
 
 <dialog class="ask" id="ask" aria-labelledby="ask-title">
+  <div class="ask-head">
+    <img class="logo" src="assets/logo-horizontal-light.svg" alt="Bharat Beyond Conventions" width="1120" height="340">
+    <span>जनता की आवाज़। जनता का विश्वास।</span>
+  </div>
+  <div class="ask-body">
   <h2 id="ask-title">खबरें सबसे पहले पाएं</h2>
-  <p>ऐप इंस्टॉल करें और नई खबर, एक्सप्लेनर की सूचना पाएं।</p>
-  <button id="alerts" class="btn gold" type="button" hidden></button>
-  <button id="install" class="btn" type="button" hidden>⬇ ऐप इंस्टॉल करें</button>
+  <p id="ask-text">ऐप इंस्टॉल करें और नई खबर, एक्सप्लेनर की सूचना पाएं।</p>
+  <button id="alerts" class="btn gold" type="button" hidden>🔔 Allow Notifications</button>
+  <button id="install" class="btn" type="button" hidden>⬇ Install App</button>
   <span id="app-note" class="muted" role="status" hidden></span>
-  <button id="ask-no" class="btn ghost" type="button">बाद में</button>
+  <button id="ask-no" class="btn ghost" type="button">Later</button>
+  </div>
 </dialog>
 
 <main id="top">
@@ -171,6 +178,10 @@
 </footer>
 
 <dialog id="player" aria-labelledby="player-title">
+  <div class="steps">
+    <button id="player-prev" type="button" aria-label="पिछला वीडियो" title="पिछला वीडियो">←</button>
+    <button id="player-next" type="button" aria-label="अगला वीडियो" title="अगला वीडियो">→</button>
+  </div>
   <div id="player-frame" class="frame"></div>
   <div class="player-info">
     <h3 id="player-title"></h3>
