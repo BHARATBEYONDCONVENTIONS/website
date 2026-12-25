@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:43:50+00:00",
+ "updated": "2026-12-25T10:50:55+00:00",
  "videos": [
   {
    "id": "e-H2HKJHe8M",
@@ -378,6 +378,20 @@
     ]
    },
    {
+    "id": "2dwha-Egumo",
+    "headline": "₹300 के लिए चलते ट्रक पर लटका टोल कर्मचारी!",
+    "short": true,
+    "published": "2026-12-25T02:20:59-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "2dwha-Egumo.jpg",
+    "frames": [
+     "2dwha-Egumo-1.jpg",
+     "2dwha-Egumo-2.jpg",
+     "2dwha-Egumo-3.jpg"
+    ]
+   },
+   {
     "id": "-FvqSEPlyJ4",
     "headline": "चापाकल को ही छत पर पहुंचा दिया! 😂",
     "short": true,
@@ -515,20 +529,6 @@
      "cbObBsgphyI-1.jpg",
      "cbObBsgphyI-2.jpg",
      "cbObBsgphyI-3.jpg"
-    ]
-   },
-   {
-    "id": "xzH_qsYng80",
-    "headline": "भारत-श्रीलंका दूसरा टी20 आज, लगातार 5वीं सीरीज जीतने पर नजर",
-    "short": true,
-    "published": "2026-12-24T04:52:20-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "xzH_qsYng80.jpg",
-    "frames": [
-     "xzH_qsYng80-1.jpg",
-     "xzH_qsYng80-2.jpg",
-     "xzH_qsYng80-3.jpg"
     ]
    }
   ],
@@ -773,7 +773,7 @@
     "id": "GITOS1Q1TNI",
     "headline": "स्टाइपेंड बढ़ाने की मांग पर पशु चिकित्सकों और वेटरनरी छात्रों का धरना",
     "short": false,
-    "views": 322,
+    "views": 336,
     "published": "2026-12-23T22:40:30-08:00",
     "place": "जयपुर",
     "summary": "",
