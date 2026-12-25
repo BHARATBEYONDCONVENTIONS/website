@@ -71,11 +71,18 @@
   // Asked on every visit until the app is installed and alerts are answered; closing it lasts for this visit.
   const popup = document.getElementById("ask");
   const open = () => {
+    if (popup.open) return;
     say("");
     document.getElementById("ask-text").textContent = installBtn.hidden ? "नई खबर और एक्सप्लेनर की सूचना पाएं।" : "ऐप इंस्टॉल करें और नई खबर, एक्सप्लेनर की सूचना पाएं।";
     popup.showModal();
   };
+  // bharatbeyond.news/install: the link to hand out. It always opens on the Install button.
+  const invited = new URLSearchParams(location.search).has("install") && !standalone;
   function ask() {
+    if (invited) {
+      installBtn.hidden = false;  // without the browser's own offer, the button explains the steps
+      return setTimeout(open, 500);
+    }
     if (sessionStorage.getItem("asked")) return;
     if (!standalone && localStorage.getItem("installed")) return;  // the app asks for itself
     const answered = !appId || window.Notification?.permission !== "default";  // unsupported, or already answered
