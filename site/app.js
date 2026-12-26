@@ -124,7 +124,7 @@ function play(v, list) {
   $("player-prev").disabled = at <= 0;
   $("player-next").disabled = at >= queue.length - 1;
   $("player").classList.toggle("short", Boolean(v.short));
-  $("player-title").textContent = v.headline;
+  $("player-title").textContent = v.place ? `${v.place} : ${v.headline}` : v.headline;
   $("player-share").onclick = () => whatsapp(v.headline, page(v));
   show(v);
   if (!$("player").open) $("player").showModal();

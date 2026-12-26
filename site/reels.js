@@ -1,5 +1,6 @@
 "use strict";
-// Updates: the news clips one after another, full screen, moving on by itself. YouTube is contacted only once this opens.
+// Updates: the news clips one after another, full screen, moving on by itself.
+// The installed app gets the first few players ready in the background; a browser visit contacts YouTube only once this opens.
 (() => {
   const feed = el("div", { className: "reels-feed" });
   const close = el("button", { type: "button", className: "reels-close", textContent: "✕", ariaLabel: "Close" });
@@ -9,6 +10,7 @@
   document.body.append(box);
 
   // one player for the clip on screen, and one loaded ahead for the next so it starts without a wait
+  const AHEAD = 3;  // made ready when the app opens
   const players = new Map();
   let clips = [], at = -1, playing = false, muted = false, timers = [], done = null, last = 0;
   const send = (p, msg) => p?.frame.contentWindow?.postMessage(JSON.stringify(msg), "https://www.youtube-nocookie.com");
@@ -39,7 +41,7 @@
     at = i;
     playing = false;
     last = 0;
-    drop([i, (i + 1) % clips.length]);
+    drop([i, (i + 1) % clips.length, ...[...players.keys()].filter((k) => k > i && k < AHEAD)]);
     if (players.has(i)) sound(); else make(i, true);
     // some phones refuse to start with sound, so try again without it; after that show whatever the player says
     timers = [
@@ -96,14 +98,32 @@
       el("div", { className: "reel-text" }, el("strong", { textContent: v.headline }), el("time", { dateTime: v.published, textContent: ago(v.published) }), sound, send));
   }
 
+  // Lays out the slides for the newest clips; what is already laid out stays, so a loaded player is not loaded again.
+  let laid = "";
+  function lay() {
+    const fresh = [...new Map([...(lists.khabarmach || []), ...news.filter((v) => v.short)].map((v) => [v.id, v])).values()]
+      .sort((a, b) => new Date(b.published) - new Date(a.published));
+    const key = fresh.map((v) => v.id).join();
+    if (key === laid) return clips.length;
+    drop([]);
+    clips = fresh;
+    laid = key;
+    feed.replaceChildren(...clips.map(slide));
+    return clips.length;
+  }
+  window.preloadReels = () => {
+    if (box.open || document.querySelector("#player[open]") || !lay()) return;
+    for (let i = 0; i < Math.min(AHEAD, clips.length); i++) make(i, false);
+  };
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const thrifty = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "");
+  if (installed && !thrifty) loaded.then(() => setTimeout(window.preloadReels, 2500));
+
   window.openReels = (after) => {
     if (box.open) return;
     done = after;
-    clips = [...new Map([...(lists.khabarmach || []), ...news.filter((v) => v.short)].map((v) => [v.id, v])).values()]
-      .sort((a, b) => new Date(b.published) - new Date(a.published));
-    if (!clips.length) return;
     inView.disconnect();
-    feed.replaceChildren(...clips.map(slide));
+    if (!lay()) return;
     mark();
     at = -1;
     box.show();  // not modal, so the bottom bar stays usable
