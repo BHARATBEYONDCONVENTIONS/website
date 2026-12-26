@@ -389,3 +389,9 @@ dialog.short .frame{max-height:62vh}
 .tile .brandrow{display:flex;align-items:center}
 .tile .brand{width:20px;height:20px;border-radius:3px 0 0 3px}
 .brandrow .stamp{height:20px;line-height:20px;border-radius:0 3px 3px 0}
+/* beside the top news: the video box at the top of its column, the Goldybana presenter filling the space below */
+@media (min-width:861px){.portal>.p-news{align-self:stretch;display:flex;flex-direction:column}
+.p-news::after{content:"";flex:1 1 0;min-height:0}
+.p-news::after{background:url(assets/host-goldybana.webp?v=2) center bottom/contain no-repeat}
+.p-news .clipbox{margin-bottom:0}}
+@media (min-width:1101px){.p-news::after{margin-bottom:-34px}}  /* stands on the box below: .deep.block starts 34px down */
