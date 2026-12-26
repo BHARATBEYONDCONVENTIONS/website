@@ -327,24 +327,35 @@ dialog.short .frame{max-height:62vh}
 /* a tall video sits in a phone; a wide one keeps the gold border */
 #player.short{width:min(420px,94vw,calc(70vh * 9 / 16 + 20px));border:10px solid #0b0c0e;border-radius:40px;box-shadow:0 0 0 2px #6b727d,0 14px 34px rgba(0,0,0,.55)}
 #player.short .frame{max-height:70vh}
-#player.short::before{content:"";position:absolute;z-index:3;top:7px;left:50%;width:80px;height:20px;margin-left:-40px;border-radius:20px;background:#000;pointer-events:none}
 #player.short .player-info{padding:8px 14px 14px}
+/* the YouTube description under the headline; a long one scrolls in its own box */
+#player-about{margin:0;padding:6px 10px 10px;max-height:6.4em;overflow-y:auto;overscroll-behavior:contain;white-space:pre-line;font-size:.85rem;line-height:1.55;color:var(--muted);background:var(--card);border-top:1px solid rgba(128,128,128,.25)}
+#player-about[hidden]{display:none}
+#player.short #player-about{max-height:4.8em;margin-bottom:8px;padding:6px 18px 4px}
 #player .steps{z-index:4}  /* over the video, not behind it */
 /* a wide video: two large arrows under the card, clear of the picture */
-#player:not(.short){overflow:visible;width:min(900px,97vw,calc((100vh - 230px) * 16 / 9))}
+#player:not(.short){overflow:visible;width:min(900px,97vw,calc((100vh - 330px) * 16 / 9))}
 #player:not(.short) .frame{border-radius:12px 12px 0 0;overflow:hidden}
-#player:not(.short) .player-info{border-radius:0 0 12px 12px}
+#player:not(.short) .player-info:has(+ #player-about[hidden]){border-radius:0 0 12px 12px}
+#player:not(.short) #player-about{border-radius:0 0 12px 12px}
 #player:not(.short) .steps{position:absolute;top:calc(100% + 16px);bottom:auto;left:0;right:0;transform:none;justify-content:center;gap:16px}
 #player:not(.short) .steps button{width:min(150px,42%);height:58px;border-radius:999px;font-size:2rem}
+/* phones show only the video, headline and share: no description, upright or sideways */
+@media (max-width:700px),(max-height:520px){
+#player #player-about{display:none}
+#player:not(.short) .player-info{border-radius:0 0 12px 12px}
+}
 /* wide screens have room beside the phone: the Goldybana presenter stands there */
 @media (min-width:1000px) and (min-height:520px){
 #player.short::after{content:"";position:fixed;bottom:0;left:calc(50% + min(210px, 19.7vh + 10px) + 30px);height:min(82vh,760px,(50vw - 250px) * 1.83);aspect-ratio:560/1022;background:url(assets/host-goldybana.webp?v=2) center bottom/contain no-repeat;pointer-events:none}
 }
-/* upright phones: the video card moves up a little and the presenter stands under it, covering nothing */
+/* upright phones: the reel takes as much of the screen as it can, in a slim phone frame */
+.player-close{display:none}
 @media (max-width:999px) and (orientation:portrait){
-#player.short{width:min(420px,72vw,calc(58vh * 9 / 16 + 20px));margin-top:12px;margin-bottom:auto}
-#player.short .frame{max-height:58vh}
-#player.short h3{font-size:.9rem}  /* so a long headline still fits the narrower card */
-#player.short .player-info{gap:6px;padding-left:10px;padding-right:10px}
-#player.short::after{content:"";position:fixed;bottom:0;right:3vw;height:min(29vh,420px);aspect-ratio:560/1022;background:url(assets/host-goldybana.webp?v=2) center bottom/contain no-repeat;pointer-events:none}
+#player.short{width:calc(.9 * min(100vw - 8px,(100dvh - 190px) * 9 / 16 + 10px));max-width:none;max-height:calc(100dvh - 4px);margin:auto;border-width:5px;border-radius:24px}
+#player.short .frame{max-height:none}
+#player.short .steps button{width:34px;height:34px;font-size:1.1rem;opacity:.6}  /* covers less of the video */
+#player.short h3{font-size:.9rem}  /* so a long headline still fits beside the share button */
+#player.short .player-info{gap:6px;padding:6px 10px}
+#player.short .player-close{display:block;position:absolute;top:8px;right:8px;z-index:5;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;line-height:1;padding:8px 11px;cursor:pointer}
 }

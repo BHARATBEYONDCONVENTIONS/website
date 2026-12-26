@@ -11,7 +11,7 @@ const fetchJson = (path) => fetch(path, { cache: "no-cache" }).then((r) => { if 
 const dayName = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 /* ---------- Videos ---------- */
-let videos = [], apart = new Set(), lists = {}, news = [], place = "", tab = "latest";
+let videos = [], about = {}, apart = new Set(), lists = {}, news = [], place = "", tab = "latest";
 const watch = (v) => "https://www.youtube.com/watch?v=" + v.id;
 // The link readers forward: the video's own page on this website.
 const page = (v) => new URL(`v/${encodeURIComponent(v.id)}/`, location.href.split("#")[0]).href;
@@ -126,6 +126,10 @@ function play(v, list) {
   $("player").classList.toggle("short", Boolean(v.short));
   $("player-title").textContent = v.place ? `${v.place} : ${v.headline}` : v.headline;
   $("player-share").onclick = () => whatsapp(v.headline, page(v));
+  const text = about[v.id] || v.summary || "";
+  $("player-about").textContent = text;
+  $("player-about").hidden = !text;
+  $("player-about").scrollTop = 0;
   show(v);
   if (!$("player").open) $("player").showModal();
 }
@@ -231,6 +235,7 @@ async function loadVideos() {
     have = idsOf(data);
     videos = Array.isArray(data.videos) ? data.videos : [];
     lists = data.lists || {};
+    about = data.about || {};
     apart = new Set(Object.values(data.section_ids || {}).flat());
     if (data.updated) $("updated").textContent = "अपडेट: " + new Date(data.updated).toLocaleString("hi-IN");
   } catch { videos = []; }
@@ -411,12 +416,13 @@ $("today").textContent = new Date().toLocaleDateString("hi-IN", { weekday: "long
 $("player-prev").onclick = () => step(-1);
 $("player-next").onclick = () => step(1);
 $("player").onkeydown = (e) => {
-  if (e.target === $("player-seek")) return;  // the arrows move within the video there
+  if (e.target === $("player-seek") || e.target === $("player-about")) return;  // the arrows move within the video there
   if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
 };
 $("player").onclick = (e) => { if (e.target === $("player")) $("player").close(); };
 $("player-sound").onclick = () => sound(false);
+$("player-close").onclick = () => $("player").close();
 $("player").onclose = () => { sound(false); $("player-frame").replaceChildren(); players.clear(); current = null; };  // stops the sound
 const loaded = loadVideos();
 loadDigest();

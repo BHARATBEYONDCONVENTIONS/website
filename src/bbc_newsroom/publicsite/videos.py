@@ -74,6 +74,16 @@ def split_title(title: str) -> dict:
     return {"place": place.strip() if place else None, "headline": rest.strip(), "programme": programme}
 
 
+ABOUT = 1200  # characters of a description shown under the video
+
+
+def described(text: str) -> str:
+    """A YouTube description as readers see it: without hashtags and links, lines kept."""
+    lines = (" ".join(re.sub(r"(#|https?://)\S+", "", line).split()) for line in text.splitlines())
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    return text if len(text) <= ABOUT else text[:ABOUT].rsplit(" ", 1)[0] + "…"
+
+
 def parse(feed: bytes) -> list:
     out = []
     for entry in ET.fromstring(feed).findall("a:entry", NS):
@@ -86,7 +96,7 @@ def parse(feed: bytes) -> list:
         summary = " ".join(re.sub(r"(#|https?://)\S+", "", text.split("\n\n")[0]).split())
         link = entry.find("a:link", NS)
         short = {"short": True} if link is not None and "/shorts/" in link.get("href", "") else {}
-        out.append({"id": ident, "published": published, "summary": summary[:220], **short, **split_title(title)})
+        out.append({"id": ident, "published": published, "summary": summary[:220], "about": described(text), **short, **split_title(title)})
     return out
 
 
@@ -165,6 +175,7 @@ class Restricted:
 
     def __init__(self, get, before=()):
         self.get, self.found, self.checked = get, set(before), set()
+        self.about = {}  # descriptions, from the same pages
 
     def __call__(self, ident: str) -> bool:
         if ident not in self.checked:
@@ -173,6 +184,9 @@ class Restricted:
                 page = self.get(WATCH + ident)
             except OSError:
                 page = b""
+            text = re.search(rb'"shortDescription":("(?:[^"\\]|\\.)*")', page)
+            if text:
+                self.about[ident] = described(json.loads(text[1]))
             if b'"isFamilySafe":false' in page or b"desktopLegacyAgeGateReason" in page:
                 self.found.add(ident)
             elif b'"isFamilySafe":true' in page:
@@ -411,7 +425,15 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
         sizes = ("oar2", *SIZES) if video.get("short") else SIZES
         video["thumb"] = thumbnail(video["id"], folder, get, sizes)
         video["frames"] = [] if video["id"] in from_search else frames(video["id"], folder, get)
-    write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections,
+    # a page that could not be read leaves the earlier text, or the feed's
+    about = dict(data.get("about", {}))
+    for video in everything:
+        text = video.pop("about", None)
+        if text is not None:
+            about[video["id"]] = text
+    about.update(hidden.about)
+    about = {v["id"]: about[v["id"]] for v in everything if about.get(v["id"])}
+    write(out, {"updated": moment.isoformat(timespec="seconds"), "videos": videos, "lists": lists, "section_ids": sections, "about": about,
                 "restricted": sorted(hidden.found), "seen": seen})
     used = {v["thumb"] for v in everything} | {name for v in everything for name in v["frames"]}
     for old in folder.glob("*.jpg"):
