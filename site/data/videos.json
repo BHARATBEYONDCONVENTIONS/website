@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T05:26:24+00:00",
+ "updated": "2026-12-26T06:05:27+00:00",
  "videos": [
   {
    "id": "_BK0FAENi5k",
@@ -1000,7 +1000,7 @@
     "id": "04nc6ciYaSQ",
     "headline": "प्रधान चुनाव में कांग्रेस ने 21 और बीजेपी ने 7 पंचायत समितियों में बनाई बढ़त, बारां में",
     "short": false,
-    "views": 24,
+    "views": 19,
     "published": "2026-12-25T04:16:32-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -1015,7 +1015,7 @@
     "id": "ODcwwLnw72Y",
     "headline": "गोविंद सागर कुएं के पानी को लेकर वायरल दावे, पुलिस ने जारी की एडवाइजरी",
     "short": false,
-    "views": 73,
+    "views": 70,
     "published": "2026-12-24T06:38:08-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -1060,7 +1060,7 @@
     "id": "Sk3dDpNXBYo",
     "headline": "भारत-अमेरिका ट्रेड डील पर बोले अरुण चतुर्वेदी, राजस्थान के किसानों को मिलेगा नया बाजार",
     "short": false,
-    "views": 54,
+    "views": 55,
     "published": "2026-12-23T06:42:58-08:00",
     "place": "जयपुर",
     "summary": "",
@@ -1169,7 +1169,7 @@
     "id": "cQpPJcf29kQ",
     "headline": "आपका सोना बैंक में है... लेकिन उसकी कीमत कौन तय करता है? जानिए Gold Loan और Margin Call का पूरा गणित",
     "short": false,
-    "views": 25,
+    "views": 17,
     "published": "2026-12-25T03:36:21-08:00",
     "place": null,
     "summary": "",
@@ -1184,7 +1184,7 @@
     "id": "-IidMyVwehA",
     "headline": "New Year आते ही सब कुछ महंगा क्यों हो जाता है? जानिए Holiday Business और Dynamic Pricing का पूरा खेल",
     "short": false,
-    "views": 37,
+    "views": 23,
     "published": "2026-12-25T01:02:22-08:00",
     "place": null,
     "summary": "",
@@ -1199,7 +1199,7 @@
     "id": "RxiF3EmPCI0",
     "headline": "क्या इंसाफ मिलने में पूरी जिंदगी लग सकती है? अदालतों में लंबित मामलों का सच",
     "short": false,
-    "views": 35,
+    "views": 33,
     "published": "2026-12-24T06:58:19-08:00",
     "place": null,
     "summary": "",
@@ -1214,7 +1214,7 @@
     "id": "D7qxWz0aFjs",
     "headline": "Free Solar Electricity कितनी Free है? 300 यूनिट, सब्सिडी और Zero Bill का सच",
     "short": false,
-    "views": 59,
+    "views": 57,
     "published": "2026-12-24T06:07:17-08:00",
     "place": null,
     "summary": "",
@@ -1229,7 +1229,7 @@
     "id": "uBVce8A0ijo",
     "headline": "किसान की खाद असली या नकली? कैसे होती है Fertiliser Quality की जांच?",
     "short": false,
-    "views": 108,
+    "views": 106,
     "published": "2026-12-24T01:24:30-08:00",
     "place": null,
     "summary": "",
@@ -1319,7 +1319,7 @@
     "id": "r9oVpWFtOlY",
     "headline": "AI Talent में India नंबर One, लेकिन AI का मालिक कौन?",
     "short": false,
-    "views": 240,
+    "views": 239,
     "published": "2026-12-21T01:40:38-08:00",
     "place": null,
     "summary": "",
@@ -1469,7 +1469,7 @@
     "id": "uWXSkQvnHoY",
     "headline": "16 दिसंबर से खरमास शुरू, आखिर एक महीने तक शादियां क्यों नहीं होतीं?",
     "short": false,
-    "views": 191,
+    "views": 190,
     "published": "2026-12-14T04:50:25-08:00",
     "place": null,
     "summary": "",
@@ -1768,21 +1768,21 @@
     "frames": []
    },
    {
-    "id": "E9CCQfoDnkc",
-    "published": "2026-12-12T21:31:47-08:00",
-    "place": "डूंगरपुर",
-    "headline": "डूंगरपुर के गैंजी गांव के तालाब में फिर दिखा मगरमच्छ, शिकायत के बाद भी Rescue नहीं!",
-    "summary": "",
-    "thumb": "E9CCQfoDnkc.jpg",
-    "frames": []
-   },
-   {
     "id": "5ZrXcV1vnGE",
     "published": "2026-12-12T06:16:08-08:00",
     "place": "डूंगरपुर",
     "headline": "50 लाख का Traffic Park सालों से बंद! डूंगरपुर में बच्चों को कब मिलेगी Road Safety Training?",
     "summary": "",
     "thumb": "5ZrXcV1vnGE.jpg",
+    "frames": []
+   },
+   {
+    "id": "E9CCQfoDnkc",
+    "published": "2026-12-12T21:31:47-08:00",
+    "place": "डूंगरपुर",
+    "headline": "डूंगरपुर के गैंजी गांव के तालाब में फिर दिखा मगरमच्छ, शिकायत के बाद भी Rescue नहीं!",
+    "summary": "",
+    "thumb": "E9CCQfoDnkc.jpg",
     "frames": []
    },
    {
@@ -1804,21 +1804,21 @@
     "frames": []
    },
    {
-    "id": "0TjP_RDHXOY",
-    "published": "2026-12-15T22:00:44-08:00",
-    "place": "दाहोद",
-    "headline": "दाहोद पुलिस का गौरव: तीन पुलिस अधिकारियों को मिला DGP कमेंडेशन डिस्क अवॉर्ड",
-    "summary": "",
-    "thumb": "0TjP_RDHXOY.jpg",
-    "frames": []
-   },
-   {
     "id": "PSxN_m2WK8U",
     "published": "2026-12-16T02:49:26-08:00",
     "place": "दाहोद",
     "headline": "दाहोद रेलवे में ACB की बड़ी कार्रवाई, ₹1 लाख की रिश्वत लेते वेलफेयर इंस्पेक्टर पकड़ा गया!",
     "summary": "",
     "thumb": "PSxN_m2WK8U.jpg",
+    "frames": []
+   },
+   {
+    "id": "0TjP_RDHXOY",
+    "published": "2026-12-15T22:00:44-08:00",
+    "place": "दाहोद",
+    "headline": "दाहोद पुलिस का गौरव: तीन पुलिस अधिकारियों को मिला DGP कमेंडेशन डिस्क अवॉर्ड",
+    "summary": "",
+    "thumb": "0TjP_RDHXOY.jpg",
     "frames": []
    },
    {
@@ -1948,21 +1948,21 @@
     "frames": []
    },
    {
-    "id": "y1PA3qR4iWs",
-    "published": "2026-12-04T21:20:19-08:00",
-    "place": "भीलवाड़ा",
-    "headline": "भीलवाड़ा में ACB का बड़ा ट्रैप, ₹1.25 करोड़ की रिश्वत लेते रीडर गिरफ्तार, थानाधिकारी भी गिरफ्तार",
-    "summary": "",
-    "thumb": "y1PA3qR4iWs.jpg",
-    "frames": []
-   },
-   {
     "id": "DPrD093Jyl8",
     "published": "2026-11-28T01:39:29-08:00",
     "place": "भीलवाड़ा",
     "headline": "भीलवाड़ा में विधायक गोपीचंद मीणा और पुलिस अधिकारी भिड़े, जमकर हुई बहस!",
     "summary": "",
     "thumb": "DPrD093Jyl8.jpg",
+    "frames": []
+   },
+   {
+    "id": "y1PA3qR4iWs",
+    "published": "2026-12-04T21:20:19-08:00",
+    "place": "भीलवाड़ा",
+    "headline": "भीलवाड़ा में ACB का बड़ा ट्रैप, ₹1.25 करोड़ की रिश्वत लेते रीडर गिरफ्तार, थानाधिकारी भी गिरफ्तार",
+    "summary": "",
+    "thumb": "y1PA3qR4iWs.jpg",
     "frames": []
    },
    {
@@ -2064,12 +2064,9 @@
   "NGOtkA30KD0"
  ],
  "seen": [
+  "BDdgqSbpzKM",
   "_BK0FAENi5k",
   "NuP5T1BFPV8",
-  "AZn32JiF240",
-  "oHJBmCe4XZw",
-  "Ro9dILeZas4",
-  "smv9a422IIk",
   "PEBo8Hf2Jcs",
   "6TJU168S4ec",
   "9idBZ8jMqcg"
