@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T04:47:25+00:00",
+ "updated": "2026-12-26T05:01:06+00:00",
  "videos": [
   {
    "id": "_BK0FAENi5k",
@@ -700,6 +700,20 @@
     ]
    },
    {
+    "id": "WeEYJhNYPvo",
+    "headline": "रेलवे की चादरें बाजार में खुलेआम बिक रही हैं!",
+    "short": true,
+    "published": "2026-12-25T02:25:42-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "WeEYJhNYPvo.jpg",
+    "frames": [
+     "WeEYJhNYPvo-1.jpg",
+     "WeEYJhNYPvo-2.jpg",
+     "WeEYJhNYPvo-3.jpg"
+    ]
+   },
+   {
     "id": "hGn9OD9X9go",
     "headline": "गुलमर्ग की सफेद बर्फ पर गुटखे के लाल दाग!",
     "short": true,
@@ -711,6 +725,20 @@
      "hGn9OD9X9go-1.jpg",
      "hGn9OD9X9go-2.jpg",
      "hGn9OD9X9go-3.jpg"
+    ]
+   },
+   {
+    "id": "ed6HSprNIM8",
+    "headline": "गोगुंदा में करंट से कर्मचारी की मौत, ग्रामीणों में आक्रोश",
+    "short": true,
+    "published": "2026-12-24T04:39:59-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "ed6HSprNIM8.jpg",
+    "frames": [
+     "ed6HSprNIM8-1.jpg",
+     "ed6HSprNIM8-2.jpg",
+     "ed6HSprNIM8-3.jpg"
     ]
    },
    {
@@ -728,59 +756,31 @@
     ]
    },
    {
-    "id": "r8iTwtQ_8b8",
-    "headline": "सूर्या के छक्कों का रिकॉर्ड तोड़ेंगे अभिषेक?",
+    "id": "kFoTLyVTN30",
+    "headline": "'मेरी सास मत बनो वो घर में हैं' दिल्ली CM का विपक्ष पर तंज, जूते और साड़ी बदलने के सवाल पर दिया जवाब",
     "short": true,
-    "published": "2026-12-24T01:42:47-08:00",
+    "published": "2026-12-24T02:16:43-08:00",
     "place": null,
     "summary": "",
-    "thumb": "r8iTwtQ_8b8.jpg",
+    "thumb": "kFoTLyVTN30.jpg",
     "frames": [
-     "r8iTwtQ_8b8-1.jpg",
-     "r8iTwtQ_8b8-2.jpg",
-     "r8iTwtQ_8b8-3.jpg"
+     "kFoTLyVTN30-1.jpg",
+     "kFoTLyVTN30-2.jpg",
+     "kFoTLyVTN30-3.jpg"
     ]
    },
    {
-    "id": "mkInzwKlTz8",
-    "headline": "26 दिसंबर को शेख हसीना की बांग्लादेश वापसी की चर्चा, सड़क मार्ग से लौटने का दावा",
+    "id": "_S9NPqHgEEM",
+    "headline": "सहारा के 48 लाख निवेशकों को बड़ी राहत!",
     "short": true,
-    "published": "2026-12-23T23:49:15-08:00",
+    "published": "2026-12-24T01:43:02-08:00",
     "place": null,
     "summary": "",
-    "thumb": "mkInzwKlTz8.jpg",
+    "thumb": "_S9NPqHgEEM.jpg",
     "frames": [
-     "mkInzwKlTz8-1.jpg",
-     "mkInzwKlTz8-2.jpg",
-     "mkInzwKlTz8-3.jpg"
-    ]
-   },
-   {
-    "id": "b-LjYfTSAM4",
-    "headline": "174 यात्रियों की जान बचाने वाले कैप्टन मच्छर से मिले पीएम मोदी",
-    "short": true,
-    "published": "2026-12-23T22:38:33-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "b-LjYfTSAM4.jpg",
-    "frames": [
-     "b-LjYfTSAM4-1.jpg",
-     "b-LjYfTSAM4-2.jpg",
-     "b-LjYfTSAM4-3.jpg"
-    ]
-   },
-   {
-    "id": "NRLsHup4vZA",
-    "headline": "बांग्लादेश में हिंसा रोकने की भारत की अपील, लोकतांत्रिक माहौल बनाए रखने पर जोर",
-    "short": true,
-    "published": "2026-12-23T06:23:11-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "NRLsHup4vZA.jpg",
-    "frames": [
-     "NRLsHup4vZA-1.jpg",
-     "NRLsHup4vZA-2.jpg",
-     "NRLsHup4vZA-3.jpg"
+     "_S9NPqHgEEM-1.jpg",
+     "_S9NPqHgEEM-2.jpg",
+     "_S9NPqHgEEM-3.jpg"
     ]
    }
   ],
@@ -918,7 +918,7 @@
     "id": "rEuh0OehCUQ",
     "headline": "रविंद्र सिंह भाटी का मेवाड़-वागड़ दौरा प्रस्तावित, EWS को लेकर करेंगे जनसभाएं",
     "short": false,
-    "views": 926,
+    "views": 930,
     "published": "2026-12-23T05:00:33-08:00",
     "place": "प्रतापगढ़",
     "summary": "",
@@ -963,7 +963,7 @@
     "id": "hLkwd6l8j1o",
     "headline": "गनोड़ा और भुवासा में मनाया पेसा दिवस, ग्रामीणों को बताए ग्राम सभा के अधिकार",
     "short": false,
-    "views": 238,
+    "views": 240,
     "published": "2026-12-24T12:16:04+00:00",
     "place": "बांसवाड़ा",
     "summary": "",
@@ -1072,7 +1072,7 @@
     "id": "0pYI5YzGVfE",
     "headline": "राजस्थान 38 पंचायत समितियों में उपप्रधान के चुनाव, करौली में कांग्रेस के भीतर बगावत के संकेत",
     "short": false,
-    "views": 15,
+    "views": 8,
     "published": "2026-12-25T04:45:16-08:00",
     "place": null,
     "summary": "",
@@ -1102,7 +1102,7 @@
     "id": "Uo4A7QOw_o4",
     "headline": "सी-वोटर सर्वे में मुख्यमंत्री भजनलाल शर्मा की रेटिंग माइनस 27, सीएम पद के लिए सचिन पायलट",
     "short": false,
-    "views": 584,
+    "views": 611,
     "published": "2026-12-23T05:04:31-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -1117,7 +1117,7 @@
     "id": "UUff7IjC-UA",
     "headline": "राजकुमार रोत को लेकर क्या बोले डोटासरा? वागड़ में कांग्रेस के लिए गठबंधन कितना जरूरी?",
     "short": false,
-    "views": 399,
+    "views": 396,
     "published": "2026-12-22T04:40:13-08:00",
     "place": "राजस्थान",
     "summary": "",
@@ -1655,15 +1655,6 @@
     "frames": []
    },
    {
-    "id": "UcAgtpdNlJA",
-    "published": "2026-12-12T22:57:43-08:00",
-    "place": "जयपुर",
-    "headline": "अश्विनी वैष्णव ने जयपुर के गांधीनगर स्टेशन पर यात्रियों से पूछा हालचाल",
-    "summary": "",
-    "thumb": "UcAgtpdNlJA.jpg",
-    "frames": []
-   },
-   {
     "id": "K_3uxl4hJg0",
     "published": "2026-12-12T02:04:51-08:00",
     "place": "जयपुर",
@@ -1688,6 +1679,15 @@
     "headline": "जयपुर में JDA की बड़ी कार्रवाई, दो अवैध कॉलोनियां ध्वस्त, 2 करोड़ की सरकारी जमीन मुक्त",
     "summary": "",
     "thumb": "A7g3NiphctM.jpg",
+    "frames": []
+   },
+   {
+    "id": "a4O9X4dph_Y",
+    "published": "2026-12-08T03:54:31-08:00",
+    "place": "जयपुर",
+    "headline": "कृषि पर्यवेक्षक भर्ती के अभ्यर्थी जयपुर में धरने पर, नियुक्ति का इंतजार जारी!",
+    "summary": "",
+    "thumb": "a4O9X4dph_Y.jpg",
     "frames": []
    },
    {
@@ -2003,6 +2003,15 @@
     "headline": "राजस्थान में तापमान ZERO से नीचे? रेगिस्तान में इतनी ठंड क्यों पड़ती है?",
     "summary": "",
     "thumb": "bDb45IS_G_I.jpg",
+    "frames": []
+   },
+   {
+    "id": "VwYmIKOfSl4",
+    "published": "2026-12-05T01:35:58-08:00",
+    "place": "राजस्थान",
+    "headline": "7 दिसंबर को राजस्थान में निजी स्कूल बंद, जयपुर में होगा महापड़ाव",
+    "summary": "",
+    "thumb": "VwYmIKOfSl4.jpg",
     "frames": []
    }
   ]
