@@ -339,7 +339,7 @@ dialog.short .frame{max-height:62vh}
 .wa{display:inline-flex;align-items:center;gap:4px;flex:none}
 .wa svg{width:1.15em;height:1.15em;flex:none}
 .btn.wa{font-size:1.02rem;line-height:1.35;padding:2px 6px}
-.reel-text button.wa{background:var(--accent);border-radius:8px;font-size:1.02rem;padding:3px 7px;text-shadow:none}
+.reel-video button.wa{position:absolute;left:10px;bottom:12px;z-index:2;border:0;border-radius:8px;background:var(--accent);color:#fff;font:700 1.02rem var(--head);line-height:1.35;padding:6px 10px;cursor:pointer}
 .watch-head{display:flex;align-items:center;gap:10px}
 .watch-head h1{flex:1;min-width:0}
 /* a tall video sits in a phone; a wide one keeps the gold border */
@@ -395,3 +395,5 @@ dialog.short .frame{max-height:62vh}
 .p-news::after{background:url(assets/host-goldybana.webp?v=2) center bottom/contain no-repeat}
 .p-news .clipbox{margin-bottom:0}}
 @media (min-width:1101px){.p-news::after{margin-bottom:-34px}}  /* stands on the box below: .deep.block starts 34px down */
+#news-tabs button{font-size:1.395rem;line-height:1.35}  /* 90% of the टॉप न्यूज़ heading */
+@media (max-width:560px){#news .title{column-gap:8px}#news-tabs{gap:4px}#news-tabs button{font-size:min(1.395rem,4vw);padding:0 8px;white-space:nowrap}}

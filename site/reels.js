@@ -94,8 +94,9 @@
     sound.onclick = () => { muted = !muted; command(muted ? "mute" : "unMute"); mark(); };
     const send = el("button", { type: "button", className: "wa" }, icon("ShareWhatsApp"), "शेयर करें");
     send.onclick = () => whatsapp(v.headline, page(v));
+    video.append(send);  // lower left, clear of the channel logo on the picture
     return el("section", { className: "reel" }, video,
-      el("div", { className: "reel-text" }, el("strong", { textContent: v.headline }), el("time", { dateTime: v.published, textContent: ago(v.published) }), sound, send));
+      el("div", { className: "reel-text" }, el("strong", { textContent: v.headline }), el("time", { dateTime: v.published, textContent: ago(v.published) }), sound));
   }
 
   // Lays out the slides for the newest clips; what is already laid out stays, so a loaded player is not loaded again.
