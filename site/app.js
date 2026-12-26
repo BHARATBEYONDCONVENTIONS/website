@@ -133,6 +133,12 @@ function play(v, list) {
   show(v);
   if (!$("player").open) $("player").showModal();
 }
+// The start of the YouTube description, under every card but the Goldybana explainers'.
+function blurb(v) {
+  if ((lists.goldybana || []).some((x) => x.id === v.id)) return "";
+  const parts = (about[v.id] || v.summary || "").split(/\n+/);
+  return parts.find((p) => p.length > 120) || parts.join(" ");  // a first line often only repeats the headline
+}
 // A real link, so it still works without scripts or in a new tab; a plain click plays it here.
 function tile(v, kind, eager) {
   const a = el("a", { className: "tile " + kind, href: page(v), target: "_blank", rel: "noopener" });
@@ -144,6 +150,10 @@ function tile(v, kind, eager) {
   if (label) text.append(el("span", { className: "stamp", textContent: label }));
   text.append(el("strong", { textContent: v.headline }));
   if (kind === "lead" && v.summary) text.append(el("span", { className: "summary", textContent: v.summary }));
+  else {
+    const note = kind === "clip" ? "" : blurb(v);  // the video box has no room for it
+    if (note) text.append(el("span", { className: "blurb", textContent: note }));
+  }
   if (v.views && kind !== "clip") text.append(el("small", { textContent: new Intl.NumberFormat("hi-IN", { notation: "compact" }).format(v.views) + " व्यूज़" }));
   else text.append(el("time", { dateTime: v.published, textContent: ago(v.published) }));
   a.append(shot, text);
