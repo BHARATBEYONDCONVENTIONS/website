@@ -386,4 +386,6 @@ dialog.short .frame{max-height:62vh}
 @keyframes go-lit{0%,100%{opacity:.25}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#ticker .go,#ticker .go span{animation:none}}
 .stamp.dive{background:var(--gold);color:#22272e;border-left-color:var(--accent);font-weight:800}
-.tile .brand{display:block;width:40px;height:40px;border-radius:6px}
+.tile .brandrow{display:flex;align-items:center}
+.tile .brand{width:20px;height:20px;border-radius:3px 0 0 3px}
+.brandrow .stamp{height:20px;line-height:20px;border-radius:0 3px 3px 0}

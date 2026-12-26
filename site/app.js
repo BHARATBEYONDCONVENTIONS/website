@@ -147,8 +147,9 @@ function tile(v, kind, eager) {
   if (/^[\w-]{11}\.jpg$/.test(v.thumb || "")) shot.append(el("img", { src: "assets/thumbs/" + v.thumb, alt: "", loading: eager ? "eager" : "lazy", decoding: "async" }));
   shot.append(el("i", { className: "play", ariaHidden: "true" }));
   const text = el("span", { className: "text" });
-  if (v.short && kind !== "clip") text.append(el("img", { className: "brand", src: "assets/khabarmach.png", alt: "खबरमच" }));
-  if (v.place) text.append(el("span", { className: "stamp", textContent: v.place }));
+  if (v.short && kind !== "clip") text.append(el("span", { className: "brandrow" },
+    el("img", { className: "brand", src: "assets/khabarmach.png", alt: "" }), el("span", { className: "stamp", textContent: v.place || "खबरमच" })));
+  else if (v.place) text.append(el("span", { className: "stamp", textContent: v.place }));
   if (v.programme || (lists.deep || []).some((x) => x.id === v.id) || /deep dive के/i.test(v.summary || "")) text.append(el("span", { className: "stamp dive", textContent: "The Deep Dive" }));
   text.append(el("strong", { textContent: v.headline }));
   if (kind === "lead" && v.summary) text.append(el("span", { className: "summary", textContent: v.summary }));
