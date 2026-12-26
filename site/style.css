@@ -81,8 +81,8 @@ h2{font-size:1.55rem}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(34,39,46,.14)}
 .card .shot{border-radius:0}
 .card .text{padding:12px 14px 14px}
-.tile .blurb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:.82rem;font-weight:400;line-height:1.5;opacity:.8}
-@media (max-width:560px){.tile .blurb{-webkit-line-clamp:2;font-size:.78rem}}
+.tile .blurb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;font-size:.82rem;font-weight:400;line-height:1.5;opacity:.8}
+@media (max-width:560px){.tile .blurb{-webkit-line-clamp:4;font-size:.78rem}}
 
 .deep{margin-top:40px;padding:30px 0 36px;background:var(--navy);color:#f4efe2;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}
 .deep .title{border-color:rgba(255,255,255,.3)}

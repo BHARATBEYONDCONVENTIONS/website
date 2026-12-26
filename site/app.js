@@ -137,7 +137,8 @@ function play(v, list) {
 function blurb(v) {
   if ((lists.goldybana || []).some((x) => x.id === v.id)) return "";
   const parts = (about[v.id] || v.summary || "").split(/\n+/);
-  return parts.find((p) => p.length > 120) || parts.join(" ");  // a first line often only repeats the headline
+  const start = parts.findIndex((p) => p.length > 120);  // a first line often only repeats the headline
+  return parts.slice(Math.max(start, 0)).join(" ");
 }
 // A real link, so it still works without scripts or in a new tab; a plain click plays it here.
 function tile(v, kind, eager) {
@@ -197,12 +198,15 @@ function newsList() {
   const top = lists.top || [];
   $("news-tabs").querySelector('[data-tab="top"]').hidden = !top.length;
   $("places").hidden = tab !== "new";
+  // reels have a tab of their own and stay out of the other three
+  const reels = news.filter((v) => v.short && !apart.has(v.id));
+  $("news-tabs").querySelector('[data-tab="reels"]').hidden = !reels.length;
   const featured = (lists.khabarmach || [])[0];  // already shown in the tall video above
   // a city: only its own news, today's first and then the earlier ones
   const older = (lists.cities || []).filter((v) => v.place === place);
   const own = [...new Map([...older, ...news.filter((v) => v.place === place)].map((v) => [v.id, v])).values()]
     .sort((a, b) => new Date(b.published) - new Date(a.published));
-  const list = tab === "top" ? top : (tab === "latest" ? news : place ? own : news.filter((v) => v !== featured)).filter((v) => !apart.has(v.id));
+  const list = tab === "reels" ? reels : tab === "top" ? top.filter((v) => !v.short && !apart.has(v.id)) : (tab === "latest" ? news : place ? own : news.filter((v) => v !== featured)).filter((v) => !apart.has(v.id) && !v.short);
   $("news-list").replaceChildren(...list.slice(0, 6).map((v) => tile(v, "card")));
   $("empty").hidden = Boolean(list.length);
 }
@@ -216,7 +220,7 @@ function search() {
 }
 function places() {
   const count = new Map();
-  news.forEach((v) => !apart.has(v.id) && v.place && count.set(v.place, (count.get(v.place) || 0) + 1));
+  news.forEach((v) => !apart.has(v.id) && !v.short && v.place && count.set(v.place, (count.get(v.place) || 0) + 1));
   const names = ["", ...[...count.keys()].sort((a, b) => count.get(b) - count.get(a))];
   const buttons = names.map((name) => {
     const b = el("button", { type: "button", textContent: name || "सभी" });
