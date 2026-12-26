@@ -367,6 +367,26 @@ async function loadExtras() {
     el("span", { className: "leaf" }, el("b", { textContent: d.at.day }), el("small", { textContent: d.at.month })), el("span", { textContent: d.text }))));
 }
 
+/* ---------- The newsroom's daily ticker (scripts/ticker.py) ---------- */
+async function loadDaily() {
+  let data;
+  try { data = await fetchJson("data/ticker.json"); } catch { return; }
+  const items = Array.isArray(data.items) ? data.items.filter((i) => i && typeof i.text === "string") : [];
+  if (!items.length || Date.now() - new Date(data.updated) > 48 * 3600e3) return;  // never old news as today's
+  let group;
+  const nodes = items.map((i) => {
+    const node = el("span", {});
+    if (i.group && i.group !== group) node.append(el("em", { textContent: (group = i.group) }));
+    node.append(i.text);
+    return node;
+  });
+  const again = nodes.map((n) => { const c = n.cloneNode(true); c.ariaHidden = "true"; return c; });
+  $("daily-items").replaceChildren(...nodes, ...again);
+  $("daily").hidden = false;
+  // the same reading speed however long the file is
+  $("daily-items").style.animationDuration = Math.round($("daily-items").scrollWidth / 2 / 70) + "s";
+}
+
 /* ---------- Social ---------- */
 // Plain links with icons; nothing is loaded from those sites. The icon markup is fixed here, never data.
 const ICONS = {
@@ -442,6 +462,7 @@ const loaded = loadVideos();
 loadDigest();
 loadExtras();
 loadSocial();
+loadDaily();
 
 /* ---------- An alert opens its video here, in the player: ?v=<video id> ---------- */
 async function openLinked(url) {

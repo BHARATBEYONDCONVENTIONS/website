@@ -39,6 +39,10 @@ h2{font-size:1.55rem}
 .run a{white-space:nowrap;text-decoration:none;padding:9px 0;font-weight:600;font-size:.93rem}
 .run a::after{content:"◆";color:var(--gold);margin:0 18px;font-size:.7em}
 .run a:hover{color:var(--text-accent)}
+.daily .run span{white-space:nowrap;padding:9px 0;font-size:.93rem}
+.daily .run span::after{content:"◆";color:var(--gold);margin:0 18px;font-size:.7em}
+.daily .run em{font-style:normal;font-weight:800;color:var(--text-accent);margin-right:8px}
+.daily .track:active .run,.daily .track:focus .run{animation-play-state:paused}
 @keyframes run{to{transform:translateX(-50%)}}
 
 .places{display:flex;gap:8px;overflow-x:auto;padding-top:14px;padding-bottom:4px;scrollbar-width:none}
@@ -218,7 +222,7 @@ dialog.short .frame{aspect-ratio:9/16;max-height:68vh;width:100%}
 @media (max-width:860px){.portal{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "news"}.clipbox{width:100%;max-width:360px;margin-inline:auto}.grid.six,.grid.six.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:920px){.today{display:none}#q{margin-left:auto;width:170px}.chips{display:none}}
 @media (max-width:560px){.logo{height:36px}#q{width:150px}.bar{min-height:58px}html{scroll-padding-top:110px}.strip{grid-auto-columns:160px}.title{flex-wrap:wrap}.grid,.grid.two,.calendar{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:38% minmax(0,1fr)}.band{padding:18px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.run{animation:none}.track{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.run{animation:none}.daily .run [aria-hidden]{display:none}.track{overflow-x:auto}}
 .ask{width:min(390px,calc(100vw - 32px));text-align:center;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .ask-head{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px 16px;background:linear-gradient(160deg,var(--navy) 55%,var(--deep));color:var(--cream);border-bottom:4px solid var(--gold)}
 .ask-head .logo{height:58px}

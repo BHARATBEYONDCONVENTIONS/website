@@ -1,8 +1,8 @@
 // Offline support for the installed app. News must be fresh, so the network comes first
 // and the saved copy is used only when there is no connection. Other sites are never touched.
-const CACHE = "bbc-v52";
-const SHELL = ["./", "style.css?v=40", "app.js?v=26", "pwa.js?v=3", "appbar.js?v=3", "reels.js?v=6", "preview.js?v=3", "manifest.webmanifest", "assets/logo-horizontal-light.svg",
-  "assets/icon.svg", "assets/fonts/Mukta-ExtraBold.ttf", "data/videos.json", "data/social.json", "data/extras.json", "data/digest.json"];
+const CACHE = "bbc-v53";
+const SHELL = ["./", "style.css?v=41", "app.js?v=27", "pwa.js?v=3", "appbar.js?v=3", "reels.js?v=6", "preview.js?v=3", "manifest.webmanifest", "assets/logo-horizontal-light.svg",
+  "assets/icon.svg", "assets/fonts/Mukta-ExtraBold.ttf", "data/videos.json", "data/social.json", "data/extras.json", "data/digest.json", "data/ticker.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.map((u) => c.add(new Request(u, { cache: "reload" }))))).then(() => self.skipWaiting()));
