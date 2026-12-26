@@ -43,6 +43,17 @@ h2{font-size:1.55rem}
 .daily .run span::after{content:"◆";color:var(--gold);margin:0 18px;font-size:.7em}
 .daily .run em{font-style:normal;font-weight:800;color:var(--text-accent);margin-right:8px}
 .daily .track:active .run,.daily .track:focus .run{animation-play-state:paused}
+.ticker.daily{background:var(--navy);color:#f4efe2;border-bottom:2px solid var(--gold)}
+.ticker.daily b{background:var(--gold);color:var(--navy);border-left-color:var(--accent)}
+.daily .run em{color:var(--gold)}
+.daily .run i{font-style:normal;font-weight:800;color:var(--cream)}
+.daily .run i::after{content:" :"}
+#daily-group{flex:none;white-space:nowrap;margin-left:-8px;padding:1px 10px;border-radius:4px;background:#fff;color:#b90526;font-family:var(--head);font-size:.86rem}
+#ticker .run a{padding:15px 0;font-size:1.05rem}
+#ticker b{font-size:1.08rem;padding:5px 18px}
+#ticker b{line-height:1.25;text-align:center}
+#ticker b small{display:block;font-size:.66rem;font-weight:600;color:var(--cream)}
+@media (max-width:560px){.ticker .wrap{gap:8px}.ticker b{padding:2px 8px;font-size:.85rem}#ticker .run a{padding:13px 0;font-size:.98rem}#ticker b{padding:4px 8px;font-size:.9rem}#daily-group{margin-left:-4px;padding:0 5px;font-size:.72rem}}
 @keyframes run{to{transform:translateX(-50%)}}
 
 .places{display:flex;gap:8px;overflow-x:auto;padding-top:14px;padding-bottom:4px;scrollbar-width:none}
@@ -365,3 +376,4 @@ dialog.short .frame{max-height:62vh}
 #player.short .player-info{gap:6px;padding:6px 10px}
 #player.short .player-close{display:block;position:absolute;top:8px;right:8px;z-index:5;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;line-height:1;padding:8px 11px;cursor:pointer}
 }
+@media (max-width:560px){#ticker b small{font-size:.56rem}}

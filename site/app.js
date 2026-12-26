@@ -377,7 +377,10 @@ async function loadDaily() {
   const nodes = items.map((i) => {
     const node = el("span", {});
     if (i.group && i.group !== group) node.append(el("em", { textContent: (group = i.group) }));
-    node.append(i.text);
+    node.dataset.group = i.group || "";
+    const at = /^([^:]{2,30}?)\s*:\s+/.exec(i.text);  // "उदयपुर : …" starts with its place
+    if (at) node.append(el("i", { textContent: at[1] }), " " + i.text.slice(at[0].length));
+    else node.append(i.text);
     return node;
   });
   const again = nodes.map((n) => { const c = n.cloneNode(true); c.ariaHidden = "true"; return c; });
@@ -385,6 +388,16 @@ async function loadDaily() {
   $("daily").hidden = false;
   // the same reading speed however long the file is
   $("daily-items").style.animationDuration = Math.round($("daily-items").scrollWidth / 2 / 70) + "s";
+  // the tag after सुर्खियां names the category of the headline now passing it
+  const tag = () => {
+    const edge = $("daily-items").parentElement.getBoundingClientRect().left + 40;
+    const now = [...$("daily-items").children].find((n) => n.getBoundingClientRect().right > edge);
+    const name = now ? now.dataset.group : "";
+    if ($("daily-group").textContent !== name) $("daily-group").textContent = name;
+    $("daily-group").hidden = !name;
+  };
+  tag();
+  setInterval(() => { if (!document.hidden) tag(); }, 400);
 }
 
 /* ---------- Social ---------- */
