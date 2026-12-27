@@ -118,6 +118,8 @@ h2{font-size:1.55rem}
 .leaf{flex:none;width:66px;text-align:center;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .leaf b{display:block;font-family:var(--head);font-size:1.15rem;color:var(--text-accent)}
 .leaf small{display:block;background:var(--accent);color:#fff;font-size:.68rem}
+/* wide screens: the dates in two equal halves, read down the first and then the second */
+@media (min-width:700px){#dates{columns:2;column-gap:36px}#dates li{break-inside:avoid}}
 .topics{counter-reset:t;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .topics li{counter-increment:t;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:10px 14px;font-weight:600;line-height:1.55}
 .topics li::before{content:counter(t,decimal-leading-zero);display:block;font:800 .8rem/1.6 var(--head);color:var(--text-accent)}

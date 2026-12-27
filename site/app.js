@@ -157,8 +157,10 @@ function tile(v, kind, eager) {
     const note = kind === "clip" ? "" : blurb(v);  // the video box has no room for it
     if (note) text.append(el("span", { className: "blurb", textContent: note }));
   }
-  if (v.views && kind !== "clip") text.append(el("small", { textContent: new Intl.NumberFormat("hi-IN", { notation: "compact" }).format(v.views) + " व्यूज़" }));
-  else text.append(el("time", { dateTime: v.published, textContent: ago(v.published) }));
+  const foot = el("small", {});
+  if (v.views && kind !== "clip") foot.append(new Intl.NumberFormat("hi-IN", { notation: "compact" }).format(v.views) + " व्यूज़");
+  if (v.published) foot.append(foot.textContent ? " · " : "", el("time", { dateTime: v.published, textContent: ago(v.published) }));
+  text.append(foot);
   a.append(shot, text);
   return clickable(a, v);
 }

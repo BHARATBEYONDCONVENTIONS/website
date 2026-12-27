@@ -216,7 +216,8 @@ def playlist(ident: str, existing: list, count: int, get=fetch, hidden=lambda id
     return sorted(out, key=lambda v: datetime.fromisoformat(v["published"]), reverse=True)
 
 
-def most_watched(popular: list, explainers: set, get=fetch, hidden=lambda ident: False) -> list:
+def most_watched(popular: list, explainers: set, get=fetch, hidden=lambda ident: False,
+                 existing: list = ()) -> list:
     """The most viewed programmes across the channels' popular lists."""
     found = {}
     for ident in popular:
@@ -225,10 +226,12 @@ def most_watched(popular: list, explainers: set, get=fetch, hidden=lambda ident:
                 found[video["id"]] = {**video, "place": None, "summary": ""}
     if not found:
         raise ValueError("no programmes in the popular lists")
+    known = {v["id"]: v.get("published") for v in existing}
     out = []
     for video in sorted(found.values(), key=lambda v: v["views"], reverse=True):
         if not hidden(video["id"]):
-            out.append(video)
+            date = known.get(video["id"]) or published(video["id"], get)
+            out.append({**video, "published": date} if date else video)
         if len(out) == MOST:
             break
     return out
@@ -377,7 +380,8 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
         failed.append("channel")
     for name, ident in (playlists or {}).items():
         try:
-            lists[name] = playlist(ident, lists.get(name, []), SHOW.get(name, 12), get, hidden)
+            # GitHub's runners are often not given the watch page, so the feed's dates come first
+            lists[name] = playlist(ident, videos + lists.get(name, []), SHOW.get(name, 12), get, hidden)
         except (OSError, ValueError):
             failed.append(name)
     for name, ident in (feeds or {}).items():
@@ -391,7 +395,8 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
             explainers = {v["id"] for v in lists.get("goldybana", [])}
             if "goldybana" in (playlists or {}):
                 explainers |= {v["id"] for v in parse_playlist(get(PLAYLIST + playlists["goldybana"]))}
-            lists["popular"] = most_watched(popular, explainers, get, hidden)
+            dated = videos + [v for group in lists.values() for v in group]
+            lists["popular"] = most_watched(popular, explainers, get, hidden, dated)
         except (OSError, ValueError):
             failed.append("popular")
     previous = data.get("section_ids", {})
