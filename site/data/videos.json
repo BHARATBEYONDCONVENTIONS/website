@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T04:03:42+00:00",
+ "updated": "2026-12-27T04:50:10+00:00",
  "videos": [
   {
    "id": "5qKMQJsEg4c",
@@ -1064,6 +1064,20 @@
     ]
    },
    {
+    "id": "knTh6MBQ5LY",
+    "headline": "पाकिस्तान में बस हादसा, RAW पर आरोप लगाने का दावा!",
+    "short": true,
+    "published": "2026-12-26T03:54:25-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "knTh6MBQ5LY.jpg",
+    "frames": [
+     "knTh6MBQ5LY-1.jpg",
+     "knTh6MBQ5LY-2.jpg",
+     "knTh6MBQ5LY-3.jpg"
+    ]
+   },
+   {
     "id": "PnU2jCIJO-M",
     "headline": "दिल्ली में DTC बस पर पत्थरबाजी, कानून का डर खत्म?",
     "short": true,
@@ -1075,6 +1089,20 @@
      "PnU2jCIJO-M-1.jpg",
      "PnU2jCIJO-M-2.jpg",
      "PnU2jCIJO-M-3.jpg"
+    ]
+   },
+   {
+    "id": "V_9tmQdj6vQ",
+    "headline": "बेतिया पुलिस ने 600 हथियारों पर चलाया बुलडोजर!",
+    "short": true,
+    "published": "2026-12-25T23:14:07-08:00",
+    "place": null,
+    "summary": "",
+    "thumb": "V_9tmQdj6vQ.jpg",
+    "frames": [
+     "V_9tmQdj6vQ-1.jpg",
+     "V_9tmQdj6vQ-2.jpg",
+     "V_9tmQdj6vQ-3.jpg"
     ]
    },
    {
@@ -1120,59 +1148,31 @@
     ]
    },
    {
-    "id": "FawMD2ECKQ8",
-    "headline": "माराडोना की मौत के मामले में डॉक्टर समेत 3 को सजा",
+    "id": "foZ_QQoPf8s",
+    "headline": "हरियाणा में सांता क्लॉज़ के पुतले का अपमान! क्रिसमस से पहले विवाद",
     "short": true,
-    "published": "2026-12-24T04:40:06-08:00",
+    "published": "2026-12-25T02:38:44-08:00",
     "place": null,
     "summary": "",
-    "thumb": "FawMD2ECKQ8.jpg",
+    "thumb": "foZ_QQoPf8s.jpg",
     "frames": [
-     "FawMD2ECKQ8-1.jpg",
-     "FawMD2ECKQ8-2.jpg",
-     "FawMD2ECKQ8-3.jpg"
+     "foZ_QQoPf8s-1.jpg",
+     "foZ_QQoPf8s-2.jpg",
+     "foZ_QQoPf8s-3.jpg"
     ]
    },
    {
-    "id": "IKAMcfQmW5c",
-    "headline": "बैठक में इन मुद्दों पर रहेगी खास नजर।",
+    "id": "2dwha-Egumo",
+    "headline": "₹300 के लिए चलते ट्रक पर लटका टोल कर्मचारी!",
     "short": true,
-    "published": "2026-12-24T02:50:03-08:00",
+    "published": "2026-12-25T02:20:59-08:00",
     "place": null,
     "summary": "",
-    "thumb": "IKAMcfQmW5c.jpg",
+    "thumb": "2dwha-Egumo.jpg",
     "frames": [
-     "IKAMcfQmW5c-1.jpg",
-     "IKAMcfQmW5c-2.jpg",
-     "IKAMcfQmW5c-3.jpg"
-    ]
-   },
-   {
-    "id": "_IPy9Zv2zn8",
-    "headline": "टाटा संस के चेयरमैन एन. चंद्रशेखरन ने आने वाले साल को लेकर वैश्विक आर्थिक चुनौतियों पर आगाह किया है।",
-    "short": true,
-    "published": "2026-12-24T02:00:20-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "_IPy9Zv2zn8.jpg",
-    "frames": [
-     "_IPy9Zv2zn8-1.jpg",
-     "_IPy9Zv2zn8-2.jpg",
-     "_IPy9Zv2zn8-3.jpg"
-    ]
-   },
-   {
-    "id": "62RKaUbyInQ",
-    "headline": "भारत इतना शक्तिशाली बने कि कोई देश अपनी शर्तें न थोप सके: उपराष्ट्रपति",
-    "short": true,
-    "published": "2026-12-23T23:49:09-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "62RKaUbyInQ.jpg",
-    "frames": [
-     "62RKaUbyInQ-1.jpg",
-     "62RKaUbyInQ-2.jpg",
-     "62RKaUbyInQ-3.jpg"
+     "2dwha-Egumo-1.jpg",
+     "2dwha-Egumo-2.jpg",
+     "2dwha-Egumo-3.jpg"
     ]
    }
   ],
@@ -1556,7 +1556,7 @@
     "id": "cQpPJcf29kQ",
     "headline": "आपका सोना बैंक में है... लेकिन उसकी कीमत कौन तय करता है? जानिए Gold Loan और Margin Call का पूरा गणित",
     "short": false,
-    "views": 62,
+    "views": 64,
     "published": "2026-12-25T03:36:21-08:00",
     "place": null,
     "summary": "",
@@ -1571,7 +1571,7 @@
     "id": "-IidMyVwehA",
     "headline": "New Year आते ही सब कुछ महंगा क्यों हो जाता है? जानिए Holiday Business और Dynamic Pricing का पूरा खेल",
     "short": false,
-    "views": 72,
+    "views": 76,
     "published": "2026-12-25T01:02:22-08:00",
     "place": null,
     "summary": "",
@@ -1616,7 +1616,7 @@
     "id": "uBVce8A0ijo",
     "headline": "किसान की खाद असली या नकली? कैसे होती है Fertiliser Quality की जांच?",
     "short": false,
-    "views": 136,
+    "views": 137,
     "published": "2026-12-24T01:24:30-08:00",
     "place": null,
     "summary": "",
