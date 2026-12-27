@@ -61,21 +61,30 @@
     if (ios && !standalone) return say("iPhone पर सूचना के लिए पहले ऐप को Home Screen पर जोड़ें, फिर वहीं से खोलें।");
     if (!("Notification" in window)) return say("इस ब्राउज़र में सूचना उपलब्ध नहीं है।");
     alertBtn.disabled = true;
+    // Some browsers ask quietly, with only a small icon in the address bar, so say where to look.
+    if (Notification.permission === "default") say("ब्राउज़र के पूछने पर “Allow” चुनें। न दिखे तो ऊपर पते के पास घंटी या ताले का निशान दबाएं।");
     try {
       // Ask while the tap is still fresh; some browsers refuse a prompt that waits for a download.
       if (Notification.permission === "default") await Notification.requestPermission();
-      const OneSignal = await load();
       if (Notification.permission === "granted") {
-        await register(OneSignal);
+        // The reader is done once they allow: signing the device up carries on behind, never holding the box open.
         localStorage.setItem("alerts", "1");
         alertBtn.hidden = true;
         say("सूचना चालू हो गई।");
+        if (installBtn.hidden) setTimeout(() => popup.close(), 1500);  // else it stays for the install offer
+        load().then(register).catch(failed);
       } else if (Notification.permission === "denied") {
         alertBtn.hidden = true;
         say("सूचना रोकी गई है। ब्राउज़र की साइट सेटिंग से अनुमति दें।");
       }
-    } catch { say("सूचना सेवा से संपर्क नहीं हो पाया। थोड़ी देर बाद कोशिश करें।"); }
+    } catch { failed(); }
     alertBtn.disabled = false;
+  };
+  const failed = () => {
+    localStorage.removeItem("alerts");
+    alertBtn.hidden = false;
+    if (!document.querySelector("dialog[open]")) popup.showModal();
+    say("सूचना सेवा से संपर्क नहीं हो पाया। थोड़ी देर बाद कोशिश करें।");
   };
   // Asked on every visit until the app is installed and alerts are answered; closing it lasts for this visit.
   const popup = document.getElementById("ask");
