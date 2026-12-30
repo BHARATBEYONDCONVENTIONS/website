@@ -21,9 +21,12 @@
 .ny-slide{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .7s ease,opacity .7s ease}
 .ny-app{color:#fff;text-decoration:none;transform:translateX(105%);opacity:0}
 .ny-app img{border-radius:12px;border:2px solid #d9a441}
-.ny-app strong{font:800 clamp(1.15rem,5.2vw,1.6rem)/1.6 var(--head);color:#fbe7a1}
+.ny-app strong{font:800 clamp(1.15rem,5.2vw,1.6rem)/1.6 var(--head);color:#fff}
 .ny.two .ny-slide:first-child{transform:translateX(-105%);opacity:0}
 .ny.two .ny-app{transform:none;opacity:1}
+.ny.two{background:radial-gradient(120% 170% at 50% 0,#f58a1f,#d35a00 48%,#8f3300)}
+.ny-app strong{text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.ny-app em{color:#8f3300!important;background:#fff!important}
 .ny canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .ny-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}`;
   document.head.append(style);
