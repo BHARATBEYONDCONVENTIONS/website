@@ -41,33 +41,58 @@
 .wx-hours li strong{font-size:1rem}
 .wx-hours li span{font-size:.74rem;white-space:nowrap}
 .wx-hours li{padding:6px 1px}
-.send{display:block;text-align:center;text-decoration:none;background:#128c4a;color:#fff;border-radius:16px;padding:10px 14px;font:800 1.1rem/1.5 var(--head)}
-.send svg{width:34px;height:34px;vertical-align:middle;margin-right:8px;margin-top:-4px}
-.send small{display:block;font:400 .78rem/1.5 inherit;opacity:.92}`;
-  style.textContent += `
-.send{position:relative;overflow:hidden;background:linear-gradient(100deg,#0b6b3a,#17a558 45%,#0b6b3a) 0 0/220% 100%;animation:send-flow 12s linear infinite,send-glow 3.6s ease-out infinite}
-.send{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
-.send .send-title{flex:0 0 30%;display:flex;align-items:center;gap:6px;line-height:1.3;font-size:1rem}
-.send .send-title svg{flex:none;margin:0}
-.send .go{display:inline-block;white-space:nowrap}
-.send small{flex:1;margin:0;text-align:center;line-height:1.35;font:800 clamp(1.3rem,5.8vw,1.8rem)/1.35 var(--head);min-height:2.7em;display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(255,255,255,.35);padding-left:10px}
-.send::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:send-shine 7s ease-in-out infinite}
-.send svg{animation:send-ring 6s ease-in-out infinite;transform-origin:50% 60%}
-.send .go span{display:inline-block;animation:send-go 2s ease-in-out infinite}
-.send .go span:nth-child(2){animation-delay:.15s}.send .go span:nth-child(3){animation-delay:.3s}
-.send small span.line{display:inline-block;animation:send-line 1s ease}
-@keyframes send-flow{to{background-position:-220% 0}}
-@keyframes send-glow{0%{box-shadow:0 0 0 0 rgba(37,211,102,.35)}70%,100%{box-shadow:0 0 0 6px rgba(37,211,102,0)}}
-@keyframes send-shine{0%,35%{left:-30%}80%,100%{left:120%}}
-@keyframes send-ring{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-8deg)}93%{transform:rotate(6deg)}}
-@keyframes send-go{0%,100%{opacity:.45}50%{opacity:1;transform:translateX(2px)}}
-@keyframes send-line{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.send,.send::after,.send svg,.send .go span,.send small span.line{animation:none}.send::after{display:none}}`;
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;order:0;width:100%;max-width:660px;margin:0 auto}
+.tile{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:center;text-decoration:none;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.tile:active{transform:scale(.97)}
+.tile[aria-expanded=true]{border-color:#e0b252;box-shadow:0 0 0 3px rgba(224,178,82,.35)}
+.tile svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.tile b{display:block;padding:5px 4px 0;font:800 clamp(.86rem,3.8vw,1.1rem)/1.4 var(--head)}
+.tile small{display:flex;align-items:center;justify-content:center;min-height:2.8em;padding:0 5px 6px;font-size:clamp(.68rem,2.9vw,.82rem);line-height:1.4;color:var(--muted)}
+.tile .line{animation:tile-line 1s ease}
+.tile .ring{animation:tile-ring 6s ease-in-out infinite;transform-origin:60px 40px}
+@keyframes tile-line{from{opacity:0}}
+@keyframes tile-ring{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-8deg)}93%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.tile,.tile .line,.tile .ring{animation:none;transition:none}}`;
   document.head.append(style);
 
   const box = document.createElement("div");
   box.className = "wrap widgets";
   document.getElementById("ticker").after(box);
+  const tiles = document.createElement("div");
+  tiles.className = "tiles";
+  box.append(tiles);
+
+  // drawn covers, so there is no picture to download
+  const COVERS = {
+    wx: `<rect width="120" height="90" fill="#2f7fc1"/><circle cx="76" cy="34" r="20" fill="#ffd24a"/><path d="M28 70a15 15 0 0 1 4-29 20 20 0 0 1 38-2 16 16 0 0 1 2 31z" fill="#fff"/>`,
+    send: `<rect width="120" height="90" fill="#128c4a"/><g class="ring"><g transform="translate(30 15) scale(2.5)"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.5 20.5l1.3-4.4a8.5 8.5 0 1 1 3.2 3.2z"/><path fill="#fff" d="M9 7.5c.4 0 .7 0 .9.5l.8 1.9-.8 1.1c.8 1.6 1.9 2.7 3.6 3.5l.9-1.1 2 .9c0 1.2-.9 2.1-2.1 2.1-3.3-.2-7.1-4-7.1-6.9 0-.9.8-2 1.8-2z"/></g></g>`,
+    ank: `<rect width="120" height="90" fill="#4a0a1c"/><circle cx="60" cy="45" r="34" fill="none" stroke="#e0b252" stroke-width="1.5"/><circle cx="60" cy="45" r="20" fill="#e0b252"/><g font-family="sans-serif" font-weight="800" text-anchor="middle"><text x="60" y="54" font-size="26" fill="#3b0816">९</text><g font-size="12" fill="#ffd878"><text x="60" y="15">१</text><text x="94" y="49">३</text><text x="60" y="87">५</text><text x="26" y="49">७</text></g></g>`,
+  };
+  const tile = (el, kind, title, order) => {
+    el.className = "tile";
+    el.style.order = order;
+    el.innerHTML = `<svg viewBox="0 0 120 90" aria-hidden="true">${COVERS[kind]}</svg><b>${title}</b><small></small>`;
+    tiles.append(el);
+    return el.querySelector("small");
+  };
+  // a button that opens its panel under the row, one at a time
+  const opens = [];
+  const opener = (kind, title, order, panel) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const note = tile(button, kind, title, order);
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    opens.push([button, panel]);
+    button.addEventListener("click", () => {
+      const show = panel.hidden;
+      for (const [b, p] of opens) {
+        p.hidden = !(show && p === panel);
+        b.setAttribute("aria-expanded", String(!p.hidden));
+      }
+    });
+    return note;
+  };
 
   const icon = (code = "") => code.includes("thunder") ? "⛈️" : /rain|sleet|shower/.test(code) ? "🌧️"
     : code.startsWith("fog") ? "🌫️" : code.startsWith("cloudy") ? "☁️" : code.startsWith("partlycloudy") ? "⛅"
@@ -104,7 +129,9 @@
   wx.hidden = true;
   wx.setAttribute("aria-label", "मौसम");
   wx.innerHTML = `<div class="wx-head"><b>आज का मौसम</b><a href="https://www.met.no/en" target="_blank" rel="noopener">स्रोत: MET Norway</a></div><div class="wx-body"></div><p class="wx-ask"><button type="button"></button></p>`;
-  box.prepend(wx);
+  box.append(wx);
+  const wxNote = opener("wx", "मौसम", 1, wx);
+  wxNote.textContent = "आज का हाल";
   const body = wx.querySelector(".wx-body"), button = wx.querySelector("button");
   let here = false;
 
@@ -116,7 +143,8 @@
     here = false;
     body.innerHTML = `<ul>${cards.join("")}</ul>`;
     button.textContent = "📍 मेरी जगह का मौसम";
-    wx.hidden = false;
+    const [city, w] = all.find(([, w]) => w);
+    wxNote.textContent = `${city} ${Math.round(w.temp)}°`;
   }
 
   // the reader's own spot, only after they tap the button; rounded to about a kilometre
@@ -139,7 +167,7 @@
         body.insertAdjacentHTML("beforeend", `<p class="wx-day"><span>अगले 24 घंटे</span><span>अधिकतम ${Math.round(Math.max(...temps))}° · न्यूनतम ${Math.round(Math.min(...temps))}°</span></p><ul class="wx-hours">${steps.join("")}</ul>`);
       }
       button.textContent = "सभी शहर देखें";
-      wx.hidden = false;
+      wxNote.textContent = `आपके यहाँ ${Math.round(w.temp)}°`;
       try { localStorage.setItem("wx-here", "1"); } catch {}
     }, failed, { maximumAge: 1800000, timeout: 10000 });
   }
@@ -192,7 +220,7 @@
 
     const css = document.createElement("style");
     css.textContent = `
-.widgets .send{order:1}.ank{order:2;border-radius:18px;padding:14px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#8d1230,transparent 60%),linear-gradient(160deg,#4a0a1c,#24060f);border:1px solid #e0b252}
+.ank{order:3;border-radius:18px;padding:14px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#8d1230,transparent 60%),linear-gradient(160deg,#4a0a1c,#24060f);border:1px solid #e0b252}
 .ank-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ank-head b{display:block;font:800 1.3rem/1.4 var(--head);color:#ffd878}
 .ank-head small{display:block;font-size:.8rem;color:#f2d9dd}
@@ -226,6 +254,7 @@
 <p class="ank-hint">मूलांक = जन्म तारीख़ के अंकों का जोड़ (जैसे 28 → 2+8=10 → 1)</p>
 <div class="ank-card" aria-live="polite" hidden></div>`;
     box.append(ank);
+    opener("ank", "अंक ज्योतिष", 3, ank).textContent = `दिन अंक ${day}`;
 
     const card = ank.querySelector(".ank-card");
     const show = (n) => {
@@ -249,20 +278,20 @@
   fetch("data/social.json").then((r) => r.json()).then(({ newsWhatsApp }) => {
     if (!/^\d{11,15}$/.test(newsWhatsApp || "")) return;
     const send = document.createElement("a");
-    send.className = "send";
     send.href = `https://wa.me/${newsWhatsApp}?text=${encodeURIComponent("नमस्ते, मैं आपको एक खबर भेजना चाहता/चाहती हूँ:\n")}`;
     send.target = "_blank";
     send.rel = "noopener";
-    send.innerHTML = '<span class="send-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.5 20.5l1.3-4.4a8.5 8.5 0 1 1 3.2 3.2z"/><path fill="#fff" d="M9 7.5c.4 0 .7 0 .9.5l.8 1.9-.8 1.1c.8 1.6 1.9 2.7 3.6 3.5l.9-1.1 2 .9c0 1.2-.9 2.1-2.1 2.1-3.3-.2-7.1-4-7.1-6.9 0-.9.8-2 1.8-2z"/></svg>' + '<span>हमें खबर भेजें <span class="go" aria-hidden="true"><span>&gt;</span><span>&gt;</span><span>&gt;</span></span></span></span><small><span class="line">फ़ोटो या वीडियो के साथ WhatsApp पर</span></small>';
-    box.append(send);
+    const note = tile(send, "send", "खबर भेजें", 2);
     // the line under the button changes every few seconds
-    const lines = ["फ़ोटो या वीडियो के साथ WhatsApp पर", "आपके इलाके में कोई समस्या है?", "कोई घटना देखी? तुरंत बताएं", "आपकी आवाज़, हमारी खबर"];
+    const lines = ["WhatsApp पर भेजें", "कोई समस्या है?", "कोई घटना देखी?", "आपकी आवाज़, हमारी खबर"];
     let turn = 0;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+    const say = () => {
       const line = document.createElement("span");
       line.className = "line";
-      line.textContent = lines[++turn % lines.length];
-      send.querySelector("small").replaceChildren(line);
-    }, 5000);
+      line.textContent = lines[turn++ % lines.length];
+      note.replaceChildren(line);
+    };
+    say();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(say, 5000);
   }).catch(() => {});
 })();
