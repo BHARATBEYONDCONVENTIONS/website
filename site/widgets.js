@@ -217,6 +217,21 @@
     // what the day's number stands for
     const THEME = ["", "शुरुआत और पहल", "मेलजोल और मन की बात", "ज्ञान और सलाह", "बदलाव और नए तरीके", "संवाद और यात्रा", "घर, सुंदरता और रिश्ते", "चिंतन, शोध और शांत काम", "मेहनत, अनुशासन और धैर्य", "साहस और ऊर्जा"];
     const DAY_WORD = ["अनुकूल दिन", "सामान्य दिन", "संभलकर चलने का दिन"];
+    // people born on the same numbers; photos from Wikimedia Commons: [name, born, picture, its page, credit]
+    const PEOPLE = {
+      1: [["सुनील गावस्कर", "10 जुलाई", "https://upload.wikimedia.org/wikipedia/commons/3/3d/Anu_Ranjan%2C_Amruta_Fadnavis%2C_Sunil_Gavaskar%2C_Shashi_Ranjan_graces_the_Gr8_Beti_event_%2802%29_%28cropped_-_Gavaskar%29.jpg", "https://commons.wikimedia.org/wiki/File:Anu_Ranjan,_Amruta_Fadnavis,_Sunil_Gavaskar,_Shashi_Ranjan_graces_the_Gr8_Beti_event_(02)_(cropped_-_Gavaskar).jpg", "Bollywood Hungama, CC BY 3.0"], ["रतन टाटा", "28 दिसंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Shri_Ratan_Naval_Tata.jpg/250px-Shri_Ratan_Naval_Tata.jpg", "https://commons.wikimedia.org/wiki/File:Shri_Ratan_Naval_Tata.jpg", "Universitätsarchiv St.Gallen | HSGN 028/01812, CC BY-SA 4.0"]],
+      2: [["अमिताभ बच्चन", "11 अक्टूबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Indian_actor_Amitabh_Bachchan.jpg/250px-Indian_actor_Amitabh_Bachchan.jpg", "https://commons.wikimedia.org/wiki/File:Indian_actor_Amitabh_Bachchan.jpg", "Shrinivaskulkarni1388, CC BY-SA 4.0"], ["शाहरुख़ ख़ान", "2 नवंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro2_%28cropped%29.jpg/250px-Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro2_%28cropped%29.jpg", "https://commons.wikimedia.org/wiki/File:Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro2_(cropped).jpg", "Bollywood Hungama, CC BY 3.0"]],
+      3: [["रजनीकांत", "12 दिसंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Rajinikanth_at_Inauguration_of_MGR_Statue_%28cropped%29.jpg/250px-Rajinikanth_at_Inauguration_of_MGR_Statue_%28cropped%29.jpg", "https://commons.wikimedia.org/wiki/File:Rajinikanth_at_Inauguration_of_MGR_Statue_(cropped).jpg", "Dani Charles, Silverscreen Media Inc. (https://silverscreen.in), CC BY-SA 3.0"], ["युवराज सिंह", "12 दिसंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Yuvraj_Singh_appointed_as_Ulysse_Nardin_watch_brand_ambassador.jpeg/250px-Yuvraj_Singh_appointed_as_Ulysse_Nardin_watch_brand_ambassador.jpeg", "https://commons.wikimedia.org/wiki/File:Yuvraj_Singh_appointed_as_Ulysse_Nardin_watch_brand_ambassador.jpeg", "Bollywood Hungama, CC BY 3.0"]],
+      4: [["सरदार पटेल", "31 अक्टूबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Sardar_patel_%28cropped%29.jpg/250px-Sardar_patel_%28cropped%29.jpg", "https://commons.wikimedia.org/wiki/File:Sardar_patel_(cropped).jpg", "Government of India work, Public domain"], ["किशोर कुमार", "4 अगस्त", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Kishore_Kumar_2016_postcard_of_India_%28cropped%29.jpg/250px-Kishore_Kumar_2016_postcard_of_India_%28cropped%29.jpg", "https://commons.wikimedia.org/wiki/File:Kishore_Kumar_2016_postcard_of_India_(cropped).jpg", "India Post, Government of India, GODL-India"]],
+      5: [["विराट कोहली", "5 नवंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg/250px-Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg", "https://commons.wikimedia.org/wiki/File:Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg", "Prime Minister's Office (GODL-India), GODL-India"], ["आमिर ख़ान", "14 मार्च", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Aamir_Khan_at_the_success_bash_of_Secret_Superstar.jpg/250px-Aamir_Khan_at_the_success_bash_of_Secret_Superstar.jpg", "https://commons.wikimedia.org/wiki/File:Aamir_Khan_at_the_success_bash_of_Secret_Superstar.jpg", "Bollywood Hungama, CC BY 3.0"]],
+      6: [["सचिन तेंदुलकर", "24 अप्रैल", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/The_cricket_legend_Sachin_Tendulkar_at_the_Oval_Maidan_in_Mumbai_During_the_Duke_and_Duchess_of_Cambridge_Visit%2826271019082%29.jpg/250px-The_cricket_legend_Sachin_Tendulkar_at_the_Oval_Maidan_in_Mumbai_During_the_Duke_and_Duchess_of_Cambridge_Visit%2826271019082%29.jpg", "https://commons.wikimedia.org/wiki/File:The_cricket_legend_Sachin_Tendulkar_at_the_Oval_Maidan_in_Mumbai_During_the_Duke_and_Duchess_of_Cambridge_Visit(26271019082).jpg", "British High Commission, New Delhi, CC BY-SA 2.0"], ["डॉ. कलाम", "15 अक्टूबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/250px-A._P._J._Abdul_Kalam.jpg", "https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam.jpg", "Government of India, GODL-India"]],
+      7: [["एम.एस. धोनी", "7 जुलाई", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/MS_Dhoni_%28Prabhav_%2723_-_RiGI_2023%29.jpg/250px-MS_Dhoni_%28Prabhav_%2723_-_RiGI_2023%29.jpg", "https://commons.wikimedia.org/wiki/File:MS_Dhoni_(Prabhav_%2723_-_RiGI_2023).jpg", "RIGI, CC BY 3.0"], ["रवींद्रनाथ टैगोर", "7 मई", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/1926_Rabindrath_Tagore.jpg/250px-1926_Rabindrath_Tagore.jpg", "https://commons.wikimedia.org/wiki/File:1926_Rabindrath_Tagore.jpg", "Georges Chevalier, CC BY 4.0"]],
+      8: [["साइना नेहवाल", "17 मार्च", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ms._Saina_Nehwal%2C_Badminton_player_shares_her_inspirational_journey_with_the_audience_under_the_series_-_Her_Story_-_My_Story_at_Rashtrapati_Bhavan%2C_in_New_Delhi_on_July_11%2C_2024_%282%29.jpg/250px-thumbnail.jpg", "https://commons.wikimedia.org/wiki/File:Ms._Saina_Nehwal,_Badminton_player_shares_her_inspirational_journey_with_the_audience_under_the_series_-_Her_Story_-_My_Story_at_Rashtrapati_Bhavan,_in_New_Delhi_on_July_11,_2024_(2).jpg", "President's Secretariat (GODL-India), GODL-India"], ["अनिल कुंबले", "17 अक्टूबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Anil_Kumble_%281%29.jpg/250px-Anil_Kumble_%281%29.jpg", "https://commons.wikimedia.org/wiki/File:Anil_Kumble_(1).jpg", "CRICKETNEXT, CC BY 3.0"]],
+      9: [["अक्षय कुमार", "9 सितंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Akshay-Kumar-snapped-at-Pitch-To-Get-Rich-press-conference-in-Bandra.jpg/250px-Akshay-Kumar-snapped-at-Pitch-To-Get-Rich-press-conference-in-Bandra.jpg", "https://commons.wikimedia.org/wiki/File:Akshay-Kumar-snapped-at-Pitch-To-Get-Rich-press-conference-in-Bandra.jpg", "Bollywood Hungama, CC BY 3.0"], ["सलमान ख़ान", "27 दिसंबर", "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Salman_Khan_in_2023_%281%29_%28cropped%29.jpg/250px-Salman_Khan_in_2023_%281%29_%28cropped%29.jpg", "https://commons.wikimedia.org/wiki/File:Salman_Khan_in_2023_(1)_(cropped).jpg", "Bollywood Hungama, CC BY 3.0"]],
+    };
+    // where each planet sits in assets/planets.png: [centre x, centre y, half width]
+    const SKY = { 1: [282, 303, 36], 2: [446, 71, 31], 3: [119, 186, 30], 4: [118, 69, 41], 5: [283, 188, 30], 6: [447, 303, 30], 7: [434, 187, 36], 8: [118, 303, 43], 9: [286, 70, 31] };
+    const CUT = { 7: "ketu", 8: "saturn" };
     const MOOD = [["शुभ", "#16834a"], ["सामान्य", "#8a6d1d"], ["सावधानी", "#b90526"]];
     const sum = (n) => (n > 9 ? sum([...String(n)].reduce((a, c) => a + +c, 0)) : n);
     const now = new Date(Date.now() + 19800000);  // India time
@@ -234,14 +249,77 @@
 .ank-head small{display:block;font-size:.8rem;color:#f2d9dd}
 .ank-day{flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(150deg,#ffe29a,#d99b2b);color:#3b0816;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 1.5rem/1 var(--head);box-shadow:0 0 0 4px rgba(255,216,120,.22)}
 .ank-day i{font:700 .6rem/1.2 var(--head);font-style:normal}
-.ank-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.ank-pick button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;text-align:left;padding:7px 9px;border-radius:12px;border:1px solid rgba(255,216,120,.28);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font:inherit;transition:transform .2s,background .2s}
-.ank-pick button b{grid-row:span 2;font:800 1.7rem/1 var(--head);color:#ffd878}
-.ank-pick button span{font-size:.82rem;font-weight:700;line-height:1.3}
-.ank-pick button i{font-style:normal;font-size:.7rem;line-height:1.3;display:flex;align-items:center;gap:4px;color:#f2d9dd}
+.ank-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;padding:4px;border-radius:14px;background:#e0b252}
+.ank-pick button{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:4px;text-align:left;padding:8px 7px;border:2px solid transparent;border-radius:10px;background:var(--tint);color:var(--ink2);cursor:pointer;font:inherit;min-width:0}
+.ank-pick [data-n="4"],.ank-pick [data-n="9"],.ank-pick [data-n="2"]{--tint:#e8dee8;--ink2:#3d1c57}
+.ank-pick [data-n="3"],.ank-pick [data-n="5"],.ank-pick [data-n="7"]{--tint:#d3e7ec;--ink2:#0f3350}
+.ank-pick [data-n="8"],.ank-pick [data-n="1"],.ank-pick [data-n="6"]{--tint:#f8d9b8;--ink2:#7c320c}
+.ank-pick button b{grid-column:1;grid-row:1;font:800 2rem/1.1 var(--head)}
+.ank-pick button span{grid-column:1;grid-row:2;font-size:.86rem;font-weight:800;line-height:1.4}
+.ank-pick button i{grid-column:1/-1;grid-row:3;font-style:normal;font-size:.68rem;font-weight:700;display:flex;align-items:center;gap:4px}
 .ank-pick button i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mood)}
-.ank-pick button[aria-pressed=true]{background:#fff;color:#2a0711;border-color:#ffd878;transform:scale(1.04)}
-.ank-pick button[aria-pressed=true] b{color:#b90526}.ank-pick button[aria-pressed=true] i{color:#5b3a41}
+.ank-pick button[aria-pressed=true]{border-color:#b90526;box-shadow:inset 0 0 0 2px #b90526}
+.ank-pick u{grid-column:2;grid-row:1/span 2;display:block;position:relative;width:48px;height:48px;text-decoration:none;border-radius:50%;box-shadow:0 7px 9px -3px rgba(40,10,20,.5);animation:ank-float 5s ease-in-out infinite}
+.ank-pick u svg{display:block;width:100%;height:100%;border-radius:50%}
+.ank-pick u::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 30%),radial-gradient(circle at 34% 30%,transparent 48%,rgba(10,0,20,.55) 76%)}
+.ank-pick .p1 u{box-shadow:0 0 12px 4px rgba(255,150,0,.6)}
+.ank-pick .p1 u::after{background:none}
+.ank-pick .p4 u,.ank-pick .p7 u,.ank-pick .p8 u{width:54px;height:54px;box-shadow:none}
+.ank-pick .p4 u{filter:drop-shadow(0 6px 4px rgba(40,10,20,.4))}
+.ank-pick .p4 u::after,.ank-pick .p7 u::after,.ank-pick .p8 u::after{display:none}
+.ank-pick .p4 u svg{border-radius:0;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+.ank-pick u img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 3px rgba(60,25,5,.35))}
+/* सूर्य: fire, with turning flames around it */
+.ank-pick.picked .p1[aria-pressed=true] u{animation:ank-burn 2.2s ease-in-out infinite}
+.ank-pick.picked .p1[aria-pressed=true] u::before{content:"";position:absolute;inset:-11px;border-radius:50%;background:repeating-conic-gradient(rgba(255,150,0,.85) 0 7deg,transparent 7deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 68%,#000 72%,transparent);mask:radial-gradient(closest-side,transparent 68%,#000 72%,transparent);animation:ank-turn 9s linear infinite}
+/* चंद्र: the shadow passes over it, like its phases */
+.ank-pick.picked .p2[aria-pressed=true] u::after{background:linear-gradient(90deg,transparent 30%,rgba(8,6,30,.82) 45% 60%,transparent 75%),radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 30%),radial-gradient(circle at 34% 30%,transparent 48%,rgba(10,0,20,.55) 76%);background-size:300% 100%,100% 100%,100% 100%;animation:ank-phase 6s linear infinite}
+/* गुरु: its moons circle it */
+.ank-pick.picked .p3[aria-pressed=true] u::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle 3.5px at 50% 4%,#8a5a34 90%,transparent),radial-gradient(circle 2.5px at 8% 70%,#b08a62 90%,transparent),radial-gradient(circle 2px at 92% 66%,#6d4a30 90%,transparent);animation:ank-turn 7s linear infinite}
+/* राहु: a swirling purple glow */
+.ank-pick.picked .p4[aria-pressed=true] u{animation:ank-aura 2.6s ease-in-out infinite}
+.ank-pick.picked .p4[aria-pressed=true] u svg{animation:ank-turn 6s linear infinite reverse}
+/* बुध: quick, round and round */
+.ank-pick.picked .p5[aria-pressed=true] u{animation:ank-run 1.8s linear infinite}
+/* शुक्र: a bright glint sweeps across */
+.ank-pick.picked .p6[aria-pressed=true] u::after{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%),radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 30%),radial-gradient(circle at 34% 30%,transparent 48%,rgba(10,0,20,.55) 76%);background-size:300% 100%,100% 100%,100% 100%;animation:ank-phase 2.8s ease-in-out infinite}
+/* केतु: glides forward along its tail */
+.ank-pick.picked .p7[aria-pressed=true] u img{animation:ank-comet 2.8s ease-in-out infinite}
+/* शनि: sways, rings and all */
+.ank-pick.picked .p8[aria-pressed=true] u img{animation:ank-tilt 5s ease-in-out infinite}
+/* मंगल: beats like a red pulse */
+.ank-pick.picked .p9[aria-pressed=true] u{animation:ank-beat 1.6s ease-in-out infinite}
+.ank-pick.picked .p9[aria-pressed=true] u::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e0401f;animation:ank-ring 1.6s ease-out infinite}
+@keyframes ank-turn{to{transform:rotate(360deg)}}
+@keyframes ank-burn{50%{box-shadow:0 0 22px 10px rgba(255,150,0,.75)}}
+@keyframes ank-phase{from{background-position:100% 0,0 0,0 0}to{background-position:0 0,0 0,0 0}}
+@keyframes ank-aura{0%,100%{filter:drop-shadow(0 0 2px #8c46dc)}50%{filter:drop-shadow(0 0 12px #a86ae8) brightness(1.25)}}
+@keyframes ank-run{0%,100%{translate:0 -6px}25%{translate:6px 0}50%{translate:0 6px}75%{translate:-6px 0}}
+@keyframes ank-comet{0%,100%{transform:translate(4px,-3px)}50%{transform:translate(-5px,4px) scale(1.07)}}
+@keyframes ank-tilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+@keyframes ank-beat{0%,40%,100%{scale:1}20%{scale:1.12}}
+@keyframes ank-ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes ank-float{50%{translate:0 -3px}}
+@media (prefers-reduced-motion:reduce){.ank-pick u,.ank-pick u img,.ank-pick u svg,.ank-pick u::before,.ank-pick u::after{animation:none!important}}
+.ank-pick.picked{grid-template-columns:2fr 1fr 1fr}
+.ank-pick.picked button{column-gap:2px;padding:4px 5px}
+.ank-pick.picked button b{font-size:1.4rem}
+.ank-pick.picked button span{grid-column:1/-1;font-size:.76rem}
+.ank-pick.picked button i{font-size:.62rem}
+.ank-pick.picked u{grid-row:1;transform:scale(.6);transform-origin:100% 50%;margin-left:-14px}
+.ank-pick.picked button[aria-pressed=true]{grid-column:1;grid-row:1/span 4;grid-template-columns:1fr;justify-items:center;row-gap:4px;text-align:center}
+.ank-pick.picked button[aria-pressed=true]::before{content:"आपका मूलांक";font:800 1.15rem/1.4 var(--head)}
+.ank-pick.picked button[aria-pressed=true] b{grid-row:auto;font-size:3.8rem}
+.ank-pick.picked button[aria-pressed=true] span{grid-row:auto;font-size:1.35rem}
+.ank-pick.picked button[aria-pressed=true] u{grid-column:1;grid-row:auto;transform:scale(1.55);transform-origin:50% 50%;margin:16px 0}
+.ank-pick.picked button[aria-pressed=true] i{grid-column:1;grid-row:auto;font-size:1rem}
+.ank-card h5{margin:10px 0 6px;font:800 .95rem/1.5 var(--head);border-top:1px solid #eadfe2;padding-top:8px}
+.ank-card ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0 0 8px;padding:0;text-align:center}
+.ank-card li a{display:block;color:inherit;text-decoration:none;line-height:1.4}
+.ank-card li img{display:block;width:92px;height:92px;margin:0 auto 4px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--mood);background:#eee}
+.ank-card li b{display:block;font-size:.95rem}
+.ank-card li span{display:block;font-size:.78rem;color:#6d5a60}
+.ank-card li cite{display:block;font-style:normal;font-size:.56rem;line-height:1.3;color:#8a7a80;overflow-wrap:anywhere}
 .ank-hint{margin:10px 0 0;text-align:center;font-size:.84rem;color:#f2d9dd}
 .ank-card{margin-top:12px;border-radius:14px;background:#fff;color:#22151a;border-top:5px solid var(--mood);padding:10px 14px}
 .ank-card div{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 1.05rem/1.5 var(--head)}
@@ -255,10 +333,9 @@
     const ank = document.createElement("section");
     ank.className = "ank";
     ank.setAttribute("aria-label", "अंक ज्योतिष");
-    const dots = ["#3ccf7a", "#f3c84b", "#ff5a6e"];
     const date = new Intl.DateTimeFormat("hi-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" }).format(Date.now());
     ank.innerHTML = `<div class="ank-head"><div><b>आज का अंक ज्योतिष</b><small>${date} · अपना मूलांक चुनें</small></div><div class="ank-day">${day}<i>दिन अंक</i></div></div>
-<div class="ank-pick">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" aria-pressed="false" data-n="${n}" style="--mood:${dots[mood(n)]}"><b>${n}</b><span>${PLANET[n]}</span><i>${MOOD[mood(n)][0]}</i></button>`).join("")}</div>
+<div class="ank-pick">${[4, 9, 2, 3, 5, 7, 8, 1, 6].map((n) => `<button type="button" class="p${n}" aria-pressed="false" data-n="${n}" style="--mood:${MOOD[mood(n)][1]}"><b>${n}</b><span>${PLANET[n]}</span><u aria-hidden="true">${CUT[n] ? `<img src="assets/${CUT[n]}.png" alt="">` : `<svg viewBox="${SKY[n][0] - SKY[n][2]} ${SKY[n][1] - SKY[n][2]} ${2 * SKY[n][2]} ${2 * SKY[n][2]}"><image href="assets/planets.png" width="487" height="365"/></svg>`}</u><i>${MOOD[mood(n)][0]}</i></button>`).join("")}</div>
 <p class="ank-hint">मूलांक = जन्म तारीख़ के अंकों का जोड़ (जैसे 28 → 2+8=10 → 1)</p>
 <div class="ank-card" aria-live="polite" hidden></div>`;
     box.append(ank);
@@ -268,7 +345,8 @@
     const show = (n) => {
       const m = mood(n), born = [n, n + 9, n + 18, n + 27].filter((x) => x <= 31);
       card.style.setProperty("--mood", MOOD[m][1]);
-      card.innerHTML = `<div><span>मूलांक ${n} · ${PLANET[n]}</span><em>${MOOD[m][0]}</em></div><h4>${DAY_WORD[m]}</h4><p>${LINES[n][m]}</p><small>आज अंक ${day} का दिन है (${PLANET[day]}): ${THEME[day]}।<br>जन्म तारीख़ ${born.join(", ")}</small>`;
+      card.innerHTML = `<div><span>मूलांक ${n} · ${PLANET[n]}</span><em>${MOOD[m][0]}</em></div><h4>${DAY_WORD[m]}</h4><p>${LINES[n][m]}</p><h5>इसी मूलांक वाले जाने-माने लोग</h5><ul>${PEOPLE[n].map(([who, on, img, page, by]) => `<li><a href="${page}" target="_blank" rel="noopener"><img src="${img}" alt="${who}" loading="lazy" referrerpolicy="no-referrer"><b>${who}</b><span>${on}</span></a><cite>फ़ोटो: ${by}</cite></li>`).join("")}</ul><small>आज अंक ${day} का दिन है (${PLANET[day]}): ${THEME[day]}।<br>जन्म तारीख़ ${born.join(", ")}</small>`;
+      ank.querySelector(".ank-pick").classList.add("picked");
       card.hidden = false;
       ank.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === n)));
     };
