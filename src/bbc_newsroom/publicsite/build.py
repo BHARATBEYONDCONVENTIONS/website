@@ -44,7 +44,7 @@ PAGE = """<!doctype html>
 <body>
 <header class="top"><div class="wrap bar"><a href="../../"><img class="logo" src="../../assets/logo-horizontal-light.svg" alt="Bharat Beyond Conventions"></a></div></header>
 <main class="wrap watch{shape}">
-<a id="play" class="shot" href="https://www.youtube.com/watch?v={ident}"><img src="../../assets/thumbs/{thumb}" alt=""><i class="play" aria-hidden="true"></i></a>
+<a id="play" class="shot" href="https://www.youtube.com/watch?v={ident}"><img src="{shot}" alt=""><i class="play" aria-hidden="true"></i></a>
 <div class="watch-head"><h1>{title}</h1><a class="btn wa" href="{wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.200z"/><path fill="#fff" d="M9 7.500c.4 0 .7 0 .9.500l.8 1.900-.8 1.100c.8 1.600 1.900 2.700 3.600 3.500l.9-1.100 2 .9c0 1.200-.9 2.100-2.100 2.100-3.300-.2-7.100-4-7.100-6.900 0-.9.8-2 1.800-2z"/></svg>शेयर करें</a></div>
 <p id="sound" hidden><button class="btn" type="button">🔊 आवाज़ चालू करें</button></p>
 <p><a class="btn" href="../../">सभी खबरें देखें</a></p>
@@ -93,6 +93,33 @@ PAGE = """<!doctype html>
 """
 
 
+KEPT = 20000  # pages kept for older videos, so that a forwarded link goes on opening
+
+
+def _read(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _current(data: dict) -> dict:
+    return {v["id"]: v for group in [data.get("videos", []), *data.get("lists", {}).values()]
+            for v in group if re.fullmatch(r"[\w-]{11}", v.get("id", ""))}
+
+
+def remember(site: Path, earlier: dict | None = None) -> None:
+    """Keeps the little a page needs of every video, in data/archive.json, after it leaves the lists."""
+    data = _read(site / "data" / "videos.json")
+    kept = {**(earlier or {}), **_read(site / "data" / "archive.json")}
+    for ident, video in _current(data).items():
+        kept[ident] = {k: video[k] for k in ("headline", "summary", "short", "published") if video.get(k)}
+    for ident in data.get("restricted", []):
+        kept.pop(ident, None)
+    newest = sorted(kept.items(), key=lambda item: item[1].get("published", ""), reverse=True)[:KEPT]
+    write(site / "data" / "archive.json", dict(newest))
+
+
 def pages(site: Path) -> int:
     """Writes v/<video id>/index.html for every video in data/videos.json."""
     try:
@@ -100,21 +127,28 @@ def pages(site: Path) -> int:
         base = json.loads((site / "data" / "social.json").read_text(encoding="utf-8")).get("siteUrl", "")
     except (OSError, ValueError):
         return 0
-    found = {v["id"]: v for group in [data.get("videos", []), *data.get("lists", {}).values()]
-             for v in group if re.fullmatch(r"[\w-]{11}", v.get("id", ""))}
+    current = _current(data)
+    older = {i: {**v, "id": i} for i, v in _read(site / "data" / "archive.json").items()
+             if re.fullmatch(r"[\w-]{11}", i) and i not in data.get("restricted", [])}
+    found = {**older, **current}
     base = base.rstrip("/") + "/" if base else ""
     for ident in data.get("restricted", []):  # a restricted video loses its page and picture
         if re.fullmatch(r"[\w-]{11}", ident):
             shutil.rmtree(site / "v" / ident, ignore_errors=True)
             (site / "assets" / "thumbs" / f"{ident}.jpg").unlink(missing_ok=True)
     for ident, video in found.items():
-        thumb = video.get("thumb") or f"{ident}.jpg"
+        # an older video's picture is no longer kept on the site, so YouTube's own is used
+        if ident in current:
+            thumb = video.get("thumb") or f"{ident}.jpg"
+            shot, image = f"../../assets/thumbs/{thumb}", f"{base}assets/thumbs/{thumb}"
+        else:
+            shot = image = f"https://i.ytimg.com/vi/{ident}/hqdefault.jpg"
         folder = site / "v" / ident
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(PAGE.format(
-            ident=ident, thumb=escape(thumb), title=escape(video.get("headline", "")),
+            ident=ident, shot=escape(shot), title=escape(video.get("headline", "")),
             text=escape(video.get("summary") or "जनता की आवाज़। जनता का विश्वास।"),
-            url=escape(f"{base}v/{ident}/"), image=escape(f"{base}assets/thumbs/{thumb}"),
+            url=escape(f"{base}v/{ident}/"), image=escape(image),
             wa=escape("https://wa.me/?text=" + quote(video.get("headline", "") + "\n" + f"{base}v/{ident}/", safe="")),
             shape=" short" if video.get("short") else ""), encoding="utf-8")
     return len(found)

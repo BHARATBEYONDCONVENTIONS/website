@@ -503,6 +503,7 @@ def main(argv=None) -> int:
     except (OSError, ValueError) as error:
         print(f"Nothing read, site left as it was: {type(error).__name__}", file=sys.stderr)
         return 1
+    build.remember(site)
     build.pages(site)
     data = json.loads((site / "data" / "videos.json").read_text(encoding="utf-8"))
     print(f"channel {len(data['videos'])}, " + ", ".join(f"{k} {len(v)}" for k, v in data["lists"].items()))
