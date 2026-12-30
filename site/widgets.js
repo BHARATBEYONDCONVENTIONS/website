@@ -46,13 +46,21 @@
 .tile:active{transform:scale(.97)}
 .tile[aria-expanded=true]{border-color:#e0b252;box-shadow:0 0 0 3px rgba(224,178,82,.35)}
 .tile svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
-.tile b{display:block;padding:5px 4px 0;font:800 clamp(.86rem,3.8vw,1.1rem)/1.4 var(--head)}
-.tile small{display:flex;align-items:center;justify-content:center;min-height:2.8em;padding:0 5px 6px;font-size:clamp(.68rem,2.9vw,.82rem);line-height:1.4;color:var(--muted)}
+.tile b{display:block;padding:5px 4px 0;font:800 clamp(1.02rem,4.5vw,1.4rem)/1.4 var(--head);white-space:nowrap}
+.tile small{display:flex;align-items:center;justify-content:center;min-height:2.8em;padding:0 5px 6px;font-size:clamp(.8rem,3.4vw,1rem);font-weight:800;line-height:1.35;color:var(--text-accent);animation:tile-flash 1.6s ease-in-out infinite}
 .tile .line{animation:tile-line 1s ease}
 .tile .ring{animation:tile-ring 6s ease-in-out infinite;transform-origin:60px 40px}
+.tile .rays{animation:tile-spin 14s linear infinite;transform-origin:76px 34px}
+.tile .near{animation:tile-drift 5s ease-in-out infinite}
+.tile .far{animation:tile-drift 7s ease-in-out infinite reverse}
+.tile .drop{animation:tile-rain 1.1s linear infinite;opacity:0}
+@keyframes tile-spin{to{transform:rotate(360deg)}}
+@keyframes tile-drift{50%{transform:translateX(9px)}}
+@keyframes tile-rain{0%{opacity:0;transform:translateY(-6px)}40%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@keyframes tile-flash{50%{opacity:.3}}
 @keyframes tile-line{from{opacity:0}}
 @keyframes tile-ring{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-8deg)}93%{transform:rotate(6deg)}}
-@media (prefers-reduced-motion:reduce){.tile,.tile .line,.tile .ring{animation:none;transition:none}}`;
+@media (prefers-reduced-motion:reduce){.tile,.tile small,.tile .line,.tile .ring,.tile .rays,.tile .near,.tile .far,.tile .drop{animation:none;transition:none}}`;
   document.head.append(style);
 
   const box = document.createElement("div");
@@ -64,9 +72,9 @@
 
   // drawn covers, so there is no picture to download
   const COVERS = {
-    wx: `<rect width="120" height="90" fill="#2f7fc1"/><circle cx="76" cy="34" r="20" fill="#ffd24a"/><path d="M28 70a15 15 0 0 1 4-29 20 20 0 0 1 38-2 16 16 0 0 1 2 31z" fill="#fff"/>`,
+    wx: `<rect width="120" height="90" fill="#2f7fc1"/><g class="rays" fill="#ffd24a"><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(0 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(45 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(90 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(135 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(180 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(225 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(270 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(315 76 34)"/></g><circle cx="76" cy="34" r="19" fill="#ffd24a"/><g class="far" fill="#cfe4f5"><path transform="translate(62 2) scale(.5)" d="M28 70a15 15 0 0 1 4-29 20 20 0 0 1 38-2 16 16 0 0 1 2 31z"/></g><g stroke="#bfe3ff" stroke-width="3" stroke-linecap="round"><path class="drop" style="animation-delay:0.00s" d="M36 72l-3 8"/><path class="drop" style="animation-delay:0.35s" d="M50 72l-3 8"/><path class="drop" style="animation-delay:0.70s" d="M64 72l-3 8"/></g><path class="near" d="M28 70a15 15 0 0 1 4-29 20 20 0 0 1 38-2 16 16 0 0 1 2 31z" fill="#fff"/>`,
     send: `<rect width="120" height="90" fill="#128c4a"/><g class="ring"><g transform="translate(30 15) scale(2.5)"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.5 20.5l1.3-4.4a8.5 8.5 0 1 1 3.2 3.2z"/><path fill="#fff" d="M9 7.5c.4 0 .7 0 .9.5l.8 1.9-.8 1.1c.8 1.6 1.9 2.7 3.6 3.5l.9-1.1 2 .9c0 1.2-.9 2.1-2.1 2.1-3.3-.2-7.1-4-7.1-6.9 0-.9.8-2 1.8-2z"/></g></g>`,
-    ank: `<rect width="120" height="90" fill="#4a0a1c"/><circle cx="60" cy="45" r="34" fill="none" stroke="#e0b252" stroke-width="1.5"/><circle cx="60" cy="45" r="20" fill="#e0b252"/><g font-family="sans-serif" font-weight="800" text-anchor="middle"><text x="60" y="54" font-size="26" fill="#3b0816">९</text><g font-size="12" fill="#ffd878"><text x="60" y="15">१</text><text x="94" y="49">३</text><text x="60" y="87">५</text><text x="26" y="49">७</text></g></g>`,
+    ank: `<rect width="120" height="90" fill="#4a0a1c"/><g font-family="sans-serif" font-weight="800" font-size="16" text-anchor="middle"><rect x="25" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="26" fill="#ffd878">4</text><rect x="49" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="60" y="26" fill="#ffd878">9</text><rect x="73" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="26" fill="#ffd878">2</text><rect x="25" y="34" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="51" fill="#ffd878">3</text><rect x="49" y="34" width="22" height="23" rx="5" fill="#e0b252" stroke="#e0b252" stroke-width="1"/><text x="60" y="51" fill="#3b0816">5</text><rect x="73" y="34" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="51" fill="#ffd878">7</text><rect x="25" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="76" fill="#ffd878">8</text><rect x="49" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="60" y="76" fill="#ffd878">1</text><rect x="73" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="76" fill="#ffd878">6</text></g><g fill="#ffd878"><path d="M11 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M108 58l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><circle cx="106" cy="20" r="2"/><circle cx="14" cy="70" r="2"/></g>`,
   };
   const tile = (el, kind, title, order) => {
     el.className = "tile";
