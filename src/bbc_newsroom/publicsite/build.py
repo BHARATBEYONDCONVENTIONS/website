@@ -86,6 +86,8 @@ PAGE = """<!doctype html>
   link.replaceWith(frame);
 }})();
 </script>
+<!-- Cloudflare Web Analytics: visitor counts, no cookies. The token is public by design. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "3e704dffdaae4b988ab913df62a576d8"}}'></script>
 </body>
 </html>
 """
