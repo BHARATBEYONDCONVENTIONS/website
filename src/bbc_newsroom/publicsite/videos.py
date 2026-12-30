@@ -130,6 +130,19 @@ def walk(node):
             yield from walk(child)
 
 
+AGO = re.compile(r"(\d+) ?(sec|min|h|d|w|mo|y)[a-z]* ago")
+UNIT = {"sec": 1, "min": 60, "h": 3600, "d": 86400, "w": 7 * 86400, "mo": 30 * 86400, "y": 365 * 86400}
+
+
+def since(text: str, now: datetime | None = None) -> str | None:
+    """A rough upload date from a playlist's "2 days ago", for when the exact one is not given."""
+    found = AGO.search(text or "")
+    if not found:
+        return None
+    gap = timedelta(seconds=int(found[1]) * UNIT[found[2]])
+    return ((now or datetime.now(timezone.utc)) - gap).isoformat(timespec="seconds")
+
+
 def parse_playlist(page: bytes) -> list:
     """Videos and Shorts of a playlist page, in the page's order."""
     found = re.search(r"var ytInitialData = (\{.*?\});</script>", page.decode("utf-8", "replace"), re.S)
@@ -145,6 +158,9 @@ def parse_playlist(page: bytes) -> list:
                 seconds = video.get("lengthSeconds")
                 if str(seconds).isdigit():
                     extra = {"seconds": int(seconds)}
+                age = "".join(r.get("text", "") for r in video.get("videoInfo", {}).get("runs", []))
+                if since(age):
+                    extra["age"] = age
             elif "shortsLockupViewModel" in node:
                 video = node["shortsLockupViewModel"]
                 ident = video["onTap"]["innertubeCommand"]["reelWatchEndpoint"]["videoId"]
@@ -157,6 +173,9 @@ def parse_playlist(page: bytes) -> list:
                 rows = meta["metadata"]["contentMetadataViewModel"]["metadataRows"]
                 texts = [p.get("text", {}).get("content", "") for r in rows for p in r.get("metadataParts", [])]
                 extra = next(filter(None, map(count_views, texts)), {})
+                age = next(filter(since, texts), None)
+                if age:
+                    extra = {**extra, "age": age}
             else:
                 continue
         except (KeyError, IndexError, TypeError):
@@ -207,7 +226,14 @@ def playlist(ident: str, existing: list, count: int, get=fetch, hidden=lambda id
             break
         if hidden(video["id"]):
             continue
-        date = known.get(video["id"], {}).get("published") or published(video["id"], get)
+        age = video.pop("age", None)
+        date = known.get(video["id"], {}).get("published")
+        if not date:
+            try:
+                date = published(video["id"], get)
+            except OSError:
+                date = None
+            date = date or since(age)
         if date:
             parts = split_title(video["headline"])
             out.append({**video, "published": date, "place": parts["place"], "headline": parts["headline"], "summary": ""})
@@ -223,6 +249,7 @@ def most_watched(popular: list, explainers: set, get=fetch, hidden=lambda ident:
     for ident in popular:
         for video in parse_playlist(get(PLAYLIST + ident)):
             if "views" in video and (video["id"] in explainers or PROGRAMME.search(video["headline"])):
+                video.pop("age", None)
                 found[video["id"]] = {**video, "place": None, "summary": ""}
     if not found:
         raise ValueError("no programmes in the popular lists")
