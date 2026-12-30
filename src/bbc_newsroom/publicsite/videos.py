@@ -14,6 +14,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -195,14 +196,28 @@ class Restricted:
     def __init__(self, get, before=()):
         self.get, self.found, self.checked = get, set(before), set()
         self.about = {}  # descriptions, from the same pages
+        self.pages = {}
+
+    def prefetch(self, idents) -> None:
+        """Reads the watch pages a few at a time: one after another they take most of a full read."""
+        def read(ident):
+            try:
+                return self.get(WATCH + ident)
+            except OSError:
+                return b""
+        wanted = list(dict.fromkeys(idents))
+        with ThreadPoolExecutor(6) as pool:
+            self.pages.update(zip(wanted, pool.map(read, wanted)))
 
     def __call__(self, ident: str) -> bool:
         if ident not in self.checked:
             self.checked.add(ident)
-            try:
-                page = self.get(WATCH + ident)
-            except OSError:
-                page = b""
+            page = self.pages.pop(ident, None)
+            if page is None:
+                try:
+                    page = self.get(WATCH + ident)
+                except OSError:
+                    page = b""
             text = re.search(rb'"shortDescription":("(?:[^"\\]|\\.)*")', page)
             if text:
                 self.about[ident] = described(json.loads(text[1]))
@@ -334,6 +349,7 @@ def thumbnail(ident: str, folder: Path, get=fetch, sizes=SIZES) -> str | None:
     """The best picture YouTube has, saved once; None leaves the card without one."""
     target = folder / f"{ident}.jpg"
     if target.exists():
+        shrink(target)
         return target.name
     for size in sizes:
         try:
@@ -343,8 +359,28 @@ def thumbnail(ident: str, folder: Path, get=fetch, sizes=SIZES) -> str | None:
         if data.startswith(b"\xff\xd8"):
             folder.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+            shrink(target)
             return target.name
     return None
+
+
+def shrink(target: Path, limit: int = 280_000) -> None:
+    """WhatsApp leaves out a large preview picture, so a heavy one is saved again, lighter."""
+    if target.stat().st_size <= limit:
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    try:
+        with Image.open(target) as image:
+            picture = image.convert("RGB")
+        for quality in (82, 72, 60):
+            picture.save(target, "JPEG", quality=quality, optimize=True, progressive=True)
+            if target.stat().st_size <= limit:
+                break
+    except OSError:
+        pass  # not a picture Pillow can read: left as it was
 
 
 def frames(ident: str, folder: Path, get=fetch) -> list:
@@ -393,6 +429,7 @@ def run(site: Path, channel: str, get=fetch, now: datetime | None = None, playli
     videos, lists = data.get("videos", []), data.get("lists", {})
     moment, failed = now or datetime.now(timezone.utc), []
     hidden = Restricted(get, data.get("restricted", []))
+    hidden.prefetch(v["id"] for group in [videos, *lists.values()] for v in group)
     # taken first, so an upload that arrives during this read still counts as new next time
     try:
         seen = heads(channel, playlists or {}, get, feeds)

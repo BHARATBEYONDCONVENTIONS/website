@@ -5,20 +5,26 @@ on:
   schedule:
     - cron: '2-59/5 * * * *'
   workflow_dispatch:
+    inputs:
+      quick:
+        description: Only publish if there is a new upload
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
     env:
       PYTHONPATH: src
+      QUICK: ${{ github.event_name == 'schedule' || inputs.quick == true }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,11 +32,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Picture tools
+        continue-on-error: true
+        run: pip install -q pillow
       - name: Note what the site shows now
         run: cp site/data/videos.json "$RUNNER_TEMP/before.json"
       - name: Read the channels
         continue-on-error: true
-        run: python -m bbc_newsroom.publicsite.videos --site site ${{ github.event_name == 'schedule' && '--if-new' || '' }}
+        run: python -m bbc_newsroom.publicsite.videos --site site ${{ env.QUICK == 'true' && '--if-new' || '' }}
       - name: Keep what was read
         id: keep
         run: |
@@ -38,16 +47,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/videos.json site/data/archive.json site/assets/thumbs
           git diff --cached --quiet || (git commit -m "Refresh videos" && git push && echo "changed=yes" >> "$GITHUB_OUTPUT")
-      # a scheduled look that found nothing does not publish the same site again
+      # a quick look that found nothing does not publish the same site again
       - name: Build
-        if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'
+        if: env.QUICK != 'true' || steps.keep.outputs.changed == 'yes'
         run: python -m bbc_newsroom.publicsite.build --site site --out dist
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'
+        if: env.QUICK != 'true' || steps.keep.outputs.changed == 'yes'
         with:
           path: dist
       - uses: actions/deploy-pages@v5
-        if: github.event_name != 'schedule' || steps.keep.outputs.changed == 'yes'
+        if: env.QUICK != 'true' || steps.keep.outputs.changed == 'yes'
       # after the publish, so the link in the alert already works
       - name: Alert readers to new videos
         if: steps.keep.outputs.changed == 'yes'
@@ -55,3 +64,23 @@ jobs:
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: python -m bbc_newsroom.publicsite.alerts --site site --before "$RUNNER_TEMP/before.json"
+  # GitHub runs the schedule above only every 45 minutes or so, so each run asks for the next one itself,
+  # from 8 am to midnight in India. A newer run replaces the one still waiting: there is only ever one chain.
+  next:
+    needs: publish
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    concurrency:
+      group: next-look
+      cancel-in-progress: true
+    steps:
+      - name: Ask for the next look in five minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(TZ=Asia/Kolkata date +%-H)
+          if [ "$now" -lt 8 ]; then echo "Night: the schedule looks."; exit 0; fi
+          sleep 300
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main -f quick=true
