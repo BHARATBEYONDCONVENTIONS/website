@@ -11,7 +11,7 @@
 .ny::before{left:18px}.ny::after{right:18px}
 .ny b{display:block;font:800 clamp(1.7rem,8.6vw,2.9rem)/1.3 var(--head);background:linear-gradient(100deg,#f3c65c 35%,#fff 50%,#f3c65c 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.55));animation:ny-shine 3.2s linear infinite}
 .ny em{display:inline-block;font:800 clamp(1.05rem,4.8vw,1.45rem)/1.5 var(--head);font-style:normal;color:#043d2b;background:linear-gradient(#fff3c4,#e8b84e);border-radius:999px;padding:1px 20px;margin:2px 0 6px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
-.ny span{display:block;color:#fff;font-size:.85rem;opacity:.92}
+.ny span{display:block;color:#fff;font-size:.9rem;margin-bottom:2px}
 @keyframes ny-shine{from{background-position:125% 0}to{background-position:-125% 0}}
 @media (prefers-reduced-motion:reduce){.ny b{animation:none}}
 .top{border-bottom:3px solid #d9a441;box-shadow:0 2px 14px rgba(217,164,65,.35)}
@@ -35,7 +35,7 @@
   banner.className = "ny";
   const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   banner.innerHTML = `<div class="ny-slides">
-<div class="ny-slide"><b>नववर्ष 2027</b><em>की हार्दिक शुभकामनाएँ</em><span>Bharat Beyond Conventions परिवार की ओर से</span></div>${installed ? "" : `
+<div class="ny-slide"><span>Bharat Beyond Conventions परिवार की ओर से</span><b>नववर्ष 2027</b><em>की हार्दिक शुभकामनाएँ</em></div>${installed ? "" : `
 <a class="ny-slide ny-app" href="install/" inert><img src="assets/app/icon-bha-192.png" alt="" width="52" height="52"><strong>BEYOND. News ऐप इंस्टॉल करें</strong><em>⬇ Install App</em></a>`}</div>`;
   document.querySelector("header.top").after(banner);
   // the greeting and the install slide take turns, half a minute each
