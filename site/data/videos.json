@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:28:37+00:00",
+ "updated": "2027-01-01T10:52:02+00:00",
  "videos": [
   {
    "id": "M94d3SbOWkM",
@@ -9,7 +9,11 @@
    "headline": "जयपुर में दूसरे दिन भी शिक्षकों का धरना, तबादला नीति की मांग पर अड़े तृतीय श्रेणी शिक्षक",
    "programme": null,
    "thumb": "M94d3SbOWkM.jpg",
-   "frames": []
+   "frames": [
+    "M94d3SbOWkM-1.jpg",
+    "M94d3SbOWkM-2.jpg",
+    "M94d3SbOWkM-3.jpg"
+   ]
   },
   {
    "id": "NhcGgvQH2ro",
@@ -2787,7 +2791,7 @@
     "id": "bOT9VPiuQWM",
     "headline": "राजस्थान में तेंदुए का अनोखा रेस्क्यू!",
     "short": false,
-    "views": 0,
+    "views": 2,
     "published": "2027-01-01T06:22:53+00:00",
     "place": null,
     "summary": "",
@@ -2959,7 +2963,11 @@
     "place": null,
     "summary": "",
     "thumb": "M94d3SbOWkM.jpg",
-    "frames": []
+    "frames": [
+     "M94d3SbOWkM-1.jpg",
+     "M94d3SbOWkM-2.jpg",
+     "M94d3SbOWkM-3.jpg"
+    ]
    },
    {
     "id": "pi325Pvxv38",
@@ -3042,7 +3050,7 @@
     "id": "FsKYbyTI8PA",
     "headline": "2027 में बदलेगा मंत्रिमंडल? खीमसर के बयान से बढ़ी सियासी अटकलें",
     "short": false,
-    "views": 8,
+    "views": 9,
     "published": "2026-12-31T12:33:13+00:00",
     "place": "राजस्थान",
     "summary": "",
@@ -3087,7 +3095,7 @@
     "id": "N79KpTL0nsE",
     "headline": "EWS यात्रा से तीसरे मोर्चे की तैयारी? भाटी की BJP को ‘टायर पंक्चर’ करने की चेतावनी",
     "short": false,
-    "views": 15,
+    "views": 12,
     "published": "2026-12-28T12:20:43+00:00",
     "place": null,
     "summary": "",
@@ -4825,9 +4833,9 @@
   "tZU9KNjNkWM"
  ],
  "seen": [
+  "PyRipF_r108",
   "M94d3SbOWkM",
   "NhcGgvQH2ro",
-  "pi325Pvxv38",
   "_5lDqhM92-o",
   "pkbDqVgRBog",
   "PtI-Hl-ULfA",
