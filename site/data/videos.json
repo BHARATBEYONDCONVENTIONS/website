@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:05:20+00:00",
+ "updated": "2027-01-01T02:07:35+00:00",
  "videos": [
   {
    "id": "BCIe-2zDgpM",
@@ -2860,7 +2860,7 @@
     "id": "BAlx7jHzfhY",
     "headline": "UCC पर विवादित बयान के बाद एमडी चोपदार ने ब्राह्मण समाज से मांगी माफी",
     "short": false,
-    "views": 15,
+    "views": 16,
     "published": "2026-12-31T06:21:52+00:00",
     "place": "राजस्थान",
     "summary": "",
@@ -2982,7 +2982,7 @@
     "id": "N79KpTL0nsE",
     "headline": "EWS यात्रा से तीसरे मोर्चे की तैयारी? भाटी की BJP को ‘टायर पंक्चर’ करने की चेतावनी",
     "short": false,
-    "views": 8,
+    "views": 9,
     "published": "2026-12-28T12:20:43+00:00",
     "place": null,
     "summary": "",
@@ -3029,7 +3029,7 @@
     "id": "BCIe-2zDgpM",
     "headline": "आखिर क्यों टूट जाते हैं नए साल के संकल्प? जानिए इसके पीछे की Psychology",
     "short": false,
-    "views": 1,
+    "views": 2,
     "published": "2026-12-31T14:38:42+00:00",
     "place": "New Year 2027",
     "summary": "",
@@ -3499,15 +3499,6 @@
     "frames": []
    },
    {
-    "id": "z1cU-95prPM",
-    "published": "2026-12-29T02:26:43-08:00",
-    "place": "उदयपुर",
-    "headline": "उदयपुर में दो कारों की भीषण भिड़ंत, एयरबैग खुले!",
-    "summary": "",
-    "thumb": "z1cU-95prPM.jpg",
-    "frames": []
-   },
-   {
     "id": "Y0dr1clJcRc",
     "published": "2026-12-28T06:05:27-08:00",
     "place": "उदयपुर",
@@ -3541,6 +3532,15 @@
     "headline": "उदयपुर में ₹38.5 करोड़ का Road Project अटका!",
     "summary": "",
     "thumb": "vI00DMT-p_4.jpg",
+    "frames": []
+   },
+   {
+    "id": "I6hDXm5ze6g",
+    "published": "2026-12-12T22:08:14-08:00",
+    "place": "उदयपुर",
+    "headline": "उदयपुर में ऑटो चालक राहुल गायरी की हत्या, कट मारने पर टोकना पड़ा भारी!",
+    "summary": "",
+    "thumb": "I6hDXm5ze6g.jpg",
     "frames": []
    },
    {
