@@ -1,6 +1,20 @@
 {
- "updated": "2027-01-01T07:55:58+00:00",
+ "updated": "2027-01-01T08:03:35+00:00",
  "videos": [
+  {
+   "id": "JSW4KZagP80",
+   "published": "2027-01-01T07:42:18+00:00",
+   "summary": "राजस्थान कांग्रेस में पूर्व मंत्री रमेश मीणा को लेकर विवाद गहराता जा रहा है। कांग्रेस प्रदेश सचिव हुकम बाई मीणा ने प्रेस कॉन्फ्रेंस में रमेश मीणा पर राजनीतिक विश्वासघात और परेशान करने के आरोप लगाए। करौली जिला प्रमुख चुना",
+   "place": null,
+   "headline": "रमेश मीणा को हुकम बाई मीणा ने क्यों कहा गद्दार? कांग्रेस की अंदरूनी कलह फिर उजागर!",
+   "programme": null,
+   "thumb": "JSW4KZagP80.jpg",
+   "frames": [
+    "JSW4KZagP80-1.jpg",
+    "JSW4KZagP80-2.jpg",
+    "JSW4KZagP80-3.jpg"
+   ]
+  },
   {
    "id": "-aOR2GjeTvc",
    "published": "2027-01-01T05:02:30+00:00",
@@ -2544,6 +2558,156 @@
   ],
   "khabarmach": [
    {
+    "id": "_5lDqhM92-o",
+    "published": "2027-01-01T07:51:03+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "ढाबे पर Gen-Z का न्यू ईयर बना बवाल!",
+    "programme": null,
+    "thumb": "_5lDqhM92-o.jpg",
+    "frames": [
+     "_5lDqhM92-o-1.jpg",
+     "_5lDqhM92-o-2.jpg",
+     "_5lDqhM92-o-3.jpg"
+    ]
+   },
+   {
+    "id": "pkbDqVgRBog",
+    "published": "2027-01-01T07:50:58+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "गाजियाबाद में स्कॉर्पियो पर चढ़ा शख्स, पिस्टल लहराई!",
+    "programme": null,
+    "thumb": "pkbDqVgRBog.jpg",
+    "frames": [
+     "pkbDqVgRBog-1.jpg",
+     "pkbDqVgRBog-2.jpg",
+     "pkbDqVgRBog-3.jpg"
+    ]
+   },
+   {
+    "id": "PtI-Hl-ULfA",
+    "published": "2027-01-01T07:11:24+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "बर्फ देखने के लिए पहाड़ जाना जरूरी नहीं, राजस्थान आ जाइए!",
+    "programme": null,
+    "thumb": "PtI-Hl-ULfA.jpg",
+    "frames": [
+     "PtI-Hl-ULfA-1.jpg",
+     "PtI-Hl-ULfA-2.jpg",
+     "PtI-Hl-ULfA-3.jpg"
+    ]
+   },
+   {
+    "id": "ZbrY5XD8ZP4",
+    "published": "2027-01-01T07:07:21+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "समंदर में 10 भारतीय मछुआरे गिरफ्तार! भारत-श्रीलंका के बीच फिर विवाद",
+    "programme": null,
+    "thumb": "ZbrY5XD8ZP4.jpg",
+    "frames": [
+     "ZbrY5XD8ZP4-1.jpg",
+     "ZbrY5XD8ZP4-2.jpg",
+     "ZbrY5XD8ZP4-3.jpg"
+    ]
+   },
+   {
+    "id": "yNxvYmMXnwE",
+    "published": "2027-01-01T07:06:27+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "New Year Party या Police Checking का Practical Exam? उदयपुर में सख्त इंतजाम!",
+    "programme": null,
+    "thumb": "yNxvYmMXnwE.jpg",
+    "frames": [
+     "yNxvYmMXnwE-1.jpg",
+     "yNxvYmMXnwE-2.jpg",
+     "yNxvYmMXnwE-3.jpg"
+    ]
+   },
+   {
+    "id": "QqjRjYcfgoM",
+    "headline": "ट्रेन के हॉर्न से हुआ नए साल का स्वागत!",
+    "short": false,
+    "views": 1,
+    "published": "2027-01-01T07:04:15+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "QqjRjYcfgoM.jpg",
+    "frames": [
+     "QqjRjYcfgoM-1.jpg",
+     "QqjRjYcfgoM-2.jpg",
+     "QqjRjYcfgoM-3.jpg"
+    ]
+   },
+   {
+    "id": "V3r5RWPvvyI",
+    "headline": "गुरुग्राम में न्यू ईयर पार्टी का हैंगओवर!",
+    "short": false,
+    "views": 1,
+    "published": "2027-01-01T07:04:13+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "V3r5RWPvvyI.jpg",
+    "frames": [
+     "V3r5RWPvvyI-1.jpg",
+     "V3r5RWPvvyI-2.jpg",
+     "V3r5RWPvvyI-3.jpg"
+    ]
+   },
+   {
+    "id": "FTtCIbh2laI",
+    "published": "2027-01-01T06:40:54+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "अब दूध के पैकेट की भी होगी Digital History!",
+    "programme": null,
+    "thumb": "FTtCIbh2laI.jpg",
+    "frames": [
+     "FTtCIbh2laI-1.jpg",
+     "FTtCIbh2laI-2.jpg",
+     "FTtCIbh2laI-3.jpg"
+    ]
+   },
+   {
+    "id": "_LPq1yr9VVY",
+    "published": "2027-01-01T06:32:53+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "Cyber Fraud की जांच में ₹8,000 करोड़ का Crypto Trail!",
+    "programme": null,
+    "thumb": "_LPq1yr9VVY.jpg",
+    "frames": [
+     "_LPq1yr9VVY-1.jpg",
+     "_LPq1yr9VVY-2.jpg",
+     "_LPq1yr9VVY-3.jpg"
+    ]
+   },
+   {
+    "id": "qSQVfF_AIOM",
+    "published": "2027-01-01T06:32:47+00:00",
+    "summary": "",
+    "short": true,
+    "place": null,
+    "headline": "रेलवे में 35,600 पदों पर भर्ती की तैयारी! Group D में मौका",
+    "programme": null,
+    "thumb": "qSQVfF_AIOM.jpg",
+    "frames": [
+     "qSQVfF_AIOM-1.jpg",
+     "qSQVfF_AIOM-2.jpg",
+     "qSQVfF_AIOM-3.jpg"
+    ]
+   },
+   {
     "id": "bOT9VPiuQWM",
     "headline": "राजस्थान में तेंदुए का अनोखा रेस्क्यू!",
     "short": false,
@@ -2559,164 +2723,18 @@
     ]
    },
    {
-    "id": "mv55Wwp1t2A",
-    "headline": "कन्फर्म टिकट फिर भी सीट के लिए विवाद!",
-    "short": false,
-    "views": 3,
-    "published": "2026-12-31T13:51:35+00:00",
-    "place": null,
+    "id": "kN9Ki84Jrtc",
+    "published": "2027-01-01T06:15:45+00:00",
     "summary": "",
-    "thumb": "mv55Wwp1t2A.jpg",
+    "short": true,
+    "place": null,
+    "headline": "10वीं पास युवाओं के लिए CET में बड़ा बदलाव! 20 हजार भर्तियों का रास्ता खुलने की उम्मीद।",
+    "programme": null,
+    "thumb": "kN9Ki84Jrtc.jpg",
     "frames": [
-     "mv55Wwp1t2A-1.jpg",
-     "mv55Wwp1t2A-2.jpg",
-     "mv55Wwp1t2A-3.jpg"
-    ]
-   },
-   {
-    "id": "N6LgvQCsrTU",
-    "headline": "अमेरिका में पुलिस ने कुत्ते को मारी गोली!",
-    "short": false,
-    "views": 3,
-    "published": "2026-12-31T13:51:24+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "N6LgvQCsrTU.jpg",
-    "frames": [
-     "N6LgvQCsrTU-1.jpg",
-     "N6LgvQCsrTU-2.jpg",
-     "N6LgvQCsrTU-3.jpg"
-    ]
-   },
-   {
-    "id": "syJ3Ow9G0Nw",
-    "headline": "कश्मीर की गुरेज घाटी से चिंताजनक खबरें!",
-    "short": false,
-    "views": 3,
-    "published": "2026-12-31T13:30:44+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "syJ3Ow9G0Nw.jpg",
-    "frames": [
-     "syJ3Ow9G0Nw-1.jpg",
-     "syJ3Ow9G0Nw-2.jpg",
-     "syJ3Ow9G0Nw-3.jpg"
-    ]
-   },
-   {
-    "id": "N-AnLMrZPEQ",
-    "headline": "समुद्र की लहरों से बचने का गजब तरीका!",
-    "short": false,
-    "views": 5,
-    "published": "2026-12-31T05:06:46-08:00",
-    "place": null,
-    "summary": "",
-    "thumb": "N-AnLMrZPEQ.jpg",
-    "frames": [
-     "N-AnLMrZPEQ-1.jpg",
-     "N-AnLMrZPEQ-2.jpg",
-     "N-AnLMrZPEQ-3.jpg"
-    ]
-   },
-   {
-    "id": "yUcowZCRxiI",
-    "headline": "तुर्किए में भीषण बस हादसा, खाई में गिरी बस!",
-    "short": false,
-    "views": 3,
-    "published": "2026-12-31T12:10:53+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "yUcowZCRxiI.jpg",
-    "frames": [
-     "yUcowZCRxiI-1.jpg",
-     "yUcowZCRxiI-2.jpg",
-     "yUcowZCRxiI-3.jpg"
-    ]
-   },
-   {
-    "id": "AQVnXzXDslE",
-    "headline": "लखनऊ में फिर गूंजे UGC Roll Back के नारे!",
-    "short": false,
-    "views": 4,
-    "published": "2026-12-31T12:10:46+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "AQVnXzXDslE.jpg",
-    "frames": [
-     "AQVnXzXDslE-1.jpg",
-     "AQVnXzXDslE-2.jpg",
-     "AQVnXzXDslE-3.jpg"
-    ]
-   },
-   {
-    "id": "03gen9FoXgw",
-    "headline": "11 साल सेवा के बाद रिटायर हुई डॉली!",
-    "short": false,
-    "views": 2,
-    "published": "2026-12-31T11:59:23+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "03gen9FoXgw.jpg",
-    "frames": [
-     "03gen9FoXgw-1.jpg",
-     "03gen9FoXgw-2.jpg",
-     "03gen9FoXgw-3.jpg"
-    ]
-   },
-   {
-    "id": "y4DJKeBSHk8",
-    "headline": "शादी के रिसेप्शन में प्रेमिका ने किया हंगामा!",
-    "short": false,
-    "views": 4,
-    "published": "2026-12-31T11:59:16+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "y4DJKeBSHk8.jpg",
-    "frames": [
-     "y4DJKeBSHk8-1.jpg",
-     "y4DJKeBSHk8-2.jpg",
-     "y4DJKeBSHk8-3.jpg"
-    ]
-   },
-   {
-    "id": "-fClLja3WD8",
-    "headline": "राजसमंद में पर्यटकों से भरी बस पलटी!",
-    "short": false,
-    "views": 1,
-    "published": "2026-12-31T11:48:18+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "-fClLja3WD8.jpg",
-    "frames": [
-     "-fClLja3WD8-1.jpg",
-     "-fClLja3WD8-2.jpg",
-     "-fClLja3WD8-3.jpg"
-    ]
-   },
-   {
-    "id": "VEtF2NhYLJ4",
-    "headline": "उदयपुर में शादी की आतिशबाजी से लगी भीषण आग!",
-    "short": false,
-    "views": 9,
-    "published": "2026-12-31T11:48:11+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "VEtF2NhYLJ4.jpg",
-    "frames": []
-   },
-   {
-    "id": "xE3G1vnQg6Q",
-    "headline": "लखनऊ में युवक-युवती को लेकर हंगामा!",
-    "short": false,
-    "views": 0,
-    "published": "2026-12-31T10:50:36+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "xE3G1vnQg6Q.jpg",
-    "frames": [
-     "xE3G1vnQg6Q-1.jpg",
-     "xE3G1vnQg6Q-2.jpg",
-     "xE3G1vnQg6Q-3.jpg"
+     "kN9Ki84Jrtc-1.jpg",
+     "kN9Ki84Jrtc-2.jpg",
+     "kN9Ki84Jrtc-3.jpg"
     ]
    }
   ],
@@ -2857,6 +2875,21 @@
   ],
   "ground": [
    {
+    "id": "JSW4KZagP80",
+    "headline": "रमेश मीणा को हुकम बाई मीणा ने क्यों कहा गद्दार? कांग्रेस की अंदरूनी कलह फिर उजागर!",
+    "short": false,
+    "views": 0,
+    "published": "2027-01-01T07:42:18+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "JSW4KZagP80.jpg",
+    "frames": [
+     "JSW4KZagP80-1.jpg",
+     "JSW4KZagP80-2.jpg",
+     "JSW4KZagP80-3.jpg"
+    ]
+   },
+   {
     "id": "fqL9sTMl260",
     "headline": "तबादला नीति की मांग पर तृतीय श्रेणी शिक्षकों का अनिश्चितकालीन धरना",
     "short": false,
@@ -2930,21 +2963,6 @@
      "Qnw9r_7_KJg-2.jpg",
      "Qnw9r_7_KJg-3.jpg"
     ]
-   },
-   {
-    "id": "zPSRiR-RLUg",
-    "headline": "वैभव सूर्यवंशी का कमाल, IPL में सबसे तेज अर्धशतक का रिकॉर्ड बनाने का दावा",
-    "short": false,
-    "views": 4,
-    "published": "2026-12-30T10:43:07+00:00",
-    "place": "राजस्थान 2026",
-    "summary": "",
-    "thumb": "zPSRiR-RLUg.jpg",
-    "frames": [
-     "zPSRiR-RLUg-1.jpg",
-     "zPSRiR-RLUg-2.jpg",
-     "zPSRiR-RLUg-3.jpg"
-    ]
    }
   ],
   "rajdhani": [
@@ -2997,7 +3015,7 @@
     "id": "N79KpTL0nsE",
     "headline": "EWS यात्रा से तीसरे मोर्चे की तैयारी? भाटी की BJP को ‘टायर पंक्चर’ करने की चेतावनी",
     "short": false,
-    "views": 10,
+    "views": 12,
     "published": "2026-12-28T12:20:43+00:00",
     "place": null,
     "summary": "",
@@ -3224,7 +3242,7 @@
     "id": "L5x3tQhU-Sg",
     "headline": "दस मिनट में Delivery... लेकिन India आखिर Order क्या कर रहा है?",
     "short": false,
-    "views": 207,
+    "views": 206,
     "published": "2026-12-22T03:48:27-08:00",
     "place": null,
     "summary": "",
@@ -4398,6 +4416,7 @@
   ]
  },
  "about": {
+  "JSW4KZagP80": "राजस्थान कांग्रेस में पूर्व मंत्री रमेश मीणा को लेकर विवाद गहराता जा रहा है। कांग्रेस प्रदेश सचिव हुकम बाई मीणा ने प्रेस कॉन्फ्रेंस में रमेश मीणा पर राजनीतिक विश्वासघात और परेशान करने के आरोप लगाए। करौली जिला प्रमुख चुनाव और लोकसभा चुनाव 2024 को लेकर भी सवाल उठाए। आखिर हुकम बाई ने रमेश मीणा को गद्दार क्यों कहा? देखिए पूरी राजनीतिक कहानी।",
   "-aOR2GjeTvc": "Bharat Beyond Conventions परिवार की ओर से।\n\n📲 हर खबर सबसे पहले पाने के लिए BEYOND. News ऐप इंस्टॉल करें:",
   "BCIe-2zDgpM": "हर साल नए संकल्प, नए लक्ष्य और कुछ दिनों बाद वही पुरानी आदतें! आखिर New Year Resolutions पर टिकना इतना मुश्किल क्यों होता है? क्या 21 दिनों में कोई आदत बन जाती है? ईशा सिंह के साथ Khabarmach के The Deep Dive में समझिए Fresh Start Effect, Habit Formation और अपने लक्ष्यों को पूरा करने के व्यावहारिक तरीके।",
   "MLjQkupe_4s": "बांसवाड़ा के कुशलगढ़ में संभावित जल संकट और अकाल की आशंका को लेकर सरपंच संघ ने आठ सूत्रीय मांगों का ज्ञापन सौंपा। सरपंचों ने ग्रामीण क्षेत्रों में रोजगार कार्य शुरू करने, जल संरक्षण कार्यों पर लगी पाबंदियां हटाने, जल जीवन मिशन के अधूरे काम पूरे करने और खाद्यान्न व्यवस्था सुधारने की मांग की। साथ ही प्रधानमंत्री आवास योजना में कथित अनियमितताओं की जांच की मांग भी उठाई।",
@@ -4579,17 +4598,16 @@
   "JtoQJK9kfmk": "Voters वही, Votes भी वही... सिर्फ Lines बदल दो और Result बदल जाता है।\nDelimitation Bill 1 December को Lok Sabha से पास हुआ: 17 April को 298 Votes पर गिरा, 1 December को 363 पर पास। 65 Votes कहां से आए? Media Reports क्या कहती हैं, और आधिकारिक रिकॉर्ड में क्या अभी नहीं है?\n\nइस वीडियो में:\n• 50 Voters, 5 Seats के Model से Gerrymandering समझिए\n• Packing, Cracking, Hijacking, Kidnapping: Lines खींचने के 4 तरीके\n• 1812 की वो कहानी जिससे \"Gerrymander\" शब्द बना\n• 1951 से 2008 तक Delimitation का इतिहास, और 1976 का Freeze\n• राजस्थान: Lok Sabha 25 → 38, विधानसभा 200 → 300 (प्रस्तावित)\n• Delimitation Commission में कौन है, और आप Draft Maps पर आपत्ति कैसे दर्ज कर सकते हैं\n\nCHAPTERS:\n0:00 बोल Pencil... तेरी Seat Cancel!\n0:49 60% वोट, फिर भी हार?\n1:00 50 Voters, 5 Seats: Lines का खेल\n2:27 Gerrymandering के 4 तरीके\n3:17 1812: Gerry + Salamander\n4:02 Lok Sabha: 298 से 363 तक\n4:21 65 Votes का हिसाब\n4:51 RJD, कीर्ति आज़ाद और बाकी MPs\n6:06 Delimitation की पुरानी कहानी (1951–2008)\n7:09 राजस्थान: 25 → 38, 200 → 300?\n8:09 Commission: Pencil किसके हाथ में?\n9:02 आगे का रास्ता: 2029\n9:16 आप इस Process का हिस्सा कैसे बनें\n9:48 आखिरी बात\n\nNote: MPs के individual votes पर कोई आधिकारिक रिकॉर्ड अभी सार्वजनिक…",
   "wrvAl8P_WJY": "\"राजस्थान के ज़िला प्रमुख चुनाव में नतीजे जितने सीधे दिखते हैं, कहानी उतनी सीधी नहीं।\n\nबांसवाड़ा में 5 सीटों वाली BJP Kingmaker बनी। प्रतापगढ़ में 7 सदस्यों वाली पार्टी को 15 वोट मिले। सलूंबर में Theory पलट गई। और डूंगरपुर में 14-14 की बराबरी के बाद फैसला एक गोटी ने किया।\n\n• बांसवाड़ा: पांच सीटों वाला Kingmaker\n• प्रतापगढ़ और सलूंबर: एक Theory, दो नतीजे\n• डूंगरपुर: जब किस्मत ने फैसला किया\n• BJP–BAP: दोस्ती, दुश्मनी या ज़रूरत?\n• Resort Politics: इतनी खातिरदारी किसलिए?\n• राजस्थान: बहुमत किसी का, कुर्सी किसी की\n• 21 साल की उम्र में ज़िले की कमान\n\n37 ज़िला प्रमुख: Congress 24, BJP 10, BAP 2, RLP 1. 26 महिलाएं। 2 ज़िलों में फैसला लॉटरी से।\n\nस्रोत: राज्य निर्वाचन आयोग, राजस्थान (sec.rajasthan.gov.in), 25 नवंबर 2026। मतदान गुप्त था; वीडियो में किसी सदस्य के वोट की पहचान का दावा नहीं किया गया है। राजनीतिक बयान संबंधित नेताओं के हैं।\nवीडियो साभार: KK Reports (रोहित खड़िया), NDTV Rajasthan (गोविंद सिंह डोटासरा)।\nसंगीत: Kevin MacLeod (incompetech.com), Sascha Ende, E. Erkut. CC BY.\n\nआपके ज़िले में सियासत का गणित क्या रहा? कमेंट में बताइए।",
   "HhVbvo15fK4": "जिन दो पार्टियों के बीच पिछले लोकसभा चुनाव में करीब ढाई लाख वोटों का अंतर था, क्या वही अब ज़िला परिषद में एक टेबल पर बैठेंगी?\n\nबांसवाड़ा, डूंगरपुर, प्रतापगढ़ और सलूंबर में आज ज़िला प्रमुख चुने जाने हैं। Political circles में BJP और भारत आदिवासी पार्टी (BAP) के साथ आने की चर्चा है। ये अभी सिर्फ़ चर्चा है, ख़बर नहीं। इस वीडियो में समझिए पूरा गणित: बांसवाड़ा में सिर्फ़ 5 सीट वाली BJP कैसे किंगमेकर बन सकती है, किसे क्या मिलेगा, और उस supporter का क्या, जो महीनों तक दूसरी पार्टी से लड़ता रहा।\n\nआज शाम 8 बजे चारों ज़िलों के असली नतीजों के साथ फिर मिलेंगे।\n\n⏱️ Chapters 0:00 सिर्फ़ 5 सीट, और फ़ैसला उसके हाथ? 0:15 बीच में फंसा supporter 0:44 4 ज़िले, 1 सवाल 1:10 बांसवाड़ा का गणित: 17 + 5 = 22 1:43 डूंगरपुर, प्रतापगढ़ और सलूंबर 2:16 चौंकने वाली बात: ये दोनों कौन हैं? 2:25 BAP कौन है? 2:35 2024 लोकसभा: रोत vs मालवीया 3:01 जोड़ी बनी तो किसे क्या मिलेगा? 3:58 उस supporter की कहानी 4:24 जनता की मांग वही रहेगी 4:35 आज शाम क्या देखें\n\n💬 कमेंट में बताइए: अगर आप BJP या BAP के supporter हैं, और ये जोड़ी बनती है, तो आपको कैसा लगेगा?\n\nस्रोत: राज्य निर्वाचन आयोग, राजस्थान (20 नवंबर 2026 तक के नतीजे) · भारत निर्वाचन आयोग (लोकसभा 2024) फ़ोटो: Rajkumar Roat – Wikimedia Commons (CC BY-SA 4.0) · Mahendrajeet…",
+  "_5lDqhM92-o": "न्यू ईयर पार्टी के दौरान ढाबे पर मामूली विवाद ने हिंसक रूप ले लिया। लड़के-लड़कियों के बीच जमकर मारपीट हुई।",
+  "pkbDqVgRBog": "गाजियाबाद में रोड रेज के दौरान पिस्टल लहराने का वीडियो वायरल। शख्स की पहचान और मामले की जांच की मांग उठी।",
+  "PtI-Hl-ULfA": "राजस्थान में तापमान शून्य से नीचे पहुंचने से खेतों में पाला जमने लगा है। इससे सरसों, जीरा समेत कई फसलों को नुकसान का खतरा है।",
+  "ZbrY5XD8ZP4": "श्रीलंका की Navy ने समुद्री सीमा पार करने के आरोप में 10 भारतीय मछुआरों को हिरासत में लिया। आखिर कब निकलेगा इस विवाद का स्थायी समाधान?",
+  "yNxvYmMXnwE": "New Year Celebration के दौरान उदयपुर में Drunk Driving की Checking, Old City में बदले Traffic Routes और हुड़दंग पर कार्रवाई होगी। सुरक्षित रहें, Drink करके गाड़ी न चलाएं।",
+  "FTtCIbh2laI": "BIS के नए Traceability Standard से दूध की Collection, Processing, Quality Testing और Packaging की जानकारी Track करना आसान होगा।",
+  "_LPq1yr9VVY": "दिल्ली पुलिस की जांच में 10 राज्यों में कार्रवाई और 23 गिरफ्तारियां हुईं। पांच साइबर फ्रॉड मामलों से जुड़े संदिग्ध Crypto Network की जांच जारी है। Easy Money के लालच में अपना बैंक अकाउंट किसी को न दें।",
+  "qSQVfF_AIOM": "Indian Railways में करीब 35,600 Level-1 पदों पर भर्ती की तैयारी है। Track Maintainer समेत कई पद शामिल हैं। आवेदन से पहले Official RRB Website पर जानकारी जरूर जांचें।",
   "bOT9VPiuQWM": "राजस्थान में तेंदुआ आबादी क्षेत्र में पहुंचा। पुलिस और ग्रामीणों ने दरी की मदद से रेस्क्यू किया। वन विभाग की देरी पर उठे सवाल!",
-  "mv55Wwp1t2A": "रायपुर से कोयंबटूर जा रही महिला ने ट्रेन में सीट को लेकर परेशानी का आरोप लगाया। वीडियो बनाते समय भी रोकने का दावा। रेलवे से मांगा जवाब।",
-  "N6LgvQCsrTU": "सड़क पर कुत्ते से बचकर भाग रही महिला की चीख सुन पुलिस पहुंची। हालात के बीच पुलिस ने कुत्ते पर गोली चला दी। वीडियो चर्चा में!",
-  "syJ3Ow9G0Nw": "गुरेज घाटी में भारी तबाही की खबरें सामने आ रही हैं। करीब 60 मौतों और 780 परिवारों के प्रभावित होने के दावे हैं। इन आंकड़ों की आधिकारिक पुष्टि होना बाकी है।",
-  "N-AnLMrZPEQ": "तेज लहरों के बीच भी ये लोग घबराते नहीं। पानी के नीचे जाकर सही वक्त पर लहरों के साथ किनारे लौटते हैं। गजब का हुनर!",
-  "yUcowZCRxiI": "तुर्किए के एर्ज़ुरुम और आर्टविन के बीच यात्री बस खाई में गिर गई। हादसे के बाद रेस्क्यू ऑपरेशन जारी।",
-  "AQVnXzXDslE": "लखनऊ में मुख्यमंत्री आवास के पास UGC के खिलाफ प्रदर्शन। चुनाव से पहले गरमाया मुद्दा!",
-  "03gen9FoXgw": "पुलिस डॉग डॉली ने 11 साल तक सुरक्षा में योगदान दिया। अब उसे सम्मान के साथ विदाई मिली।",
-  "y4DJKeBSHk8": "कर्नाटक के दावणगेरे में शादी के रिसेप्शन में प्रेमिका ने दूल्हे को घेर लिया। शादी का वादा करके दूसरी शादी करने का आरोप। मामला पुलिस और हाईकोर्ट तक पहुंचा।",
-  "-fClLja3WD8": "देसूरी की नाल में पंजाब मोड़ के पास टूरिस्ट बस पलट गई। यात्रियों में अफरा-तफरी, कुछ को हल्की चोटें आईं।",
-  "VEtF2NhYLJ4": "उदयपुर के फेयरमाउंट होटल के पास शादी की आतिशबाजी से सूखी घास में आग लग गई। देखते ही देखते लपटें फैल गईं। वीडियो वायरल!",
+  "kN9Ki84Jrtc": "राजस्थान सरकार ने 10वीं पास योग्यता वाले पदों को भी CET के दायरे में लाने का फैसला किया है। अब युवाओं को भर्ती नोटिफिकेशन और Exam Schedule का इंतजार है।",
   "BuJkQcW_5NM": "2011 में रतलाम-बांसवाड़ा-डूंगरपुर रेलवे लाइन का समझौता हुआ था। 15 साल बाद भी बांसवाड़ा के लोगों का ट्रेन का इंतजार जारी है।\n\nअब मंदसौर-बांसवाड़ा और नीमच-नंदुरबार रेलवे लाइन को लेकर भी नई तैयारियां चल रही हैं। लेकिन रेलवे प्रोजेक्ट की वास्तविक स्थिति क्या है? जमीन अधिग्रहण कितना हुआ? सर्वे, DPR और निर्माण की मंजूरी में क्या अंतर है?\n\nबांसवाड़ा के रेलवे प्रोजेक्ट की पूरी कहानी, आंकड़ों और तथ्यों के साथ समझिए ईशा सिंह के साथ The Deep Dive में।",
   "VSJ67PgazQ8": "बारां में जीत को लेकर बसपा प्रदेश अध्यक्ष सुमरत सिंह का बड़ा बयान। नरेश मीणा की भूमिका पर देखिए Bharat Beyond Conventions का एक्सक्लूसिव इंटरव्यू।",
   "8UFmllFG2YM": "राजस्थान की राजनीति में सांसद राजकुमार रौत का अगला सियासी कदम क्या होगा? बीजेपी या कांग्रेस, किसके साथ बनेगा राजनीतिक गठबंधन? इन तमाम सवालों पर देखिए कृष्ण कुमार जानू का खास इंटरव्यू।",
@@ -4613,6 +4631,7 @@
   "G_5PYU2WDVc": "भारत और चीन के बीच सीमा विवाद को लेकर चर्चाओं में रहने वाला अरुणाचल प्रदेश अब अपनी प्राकृतिक संपदा को लेकर सुर्खियों में है। यहां मिले ‘गुलाबी खजाने’ ने लोगों का ध्यान आकर्षित किया है।",
   "-AQ9JRFHpvU": "भारत-चीन सीमा पर विवाद के बीच अरुणाचल प्रदेश का मुद्दा फिर चर्चा में।",
   "GcgFBsFBITs": "डीडवाना गांव के कुएं में भंवरी बाई का शव मिलने के बाद पुलिस ने CCTV और तकनीकी साक्ष्यों के आधार पर भंवर लाल (38) और पवन कंवर (55) को गिरफ्तार किया। पुलिस के अनुसार, पूछताछ में दोनों ने वारदात स्वीकार की है। हत्या की वजह का खुलासा अभी बाकी है।",
+  "VEtF2NhYLJ4": "उदयपुर के फेयरमाउंट होटल के पास शादी की आतिशबाजी से सूखी घास में आग लग गई। देखते ही देखते लपटें फैल गईं। वीडियो वायरल!",
   "Y0dr1clJcRc": "उदयपुर के चार प्रमुख पर्यटन स्थलों पर करीब 29 हजार पर्यटक पहुंचे, जिनमें 2,665 विदेशी सैलानी शामिल हैं। नए साल से पहले पर्यटन कारोबार में बढ़ी रौनक।",
   "aJUEnzsOtSI": "उदयपुर के सुखेर में पुलिस पर फायरिंग के बाद जवाबी कार्रवाई में हिस्ट्रीशीटर अरदीन उर्फ लाला के पैर में गोली लगी। पुलिस ने अवैध पिस्टल और 2 जिंदा कारतूस जब्त किए।",
   "vI00DMT-p_4": "उदयपुर के भुवाना-अंबेरी मार्ग को बेहतर बनाने का ₹38.5 करोड़ का प्रोजेक्ट Approval, जमीन और Tender से जुड़े कामों में अटका बताया जा रहा है। आखिर निर्माण कब शुरू होगा और शहरवासियों को साफ Timeline कब मिलेगी?",
@@ -4711,11 +4730,14 @@
   "tZU9KNjNkWM"
  ],
  "seen": [
+  "JSW4KZagP80",
   "-aOR2GjeTvc",
   "BCIe-2zDgpM",
-  "MLjQkupe_4s",
-  "mv55Wwp1t2A",
-  "N6LgvQCsrTU",
-  "syJ3Ow9G0Nw"
+  "_5lDqhM92-o",
+  "pkbDqVgRBog",
+  "PtI-Hl-ULfA",
+  "_5lDqhM92-o",
+  "pkbDqVgRBog",
+  "V3r5RWPvvyI"
  ]
 }
