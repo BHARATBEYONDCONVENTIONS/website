@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T10:10:29+00:00",
+ "updated": "2027-01-02T10:30:20+00:00",
  "videos": [
   {
    "id": "S9YGP9or7kQ",
@@ -2923,12 +2923,12 @@
   "khabarmach": [
    {
     "id": "zLFtKkBuihw",
-    "published": "2027-01-02T10:07:53+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
     "headline": "Extra-Marital Affair पर Kalesh! पत्नी ने रंगे हाथ पकड़ा पति",
-    "programme": null,
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T10:07:53+00:00",
+    "place": null,
+    "summary": "",
     "thumb": "zLFtKkBuihw.jpg",
     "frames": [
      "zLFtKkBuihw-1.jpg",
@@ -2938,12 +2938,12 @@
    },
    {
     "id": "nUj7z9205Zg",
-    "published": "2027-01-02T10:07:46+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
     "headline": "दिल्ली में पति की दबंगई! पत्नी का खाना फेंका, विरोध पर मारपीट",
-    "programme": null,
+    "short": false,
+    "views": 4,
+    "published": "2027-01-02T10:07:46+00:00",
+    "place": null,
+    "summary": "",
     "thumb": "nUj7z9205Zg.jpg",
     "frames": [
      "nUj7z9205Zg-1.jpg",
@@ -3242,7 +3242,7 @@
     "id": "JVpxPosI9Uk",
     "headline": "दिवंगत कर्मचारी को नगर निगम ने भेजा नोटिस, जलदाय विभाग के कर्मचारियों में रोष",
     "short": false,
-    "views": 0,
+    "views": 1,
     "published": "2027-01-02T06:36:46+00:00",
     "place": "जोधपुर",
     "summary": "",
@@ -3426,7 +3426,7 @@
     "id": "NT40E5AA1CU",
     "headline": "घर में तोता पालना कब है गैरकानूनी? जानिए क्या कहता है भारत का कानून",
     "short": false,
-    "views": 1,
+    "views": 2,
     "published": "2027-01-02T08:04:17+00:00",
     "place": null,
     "summary": "",
@@ -5201,11 +5201,11 @@
   "S9YGP9or7kQ",
   "pOLvDsUiwQ4",
   "pIQc9FZDh4k",
+  "EwluxsU7Jbc",
   "zLFtKkBuihw",
   "nUj7z9205Zg",
-  "YIttftdTjOo",
+  "EwluxsU7Jbc",
   "zLFtKkBuihw",
-  "nUj7z9205Zg",
-  "YIttftdTjOo"
+  "nUj7z9205Zg"
  ]
 }
