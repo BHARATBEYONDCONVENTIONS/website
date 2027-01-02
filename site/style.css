@@ -413,3 +413,11 @@ dialog.short .frame{max-height:62vh}
 @media (min-width:1101px){.p-news::after{margin-bottom:-34px}}  /* stands on the box below: .deep.block starts 34px down */
 #news-tabs button{font-size:1.395rem;line-height:1.35}  /* 90% of the टॉप न्यूज़ heading */
 @media (max-width:560px){#news .title{column-gap:8px}#news-tabs{gap:4px}#news-tabs button{font-size:min(1.395rem,4vw);padding:0 8px;white-space:nowrap}}
+.sections a[href="#polls"]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 21h18M6 21v-7M12 21V4M18 21v-11%22/%3E%3C/svg%3E")}
+body.page-polls .ticker,body.page-polls main>:not(#polls){display:none!important}
+.poll-past{background:#22272e;color:#fff;border-radius:16px;border:2px solid #e3b14a;padding:14px;margin:0 0 14px;max-width:620px}
+.poll-past time{color:#ffd66b;font-weight:800}.poll-past h3{margin:6px 0 10px}.poll-past ul{list-style:none;margin:0;padding:0}
+.poll-past li{display:grid;grid-template-columns:56px 1fr auto;gap:4px 10px;align-items:center;margin:0 0 8px}
+.poll-past li img{grid-row:span 2;width:56px;height:42px;object-fit:cover;border-radius:8px}.poll-past li i{grid-row:span 2}
+.poll-past li em{grid-column:2/-1;height:8px;border-radius:4px;background:#8d95a0;min-width:2px}.poll-past li.won em{background:#ffd66b}.poll-past li.won span,.poll-past li.won b{color:#ffd66b}
+.poll-past p{margin:4px 0 0;font-weight:700}

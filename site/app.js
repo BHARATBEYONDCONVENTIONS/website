@@ -293,10 +293,12 @@ async function loadVideos() {
 // Menu entries for sections that have nothing to show stay out of the way.
 // "#explainers" is a page of its own: every Goldybana explainer, with the rest of the home page put away.
 function route() {
-  const on = location.hash === "#explainers", was = !$("explainers").hidden;
-  document.body.classList.toggle("page-explainers", on);
-  $("explainers").hidden = !on;
-  if (on) scrollTo({ top: 0, behavior: "instant" });
+  const page = ["explainers", "polls"].find((name) => location.hash === `#${name}`), was = !$("explainers").hidden || !$("polls").hidden;
+  for (const name of ["explainers", "polls"]) {
+    document.body.classList.toggle(`page-${name}`, page === name);
+    $(name).hidden = page !== name;
+  }
+  if (page) scrollTo({ top: 0, behavior: "instant" });
   // the section asked for was still put away when the browser tried to scroll to it
   else if (was && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

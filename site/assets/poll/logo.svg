@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+<rect x="2" y="2" width="316" height="116" rx="22" fill="#22272e" stroke="#fff" stroke-width="3"/>
+<g transform="translate(14 14)">
+<circle cx="46" cy="46" r="45" fill="#b80d2a"/>
+<g transform="rotate(-10 46 34)"><rect x="29" y="13" width="34" height="42" rx="4" fill="#fff"/><path d="M36 30l8 8 14-16" fill="none" stroke="#128c4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M18 50h56l-5 28H23Z" fill="#e3b14a"/><rect x="14" y="45" width="64" height="9" rx="4" fill="#f6d27c"/>
+</g>
+<g font-family="'Arial Black','Segoe UI Black',Roboto,Arial,sans-serif" font-weight="900">
+<text x="118" y="36" font-size="22" fill="#fff" textLength="184" lengthAdjust="spacingAndGlyphs">GOLDYBANA</text>
+<text x="118" y="75" font-size="38" fill="#e3b14a" textLength="184" lengthAdjust="spacingAndGlyphs">SUNDAY</text>
+<rect x="118" y="82" width="184" height="26" rx="6" fill="#b80d2a"/>
+<text x="210" y="102" font-size="22" fill="#fff" text-anchor="middle" letter-spacing="10">POLL</text>
+</g></svg>

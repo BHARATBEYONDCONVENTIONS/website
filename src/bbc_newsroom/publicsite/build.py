@@ -157,7 +157,7 @@ def pages(site: Path) -> int:
 def run(site: Path, out: Path) -> Path:
     if out.exists():
         shutil.rmtree(out)
-    shutil.copytree(site, out, ignore=shutil.ignore_patterns("*.md", "*.tmp"))
+    shutil.copytree(site, out, ignore=shutil.ignore_patterns("*.md", "*.tmp", "_preview*"))
     extras = out / "data" / "extras.json"
     if extras.exists():
         data = json.loads(extras.read_text(encoding="utf-8"))

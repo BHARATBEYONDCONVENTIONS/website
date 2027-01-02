@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2027-01-03",
+  "id": "2027-01-03-zimmedar",
+  "question": "राजस्थान की धीमी तरक्की का ज़िम्मेदार कौन? 🤔",
+  "questionEn": "Who is responsible for Rajasthan's slow progress?",
+  "options": [
+   "सरकार",
+   "प्रशासन",
+   "हम खुद",
+   "सब बराबर"
+  ],
+  "optionsEn": [
+   "Government",
+   "Administration",
+   "We ourselves",
+   "All equally"
+  ],
+  "images": [
+   "assets/poll/neta.jpg",
+   "assets/poll/afsar.jpg",
+   "assets/poll/khud.jpg",
+   "assets/poll/trio.jpg"
+  ],
+  "sorry": [
+   "assets/poll/neta-sad.jpg",
+   "assets/poll/afsar-sad.jpg",
+   "assets/poll/khud-sad.jpg",
+   "assets/poll/trio-sad.jpg"
+  ]
+ }
+]

@@ -49,6 +49,69 @@
 .gov a u{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);text-decoration:none}
 .gov a u img,.gov a u svg{width:32px;height:32px;object-fit:contain}
 .gov a span{flex:1}
+.poll{order:10;scroll-margin-top:170px;width:100%;max-width:660px;margin:0 auto;box-sizing:border-box;background:var(--navy);color:#fff;border:2px solid #e0b252;border-radius:16px;padding:12px 14px}
+.poll-top{display:flex;flex-direction:column;justify-content:center;min-height:210px;margin:-12px -14px 12px;padding:12px 158px 12px 14px;background:#e3b14a url(assets/goldybana-thinking.webp) right 0 bottom/auto 230px no-repeat;color:#22272e;border-radius:13px 13px 0 0}
+@media (max-width:420px){.poll-top{padding-right:110px;background-position:right -28px bottom 0;background-size:auto 210px}.poll .poll-top h3{font-size:1.55rem}}
+.poll h2{margin:0;font:800 .9rem/1.4 var(--head)}
+.poll h2 img{display:block;width:100%;max-width:240px;height:auto;margin-bottom:6px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.poll{border-width:3px;animation:poll-glow 1.8s ease-in-out infinite}
+@keyframes poll-glow{0%,100%{box-shadow:0 0 0 0 rgba(184,13,42,.75)}50%{box-shadow:0 0 0 9px rgba(184,13,42,0),0 0 26px 6px rgba(227,177,74,.85)}}
+@media (prefers-reduced-motion:reduce){.poll{animation:none;box-shadow:0 0 18px 3px rgba(227,177,74,.8)}}
+.poll h3{margin:6px 0 0;font:800 2rem/1.35 var(--head)}
+.poll h3 small{display:block;margin-top:4px;font:700 1rem/1.35 var(--head)}
+.poll ul{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0;padding:0}
+@media (max-width:560px){.poll ul:not(.pics){grid-template-columns:1fr}}
+.poll li button{position:relative;display:flex;justify-content:space-between;gap:10px;width:100%;overflow:hidden;font:700 1rem/1.4 var(--head);text-align:left;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 12px;cursor:pointer}
+.poll li button:disabled{cursor:default}
+/* a lit box goes round the four answers until one is picked; clockwise in the two-column grid */
+.poll li button:not(:disabled){animation:poll-turn 4s linear infinite}
+.poll .pics li:nth-child(2) button{animation-delay:1s}
+.poll .pics li:nth-child(4) button{animation-delay:2s}
+.poll .pics li:nth-child(3) button{animation-delay:3s}
+@keyframes poll-turn{0%,24%{border-color:#ffd66b;box-shadow:inset 0 0 0 3px #ffd66b,0 0 16px rgba(255,214,107,.9);background-color:rgba(255,214,107,.18)}25%,100%{border-color:rgba(255,255,255,.35);box-shadow:none;background-color:transparent}}
+@media (prefers-reduced-motion:reduce){.poll li button:not(:disabled){animation:none}}
+.poll li button[aria-pressed=true]{border-color:#e0b252;border-width:2px}
+.poll li button i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .8s}
+.poll li button span{position:relative}
+.poll .pics li button{flex-direction:column;justify-content:flex-start;gap:6px;height:100%;padding:6px;text-align:center}
+.poll li button img{position:relative;display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.poll .pics li button span:empty{display:none}
+/* the speech bubble sits inside the picture, beside the speaker, with its tail towards them */
+.poll .pics li button.sorry::before{content:"मुझे माफ़ करो\\A I'm Sorry";white-space:pre;position:absolute;z-index:1;right:9px;top:11px;background:#fff;color:#22272e;box-sizing:border-box;width:98px;border-radius:50%;padding:7px 2px;font:800 .72rem/1.35 var(--head);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.45);animation:poll-say .5s ease-out}
+.poll .pics li button.sorry::after{content:"";position:absolute;z-index:2;right:72px;top:49px;width:16px;height:16px;background:#fff;clip-path:polygon(45% 0,100% 20%,0 100%);animation:poll-say .5s ease-out}
+.poll .pics li:nth-child(3) button.sorry::before{right:auto;left:9px}
+.poll .pics li:nth-child(3) button.sorry::after{right:auto;left:72px;clip-path:polygon(0 20%,55% 0,100% 100%)}
+@media (max-width:480px){.poll .pics li button.sorry::before{right:7px;top:8px;width:72px;padding:5px 1px;font-size:.56rem}.poll .pics li button.sorry::after{right:54px;top:35px;width:12px;height:12px}.poll .pics li:nth-child(3) button.sorry::before{right:auto;left:7px}.poll .pics li:nth-child(3) button.sorry::after{right:auto;left:54px}}
+/* the pictures move: a slow zoom while waiting, then a fade-in and a small bow when they say sorry */
+.poll .pics li button:not(:disabled):not(.sorry) img{animation:poll-zoom 6s ease-in-out infinite alternate}
+.poll .pics li button.sorry img{transform-origin:50% 100%;animation:poll-fade .6s ease-out,poll-bow 2.4s ease-in-out .6s infinite}
+@keyframes poll-zoom{from{transform:scale(1);clip-path:inset(0 round 8px)}to{transform:scale(1.08);clip-path:inset(3.7% round 8px)}}
+@keyframes poll-fade{from{opacity:.15}}
+@keyframes poll-bow{0%,55%,100%{transform:perspective(420px) rotateX(0)}28%{transform:perspective(420px) rotateX(-13deg)}}
+@media (prefers-reduced-motion:reduce){.poll .pics li button img{animation:none!important}}
+.poll .pics.picked li:not(.me){display:none}
+.poll .pics.picked li.me{grid-column:1/-1;animation:poll-grow .6s ease-out}
+.poll .pics.picked li.me button{animation:none}
+.poll .pics.picked li.me button>span{font-size:1.25rem}
+.poll .pics.picked li.me button.sorry::before{width:170px;right:18px;top:20px;padding:14px 4px;font-size:1.15rem}
+.poll .pics.picked li.me button.sorry::after{right:134px;top:90px;width:28px;height:28px}
+.poll .pics.picked li.me:nth-child(3) button.sorry::before{right:auto;left:18px}
+.poll .pics.picked li.me:nth-child(3) button.sorry::after{right:auto;left:134px}
+@media (max-width:480px){.poll .pics.picked li.me button.sorry::before{width:124px;right:12px;top:14px;padding:10px 2px;font-size:.82rem}.poll .pics.picked li.me button.sorry::after{right:96px;top:66px;width:20px;height:20px}.poll .pics.picked li.me:nth-child(3) button.sorry::before{right:auto;left:12px}.poll .pics.picked li.me:nth-child(3) button.sorry::after{right:auto;left:96px}}
+.poll .poll-choose[hidden]{display:none}
+@keyframes poll-grow{from{transform:scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.poll .pics.picked li.me{animation:none}}
+.poll .pics li:nth-child(4) button.sorry::before{content:"हमें माफ़ करो\\A We are sorry"}
+.poll .pics li:nth-child(3) button.sorry::before{content:"अब तो सुधर जा!\\A Mend your ways!"}
+@keyframes poll-say{from{transform:scale(.3);opacity:0}}
+.poll p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 0;font-size:.82rem}
+.poll .poll-choose{justify-content:center;margin:0 0 10px;font:800 1.35rem/1.3 var(--head);color:#ffd66b}
+.poll-left{display:inline-block;background:#e3b14a;color:#22272e;border-radius:999px;padding:3px 10px;margin-left:4px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.poll p a{background:#128c4a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none}
+.poll form{display:flex;flex-direction:column;gap:6px;margin:10px 0 0}
+.poll label{font-weight:700;font-size:.92rem}
+.poll textarea{box-sizing:border-box;width:100%;font:inherit;font-size:1rem;border:0;border-radius:10px;padding:8px 10px;resize:vertical;color:#22272e;background:#fff}
+.poll form button{align-self:flex-end;font:800 .9rem var(--head);color:#22272e;background:#e0b252;border:0;border-radius:999px;padding:6px 18px;cursor:pointer}
 .dd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
 .dd>b{display:block;font:800 1.15rem/1.5 var(--head)}
 .dd-sun{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 8px;font-weight:700}
@@ -325,6 +388,145 @@
   COVERS.gov = `<rect width="120" height="90" fill="#1f6f5f"/><g fill="#fff"><path d="M60 12 96 30H24z"/></g><path d="M60 12V2" stroke="#fff" stroke-width="1.5"/><g class="flag"><path d="M60 2h17l-4 4.5 4 4.5H60z" fill="#e0b252"/></g><g class="pillars" fill="#fff"><rect x="30" y="34" width="8" height="30"/><rect x="47" y="34" width="8" height="30"/><rect x="65" y="34" width="8" height="30"/><rect x="82" y="34" width="8" height="30"/><rect x="26" y="66" width="68" height="6"/><rect x="21" y="75" width="78" height="6"/></g><circle class="beat" cx="60" cy="24" r="4" fill="#e0b252"/>`;
   box.append(gov);
   opener("gov", "सरकारी सेवाएँ", 6, gov).textContent = "सीधे लिंक";
+
+  // Goldybana Sunday Poll: one question from data/poll.json; votes are totalled by workers/poll. Hidden until that has an address.
+  const POLL_API = "https://bbc-poll.bharatbeyond.workers.dev/";
+  (async () => {
+    if (!POLL_API) return;
+    const archive = async (past, preview) => {
+      const list = document.getElementById("polls-list");
+      if (!past.length || !list) return;
+      document.getElementById("polls-link").hidden = false;
+      for (const p of [...past].reverse()) {
+        let counts = null;
+        if (preview) counts = [12, 7, 21, 10]; // sample numbers, only for the check view
+        else try { counts = (await (await fetch(`${POLL_API}?poll=${p.id}`)).json()).counts; } catch {}
+        const total = (counts || []).reduce((a, b) => a + b, 0), best = Math.max(0, ...(counts || []));
+        const rows = p.options.map((text, i) => {
+          const share = total ? Math.round((counts[i] || 0) * 100 / total) : 0;
+          return el("li", { className: best && counts[i] === best ? "won" : "" },
+            p.images?.[i] ? el("img", { src: p.images[i], alt: "", loading: "lazy" }) : el("i"),
+            el("span", { textContent: p.optionsEn?.[i] ? `${text} / ${p.optionsEn[i]}` : text }),
+            el("b", { textContent: total ? `${share}%` : "" }), el("em", { style: `width:${share}%` }));
+        });
+        const date = new Date(`${p.date}T12:00:00+05:30`).toLocaleDateString("hi-IN", { day: "numeric", month: "long", year: "numeric" });
+        list.append(el("article", { className: "poll-past" }, el("time", { textContent: preview ? `${date} · नमूना आँकड़े` : date }),
+          el("h3", { textContent: p.question }), el("ul", {}, ...rows),
+          el("p", { textContent: total ? `कुल वोट: ${total}` : counts ? "कोई वोट नहीं आया" : "नतीजा अभी नहीं मिल सका" })));
+      }
+    };
+    // Sunday only, India time: voting from 10 AM to 2 PM, then the result for the rest of the day
+    const ist = new Date(Date.now() + 19800000), hour = ist.getUTCHours();
+    // on this computer only, ?poll=open shows it on any day, to check how it looks
+    const check = location.hostname === "localhost" && new URLSearchParams(location.search).get("poll") === "open";
+    const today = ist.toISOString().slice(0, 10);
+    const closed = !check && hour >= 14;
+    let q, counts = [];
+    try {
+      const polls = await fetchJson("data/polls.json");
+      // finished polls move to the पोल tab once their Sunday is over (?poll=past shows that on this computer)
+      const preview = location.hostname === "localhost" && new URLSearchParams(location.search).get("poll") === "past";
+      archive(polls.filter((p) => preview || p.date < today), preview);
+      q = check ? polls[polls.length - 1] : polls.find((p) => p.date === today);
+      if (!q || (!check && hour < 10) || preview) return;
+      if (closed) {
+        counts = (await (await fetch(`${POLL_API}?poll=${q.id}`)).json()).counts;
+        if (!Array.isArray(counts)) return;
+      }
+    } catch { return; }
+    const key = `poll:${q.id}`;
+    let mine = check ? null : saved(key);
+    const poll = document.createElement("section");
+    poll.className = "poll";
+    poll.id = "poll";
+    const list = el("ul"), note = el("span");
+    const total = counts.reduce((a, b) => a + b, 0), best = Math.max(0, ...counts);
+    const percent = (i) => (total ? Math.round((counts[i] || 0) * 100 / total) : 0);
+    const winners = q.options.filter((_, i) => best && counts[i] === best).join(", ");
+    const message = closed
+      ? `🗳️ Goldybana Sunday Poll: नतीजा\n${q.question}\n${q.options.map((text, i) => `${text}: ${percent(i)}%`).join("\n")}\nकुल वोट: ${total}\nhttps://bharatbeyond.news/#poll`
+      : `🗳️ Goldybana Sunday Poll\n${q.question}\n${q.questionEn || ""}\nआज दोपहर 2 बजे तक वोट करें: https://bharatbeyond.news/#poll`;
+    const send = el("a", { target: "_blank", rel: "noopener", textContent: closed ? "नतीजा WhatsApp पर भेजें" : "WhatsApp पर शेयर करें",
+      href: `https://wa.me/?text=${encodeURIComponent(message)}` });
+    const draw = () => {
+      const picked = Boolean(q.images) && !closed && mine !== null;
+      list.classList.toggle("picked", picked);
+      const choose = list.parentNode?.querySelector(".poll-choose");
+      if (choose) choose.hidden = picked;
+      [...list.children].forEach((li, i) => {
+        li.classList.toggle("me", mine === i);
+        const button = li.firstChild;
+        button.disabled = closed || mine !== null;
+        button.setAttribute("aria-pressed", String(closed ? best > 0 && counts[i] === best : mine === i));
+        const picture = button.querySelector("img");
+        if (picture) {
+          picture.src = q.sorry?.[i] && mine === i ? q.sorry[i] : q.images[i];
+          button.classList.toggle("sorry", mine === i);
+        }
+        button.children[0].style.width = closed ? `${percent(i)}%` : "0";
+        button.lastChild.textContent = closed ? `${percent(i)}%` : "";
+      });
+      note.textContent = closed ? (total ? `🏆 ${winners} · कुल वोट: ${total}` : "इस बार कोई वोट नहीं आया")
+        : mine === null ? "दोपहर 2 बजे तक अपना जवाब चुनें" : "धन्यवाद! नतीजा दोपहर 2 बजे";
+    };
+    list.classList.toggle("pics", Boolean(q.images));
+    (q.sorry || []).forEach((src) => { new Image().src = src; });
+    q.options.forEach((text, i) => {
+      const button = el("button", { type: "button" }, el("i"), el("span", { textContent: q.optionsEn?.[i] ? `${text} / ${q.optionsEn[i]}` : text }), el("span"));
+      if (q.images?.[i]) button.insertBefore(el("img", { src: q.images[i], alt: "" }), button.children[1]);
+      button.onclick = async () => {
+        button.disabled = true;
+        try {
+          if (!check) { // the check view on this computer only shows what picking looks like; nothing is counted
+            const reply = await fetch(POLL_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ poll: q.id, choice: i }) });
+            if (!reply.ok) throw new Error(reply.status);
+            try { localStorage.setItem(key, String(i)); } catch {}
+          }
+          mine = i;
+          draw();
+        } catch { button.disabled = false; note.textContent = "वोट दर्ज नहीं हुआ, फिर कोशिश करें"; }
+      };
+      list.append(el("li", {}, button));
+    });
+    poll.append(el("h2", {}, el("img", { src: "assets/poll/logo.svg", alt: "Goldybana Sunday Poll", width: 320, height: 120 }), el("span", { textContent: closed ? "🏆 नतीजा" : "🗳️ आज दोपहर 2 बजे तक वोट करें" })), el("h3", { textContent: q.question }, el("small", { textContent: q.questionEn || "", lang: "en" })), list);
+    if (!closed) list.before(el("p", { className: "poll-choose", textContent: "👇 चुनें / Choose 👇" }));
+    poll.prepend(el("div", { className: "poll-top" }, poll.children[0], poll.children[1]));
+    // every poll has a box for the reader's own idea; it goes to the desk only, once from each phone
+    if (!closed) {
+      const form = el("form"), text = el("textarea", { id: "poll-idea", rows: 2, maxLength: 300, required: true, placeholder: "यहाँ लिखें… (नाम या नंबर न लिखें)" });
+      const button = el("button", { type: "submit", textContent: "सुझाव भेजें" });
+      const thanks = () => form.replaceChildren(el("label", { textContent: "✅ आपका सुझाव हम तक पहुँच गया। धन्यवाद!" }));
+      form.append(el("label", { htmlFor: "poll-idea", textContent: "✍️ अपना सुझाव लिखें" }), text, button);
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        if (!text.value.trim()) return;
+        button.disabled = true;
+        try {
+          const reply = await fetch(POLL_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ poll: q.id, text: text.value }) });
+          if (!reply.ok) throw new Error(reply.status);
+          try { localStorage.setItem(`${key}:idea`, "1"); } catch {}
+          thanks();
+        } catch { button.disabled = false; button.textContent = "नहीं पहुँचा, फिर भेजें"; }
+      };
+      if (saved(`${key}:idea`)) thanks();
+      poll.append(form);
+    }
+    // the time left, beside the note; at 2 PM the page reloads to show the result
+    const left = el("b", { className: "poll-left" });
+    if (!closed) {
+      const tick = () => {
+        const s = Math.ceil(((14 * 3600000 - ((Date.now() + 19800000) % 86400000) + 86400000) % 86400000) / 1000);
+        left.textContent = `⏳ ${[s / 3600, (s / 60) % 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":")}`;
+        if (s <= 1 && !check) { clearInterval(timer); setTimeout(() => location.reload(), 2000); }
+      };
+      const timer = setInterval(tick, 1000);
+      tick();
+    }
+    poll.append(el("p", {}, el("span", {}, note, " ", left), send));
+    box.append(poll);
+    draw();
+    if (location.hash === "#poll") poll.scrollIntoView();
+  })();
 
   // अंक ज्योतिष: the number of today's date against the reader's मूलांक, by the planets' traditional friendships.
   // The lines below are our own.
