@@ -421,3 +421,4 @@ body.page-polls .ticker,body.page-polls main>:not(#polls){display:none!important
 .poll-past li img{grid-row:span 2;width:56px;height:42px;object-fit:cover;border-radius:8px}.poll-past li i{grid-row:span 2}
 .poll-past li em{grid-column:2/-1;height:8px;border-radius:4px;background:#8d95a0;min-width:2px}.poll-past li.won em{background:#ffd66b}.poll-past li.won span,.poll-past li.won b{color:#ffd66b}
 .poll-past p{margin:4px 0 0;font-weight:700}
+.foot-links a{display:inline-flex;align-items:center;gap:7px}.foot-links svg{width:17px;height:17px;flex:none}

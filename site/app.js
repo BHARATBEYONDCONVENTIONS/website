@@ -462,7 +462,7 @@ async function loadSocial() {
   }));
   const wa = profiles.find((p) => p[0] === "WhatsApp");
   if (wa) { $("wa-link").href = wa[2].href; $("wa-band").hidden = false; }
-  $("foot-links").replaceChildren(...profiles.map(([name, , url]) => link(url, name)));
+  $("foot-links").replaceChildren(...profiles.map(([name, , url]) => { const a = link(url, ""); a.append(icon(name), name); return a; }));
 }
 
 $("year").textContent = new Date().getFullYear();
