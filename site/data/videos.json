@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:51:56+00:00",
+ "updated": "2027-01-02T09:56:11+00:00",
  "videos": [
   {
    "id": "vQOdQYeWMbc",
@@ -2881,12 +2881,12 @@
   "khabarmach": [
    {
     "id": "YIttftdTjOo",
-    "published": "2027-01-02T09:43:37+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
     "headline": "पश्चिम बंगाल के नदिया में मारपीट का आरोप! चर्च के पास युवकों से भिड़ंत",
-    "programme": null,
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T09:43:37+00:00",
+    "place": null,
+    "summary": "",
     "thumb": "YIttftdTjOo.jpg",
     "frames": [
      "YIttftdTjOo-1.jpg",
@@ -2896,12 +2896,12 @@
    },
    {
     "id": "OsNOzCoYjR0",
-    "published": "2027-01-02T09:43:34+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
     "headline": "जमशेदपुर में मामूली टक्कर पर बवाल! युवती पर मारपीट का आरोप",
-    "programme": null,
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T09:43:34+00:00",
+    "place": null,
+    "summary": "",
     "thumb": "OsNOzCoYjR0.jpg",
     "frames": [
      "OsNOzCoYjR0-1.jpg",
@@ -2985,6 +2985,36 @@
     ]
    },
    {
+    "id": "jQzFAPSnwNw",
+    "headline": "ईरान-सऊदी तनाव से तेल बाजार में हलचल! क्या महंगी होगी दुनिया?",
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T07:56:48+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "jQzFAPSnwNw.jpg",
+    "frames": [
+     "jQzFAPSnwNw-1.jpg",
+     "jQzFAPSnwNw-2.jpg",
+     "jQzFAPSnwNw-3.jpg"
+    ]
+   },
+   {
+    "id": "8hk2XT1N6oA",
+    "headline": "नई सड़क बनी नहीं, फावड़ा लेकर ब्रेकर बनाने पहुँच गए!",
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T07:56:47+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "8hk2XT1N6oA.jpg",
+    "frames": [
+     "8hk2XT1N6oA-1.jpg",
+     "8hk2XT1N6oA-2.jpg",
+     "8hk2XT1N6oA-3.jpg"
+    ]
+   },
+   {
     "id": "ZXyFZGRNzCI",
     "published": "2027-01-02T07:45:40+00:00",
     "summary": "",
@@ -3027,36 +3057,6 @@
      "VEUDJ9ZQkTI-1.jpg",
      "VEUDJ9ZQkTI-2.jpg",
      "VEUDJ9ZQkTI-3.jpg"
-    ]
-   },
-   {
-    "id": "eNc2myVY9rU",
-    "published": "2027-01-02T07:38:19+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
-    "headline": "माही का पानी पहुंचेगा कांठल के 15 हजार बीघा खेतों तक!",
-    "programme": null,
-    "thumb": "eNc2myVY9rU.jpg",
-    "frames": [
-     "eNc2myVY9rU-1.jpg",
-     "eNc2myVY9rU-2.jpg",
-     "eNc2myVY9rU-3.jpg"
-    ]
-   },
-   {
-    "id": "7Os45Coy1uU",
-    "headline": "मुंबई के लोअर परेल में DJ जुलूस पर बवाल! पुलिस ने किया लाठीचार्ज",
-    "short": false,
-    "views": 10,
-    "published": "2027-01-02T07:32:27+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "7Os45Coy1uU.jpg",
-    "frames": [
-     "7Os45Coy1uU-1.jpg",
-     "7Os45Coy1uU-2.jpg",
-     "7Os45Coy1uU-3.jpg"
     ]
    }
   ],
@@ -5029,7 +5029,6 @@
   "ZXyFZGRNzCI": "डूंगरपुर के बेणेश्वर पुल से स्थानीय लोगों और श्रद्धालुओं की Connectivity बेहतर होने की उम्मीद।",
   "6eP39SXI7NA": "गोरखपुर के नौका विहार में न्यू ईयर सेलिब्रेशन के दौरान घुड़सवारी कर रही लड़कियों पर कुछ युवकों के सीटी बजाने और अभद्र व्यवहार का वीडियो सामने आया है। सवाल है—क्या यही है हमारी तहज़ीब और सम्मान?",
   "VEUDJ9ZQkTI": "₹12.72 करोड़ की योजना से बच्चों को मिलेंगी बेहतर सुविधाएं। अब जरूरी है पौष्टिक भोजन, Staff और सुरक्षित माहौल।",
-  "eNc2myVY9rU": "₹116 करोड़ की सिंचाई योजना से किसानों को मिलेगी राहत। अब इंतजार जमीन पर काम शुरू होने का।",
   "BuJkQcW_5NM": "2011 में रतलाम-बांसवाड़ा-डूंगरपुर रेलवे लाइन का समझौता हुआ था। 15 साल बाद भी बांसवाड़ा के लोगों का ट्रेन का इंतजार जारी है।\n\nअब मंदसौर-बांसवाड़ा और नीमच-नंदुरबार रेलवे लाइन को लेकर भी नई तैयारियां चल रही हैं। लेकिन रेलवे प्रोजेक्ट की वास्तविक स्थिति क्या है? जमीन अधिग्रहण कितना हुआ? सर्वे, DPR और निर्माण की मंजूरी में क्या अंतर है?\n\nबांसवाड़ा के रेलवे प्रोजेक्ट की पूरी कहानी, आंकड़ों और तथ्यों के साथ समझिए ईशा सिंह के साथ The Deep Dive में।",
   "VSJ67PgazQ8": "बारां में जीत को लेकर बसपा प्रदेश अध्यक्ष सुमरत सिंह का बड़ा बयान। नरेश मीणा की भूमिका पर देखिए Bharat Beyond Conventions का एक्सक्लूसिव इंटरव्यू।",
   "8UFmllFG2YM": "राजस्थान की राजनीति में सांसद राजकुमार रौत का अगला सियासी कदम क्या होगा? बीजेपी या कांग्रेस, किसके साथ बनेगा राजनीतिक गठबंधन? इन तमाम सवालों पर देखिए कृष्ण कुमार जानू का खास इंटरव्यू।",
@@ -5158,9 +5157,9 @@
   "vQOdQYeWMbc",
   "SBuZk1orntI",
   "I7aTLQfIAis",
+  "YIttftdTjOo",
+  "OsNOzCoYjR0",
   "7ipV4uUWiH0",
-  "f5FwzGChZWI",
-  "4sjwbWzJgAw",
   "YIttftdTjOo",
   "OsNOzCoYjR0",
   "x8bBUi8RHCA"
