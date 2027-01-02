@@ -41,7 +41,30 @@
 .wx-hours li strong{font-size:1rem}
 .wx-hours li span{font-size:.74rem;white-space:nowrap}
 .wx-hours li{padding:6px 1px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;order:0;width:100%;max-width:660px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;order:0;width:100%;max-width:1200px;margin:0 auto}
+@media (max-width:560px){.tiles{gap:6px}.tile b{font-size:clamp(.8rem,3.7vw,1.1rem)!important;white-space:normal!important;line-height:1.25!important}.tile small{font-size:.74rem!important}}
+.save{grid-row:2;grid-column:2;order:9;justify-self:center;text-align:center;font-size:clamp(.74rem,3.2vw,.9rem);font-weight:700;line-height:1.35;color:var(--text-accent);border:1px solid var(--line);border-radius:999px;background:var(--card);padding:5px 10px;text-decoration:none}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}.tile.send-tile{order:5!important}.tile.day-tile{order:4!important}.tile.gov-tile{order:6!important}.save{grid-row:3!important}}
+.nums .gov a{justify-content:space-between}
+.gov a u{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);text-decoration:none}
+.gov a u img,.gov a u svg{width:32px;height:32px;object-fit:contain}
+.gov a span{flex:1}
+.dd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.dd>b{display:block;font:800 1.15rem/1.5 var(--head)}
+.dd-sun{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 8px;font-weight:700}
+.dd h3{margin:8px 0 4px;font:800 1rem/1.4 var(--head);color:var(--text-accent)}
+.dd ul{list-style:none;margin:0;padding:0}
+.dd li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);line-height:1.4}
+.dd li time{flex:none;min-width:5.6em;font-weight:800}
+.nums{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.nums>b{font:800 1.1rem/1.5 var(--head)}
+.nums ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;list-style:none;margin:6px 0 0;padding:0}
+.nums a{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink);text-decoration:none;line-height:1.35}
+.nums a strong{flex:none;min-width:3.4em;font:800 1.5rem/1.3 var(--head);color:var(--text-accent)}
+.nums a span{flex:1;font-weight:700}
+.nums a i{flex:none;font-style:normal}
+.nums p{margin:8px 0 0;font-size:.72rem;color:var(--muted);text-align:right}
+.nums p a{display:inline;border:0;padding:0;color:inherit;text-decoration:underline}
 .tile{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:center;text-decoration:none;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
 .tile:active{transform:scale(.97)}
 .tile[aria-expanded=true]{border-color:#e0b252;box-shadow:0 0 0 3px rgba(224,178,82,.35)}
@@ -54,13 +77,30 @@
 .tile .near{animation:tile-drift 5s ease-in-out infinite}
 .tile .far{animation:tile-drift 7s ease-in-out infinite reverse}
 .tile .drop{animation:tile-rain 1.1s linear infinite;opacity:0}
+.tile .shake{animation:tile-shake 1.8s ease-in-out infinite;transform-origin:60px 30px}
+.tile .wave{animation:tile-wave 1.8s ease-out infinite;opacity:0}
+.tile .w2{animation-delay:.25s}
+.tile .beat{animation:tile-beat 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tile .swing{animation:tile-swing 2.4s ease-in-out infinite;transform-origin:60px 9px}
+.tile .twinkle{animation:tile-wave 1.6s ease-in-out infinite}
+.tile .flag{animation:tile-flag 1.2s ease-in-out infinite;transform-origin:60px 6px}
+.tile .pillars rect:nth-child(-n+4){animation:tile-rise 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.tile .pillars rect:nth-child(2){animation-delay:.15s}.tile .pillars rect:nth-child(3){animation-delay:.3s}.tile .pillars rect:nth-child(4){animation-delay:.45s}
+@keyframes tile-shake{0%,40%,100%{transform:rotate(0)}5%,15%,25%,35%{transform:rotate(-11deg)}10%,20%,30%{transform:rotate(11deg)}}
+@keyframes tile-wave{0%,100%{opacity:0}30%,60%{opacity:1}}
+@keyframes tile-beat{50%{transform:scale(1.18)}}
+@keyframes tile-swing{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+@keyframes tile-flag{50%{transform:skewY(9deg) scaleX(.86)}}
+@keyframes tile-rise{0%{transform:scaleY(.25)}30%,100%{transform:scaleY(1)}}
+.tile .cell{animation:tile-cell 2.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tile-cell{0%,30%,100%{transform:scale(1);filter:none}12%{transform:scale(1.18);filter:brightness(1.9)}}
 @keyframes tile-spin{to{transform:rotate(360deg)}}
 @keyframes tile-drift{50%{transform:translateX(9px)}}
 @keyframes tile-rain{0%{opacity:0;transform:translateY(-6px)}40%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
 @keyframes tile-flash{50%{opacity:.3}}
 @keyframes tile-line{from{opacity:0}}
 @keyframes tile-ring{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-8deg)}93%{transform:rotate(6deg)}}
-@media (prefers-reduced-motion:reduce){.tile,.tile small,.tile .line,.tile .ring,.tile .rays,.tile .near,.tile .far,.tile .drop{animation:none;transition:none}}`;
+@media (prefers-reduced-motion:reduce){.tile,.tile small,.tile .line,.tile .ring,.tile .rays,.tile .near,.tile .far,.tile .drop,.tile .shake,.tile .wave,.tile .beat,.tile .swing,.tile .twinkle,.tile .flag,.tile .pillars rect,.tile .cell{animation:none!important;transition:none}}`;
   document.head.append(style);
 
   const box = document.createElement("div");
@@ -72,12 +112,13 @@
 
   // drawn covers, so there is no picture to download
   const COVERS = {
+    nums: `<rect width="120" height="90" fill="#b90526"/><g fill="none" stroke="#ffd878" stroke-width="2.5" stroke-linecap="round"><path class="wave" d="M83 17a16 16 0 0 1 0 22"/><path class="wave w2" d="M90 11a26 26 0 0 1 0 34"/><path class="wave" d="M37 17a16 16 0 0 0 0 22"/><path class="wave w2" d="M30 11a26 26 0 0 0 0 34"/></g><g class="shake"><path transform="translate(40 8) scale(1.7)" fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1z"/></g><text class="beat" x="60" y="77" font-family="sans-serif" font-weight="800" font-size="24" text-anchor="middle" fill="#ffd878">112</text>`,
     wx: `<rect width="120" height="90" fill="#2f7fc1"/><g class="rays" fill="#ffd24a"><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(0 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(45 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(90 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(135 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(180 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(225 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(270 76 34)"/><rect x="74.5" y="3" width="3" height="8" rx="1.5" transform="rotate(315 76 34)"/></g><circle cx="76" cy="34" r="19" fill="#ffd24a"/><g class="far" fill="#cfe4f5"><path transform="translate(62 2) scale(.5)" d="M28 70a15 15 0 0 1 4-29 20 20 0 0 1 38-2 16 16 0 0 1 2 31z"/></g><g stroke="#bfe3ff" stroke-width="3" stroke-linecap="round"><path class="drop" style="animation-delay:0.00s" d="M36 72l-3 8"/><path class="drop" style="animation-delay:0.35s" d="M50 72l-3 8"/><path class="drop" style="animation-delay:0.70s" d="M64 72l-3 8"/></g><path class="near" d="M28 70a15 15 0 0 1 4-29 20 20 0 0 1 38-2 16 16 0 0 1 2 31z" fill="#fff"/>`,
     send: `<rect width="120" height="90" fill="#128c4a"/><g class="ring"><g transform="translate(30 15) scale(2.5)"><path fill="#25d366" stroke="#fff" stroke-width="1.6" d="M3.5 20.5l1.3-4.4a8.5 8.5 0 1 1 3.2 3.2z"/><path fill="#fff" d="M9 7.5c.4 0 .7 0 .9.5l.8 1.9-.8 1.1c.8 1.6 1.9 2.7 3.6 3.5l.9-1.1 2 .9c0 1.2-.9 2.1-2.1 2.1-3.3-.2-7.1-4-7.1-6.9 0-.9.8-2 1.8-2z"/></g></g>`,
-    ank: `<rect width="120" height="90" fill="#4a0a1c"/><g font-family="sans-serif" font-weight="800" font-size="16" text-anchor="middle"><rect x="25" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="26" fill="#ffd878">4</text><rect x="49" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="60" y="26" fill="#ffd878">9</text><rect x="73" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="26" fill="#ffd878">2</text><rect x="25" y="34" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="51" fill="#ffd878">3</text><rect x="49" y="34" width="22" height="23" rx="5" fill="#e0b252" stroke="#e0b252" stroke-width="1"/><text x="60" y="51" fill="#3b0816">5</text><rect x="73" y="34" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="51" fill="#ffd878">7</text><rect x="25" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="76" fill="#ffd878">8</text><rect x="49" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="60" y="76" fill="#ffd878">1</text><rect x="73" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="76" fill="#ffd878">6</text></g><g fill="#ffd878"><path d="M11 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M108 58l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><circle cx="106" cy="20" r="2"/><circle cx="14" cy="70" r="2"/></g>`,
+    ank: `<rect width="120" height="90" fill="#4a0a1c"/><g font-family="sans-serif" font-weight="800" font-size="16" text-anchor="middle"><g class="cell" style="animation-delay:0.9s"><rect x="25" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="26" fill="#ffd878">4</text></g><g class="cell" style="animation-delay:2.4s"><rect x="49" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="60" y="26" fill="#ffd878">9</text></g><g class="cell" style="animation-delay:0.3s"><rect x="73" y="9" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="26" fill="#ffd878">2</text></g><g class="cell" style="animation-delay:0.6s"><rect x="25" y="34" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="51" fill="#ffd878">3</text></g><g class="cell" style="animation-delay:1.2s"><rect x="49" y="34" width="22" height="23" rx="5" fill="#e0b252" stroke="#e0b252" stroke-width="1"/><text x="60" y="51" fill="#3b0816">5</text></g><g class="cell" style="animation-delay:1.8s"><rect x="73" y="34" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="51" fill="#ffd878">7</text></g><g class="cell" style="animation-delay:2.1s"><rect x="25" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="36" y="76" fill="#ffd878">8</text></g><g class="cell" style="animation-delay:0.0s"><rect x="49" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="60" y="76" fill="#ffd878">1</text></g><g class="cell" style="animation-delay:1.5s"><rect x="73" y="59" width="22" height="23" rx="5" fill="#6b1228" stroke="#e0b252" stroke-width="1"/><text x="84" y="76" fill="#ffd878">6</text></g></g><g fill="#ffd878"><path class="twinkle" d="M11 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="twinkle w2" d="M108 58l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><circle class="twinkle w2" cx="106" cy="20" r="2"/><circle class="twinkle" cx="14" cy="70" r="2"/></g>`,
   };
   const tile = (el, kind, title, order) => {
-    el.className = "tile";
+    el.className = `tile ${kind}-tile`;
     el.style.order = order;
     el.innerHTML = `<svg viewBox="0 0 120 90" aria-hidden="true">${COVERS[kind]}</svg><b>${title}</b><small></small>`;
     tiles.append(el);
@@ -164,7 +205,9 @@
       if (!w) return failed();
       const far = ([, a, o]) => (a - lat) ** 2 + ((o - lon) * Math.cos(lat * Math.PI / 180)) ** 2;
       const town = TOWNS.reduce((best, t) => (far(t) < far(best) ? t : best));
-      const name = far(town) < 1 ? `${town[0]} के पास` : "आपकी जगह";
+      // within about 10 km it is that town; within about 110 km, near it
+      const place = far(town) < 0.01 ? town[0] : far(town) < 1 ? `${town[0]} के पास` : "";
+      const name = place || "आपकी जगह";
       here = true;
       body.innerHTML = `<div class="wx-here"><i aria-hidden="true">${icon(w.code)}</i><strong>${Math.round(w.temp)}°</strong><span>📍 ${name}<small>${words(w.code)}</small></span></div>`;
       if (w.day.length) {
@@ -175,7 +218,7 @@
         body.insertAdjacentHTML("beforeend", `<p class="wx-day"><span>अगले 24 घंटे</span><span>अधिकतम ${Math.round(Math.max(...temps))}° · न्यूनतम ${Math.round(Math.min(...temps))}°</span></p><ul class="wx-hours">${steps.join("")}</ul>`);
       }
       button.textContent = "सभी शहर देखें";
-      wxNote.textContent = `आपके यहाँ ${Math.round(w.temp)}°`;
+      wxNote.textContent = `${place || "आपके यहाँ"} ${Math.round(w.temp)}°`;
       try { localStorage.setItem("wx-here", "1"); } catch {}
     }, failed, { maximumAge: 1800000, timeout: 10000 });
   }
@@ -194,6 +237,94 @@
   try { chosen = localStorage.getItem("wx-here") === "1"; } catch {}
   if (chosen) mine(cities);
   else cities();
+
+  // इमरजेंसी नंबर्स: as listed on police.rajasthan.gov.in, checked 2 Jan 2027
+  const nums = document.createElement("section");
+  nums.className = "nums";
+  nums.setAttribute("aria-label", "इमरजेंसी नंबर्स");
+  const NUMBERS = [["112", "आपातकाल: पुलिस व मदद"], ["101", "फायर ब्रिगेड (दमकल)"], ["108", "आपातकालीन सेवा"], ["102", "एम्बुलेंस"],
+    ["1090", "गरिमा हेल्पलाइन (महिला)"], ["1098", "चाइल्ड हेल्पलाइन"], ["1930", "साइबर ठगी की शिकायत"], ["181", "राजस्थान संपर्क (सरकारी शिकायत)"]];
+  nums.innerHTML = `<b>इमरजेंसी नंबर्स</b><ul>${NUMBERS.map(([n, what]) => `<li><a href="tel:${n}"><strong>${n}</strong><span>${what}</span><i aria-hidden="true">📞</i></a></li>`).join("")}</ul><p>स्रोत: <a href="https://police.rajasthan.gov.in/" target="_blank" rel="noopener">राजस्थान पुलिस</a></p>`;
+  box.append(nums);
+  opener("nums", "इमरजेंसी नंबर्स", 4, nums).textContent = "एक टैप में कॉल";
+
+  // आज का दिन: the date, sunrise and sunset at Banswara, fixed national days, and the desk's approved dates
+  const DAYS = { "1-9": "प्रवासी भारतीय दिवस", "1-10": "विश्व हिंदी दिवस", "1-12": "राष्ट्रीय युवा दिवस", "1-15": "सेना दिवस", "1-23": "पराक्रम दिवस",
+    "1-24": "राष्ट्रीय बालिका दिवस", "1-25": "राष्ट्रीय मतदाता दिवस", "1-26": "गणतंत्र दिवस", "1-30": "शहीद दिवस", "2-4": "विश्व कैंसर दिवस", "2-28": "राष्ट्रीय विज्ञान दिवस",
+    "3-8": "अंतरराष्ट्रीय महिला दिवस", "3-22": "विश्व जल दिवस", "3-23": "शहीद दिवस", "3-30": "राजस्थान दिवस", "4-7": "विश्व स्वास्थ्य दिवस", "4-14": "आंबेडकर जयंती",
+    "4-22": "पृथ्वी दिवस", "5-1": "मज़दूर दिवस", "5-31": "तंबाकू निषेध दिवस", "6-5": "विश्व पर्यावरण दिवस", "6-21": "अंतरराष्ट्रीय योग दिवस", "7-1": "डॉक्टर्स डे",
+    "7-11": "विश्व जनसंख्या दिवस", "8-9": "विश्व आदिवासी दिवस", "8-15": "स्वतंत्रता दिवस", "8-29": "राष्ट्रीय खेल दिवस", "9-5": "शिक्षक दिवस", "9-14": "हिंदी दिवस",
+    "10-2": "गांधी जयंती", "10-31": "राष्ट्रीय एकता दिवस", "11-14": "बाल दिवस", "11-26": "संविधान दिवस", "12-1": "विश्व एड्स दिवस", "12-10": "मानवाधिकार दिवस",
+    "2-21": "अंतरराष्ट्रीय मातृभाषा दिवस", "4-18": "विश्व धरोहर दिवस", "6-26": "नशा निरोध दिवस", "9-8": "विश्व साक्षरता दिवस", "11-7": "राष्ट्रीय कैंसर जागरूकता दिवस",
+    "11-10": "राष्ट्रीय शिक्षा दिवस", "12-2": "राष्ट्रीय प्रदूषण नियंत्रण दिवस", "12-14": "राष्ट्रीय ऊर्जा संरक्षण दिवस", "12-26": "वीर बाल दिवस" };
+  // today's date in India, whatever the reader's clock zone
+  const ist = new Date(Date.now() + 19800000);
+  const [Y, M, D] = [ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()];
+  // the standard sunrise equation, good to a couple of minutes
+  function sun(lat, lon) {
+    const rad = Math.PI / 180;
+    const n = Math.round(Date.UTC(Y, M, D, 12) / 86400000 + 2440587.5 - 2451545);
+    const j = n - lon / 360;
+    const g = (357.5291 + 0.98560028 * j) % 360;
+    const c = 1.9148 * Math.sin(g * rad) + 0.02 * Math.sin(2 * g * rad) + 0.0003 * Math.sin(3 * g * rad);
+    const l = (g + c + 282.9372) % 360;
+    const noon = 2451545 + j + 0.0053 * Math.sin(g * rad) - 0.0069 * Math.sin(2 * l * rad);
+    const dec = Math.asin(Math.sin(l * rad) * Math.sin(23.44 * rad));
+    const half = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+    return [noon - half, noon + half].map((jd) => {
+      const t = new Date((jd - 2440587.5) * 86400000 + 19800000);
+      return `${t.getUTCHours() % 12 || 12}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
+    });
+  }
+  COVERS.day = `<rect width="120" height="90" fill="#22272e"/><g class="swing"><rect x="31" y="12" width="58" height="68" rx="8" fill="#fff"/><path d="M31 20a8 8 0 0 1 8-8h42a8 8 0 0 1 8 8v8H31z" fill="#b90526"/><g fill="#e0b252"><rect x="43" y="6" width="5" height="13" rx="2.5"/><rect x="72" y="6" width="5" height="13" rx="2.5"/></g><text x="60" y="66" font-family="sans-serif" font-weight="800" font-size="34" text-anchor="middle" fill="#22272e">${D}</text></g><g fill="#ffd878"><path class="twinkle" d="M16 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="twinkle w2" d="M104 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>`;
+  const dd = document.createElement("section");
+  dd.className = "dd";
+  dd.setAttribute("aria-label", "आज का दिन");
+  const [rise, set] = sun(23.5461, 74.435);
+  const full = new Intl.DateTimeFormat("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date());
+  dd.innerHTML = `<b>${full}</b><p class="dd-sun"><span>🌅 सूर्योदय ${rise}</span><span>🌇 सूर्यास्त ${set}</span><span>📍 बांसवाड़ा</span></p><div></div>`;
+  box.append(dd);
+  opener("day", "आज का दिन", 5, dd).textContent = DAYS[`${M + 1}-${D}`] || `${D} ${MONTHS[M]}`;
+  const row = (when, text) => el("li", {}, el("time", { textContent: when }), el("span", { textContent: text }));
+  (async () => {
+    let x = {};
+    try { x = await fetchJson("data/extras.json"); } catch {}
+    const today = Date.UTC(Y, M, D);
+    const list = (Array.isArray(x.dates) ? x.dates : []).filter((i) => i && i.approved === true && typeof i.text === "string").map((i) => {
+      const at = when(i.when, x.digest);
+      if (!at) return null;
+      const month = MONTHS.indexOf(at.month), first = +at.day.split("-")[0];
+      return { text: i.text, label: `${at.day} ${at.month}`, from: Date.UTC(at.end.getFullYear(), month, first), to: Date.UTC(at.end.getFullYear(), month, at.end.getDate()) };
+    }).filter((i) => i && i.to >= today);
+    // national days in the coming six weeks
+    for (let n = 0; n < 42; n++) {
+      const t = new Date(today + n * 86400000), name = DAYS[`${t.getUTCMonth() + 1}-${t.getUTCDate()}`];
+      if (name) list.push({ text: name, label: `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]}`, from: +t, to: +t });
+    }
+    list.sort((a, b) => a.from - b.from);
+    const part = dd.lastElementChild;
+    for (const [title, items] of [["आज", list.filter((i) => i.from <= today)], ["आने वाले दिन", list.filter((i) => i.from > today).slice(0, 5)]]) {
+      if (items.length) part.append(el("h3", { textContent: title }), el("ul", {}, ...items.map((i) => row(i.label, i.text))));
+    }
+  })();
+
+  // सरकारी सेवाएँ: official pages only, each one opened and checked on 2 Jan 2027
+  const SERVICES = [["बिजली (अजमेर डिस्कॉम)", "energy.rajasthan.gov.in/avvnl", "bolt"], ["जन आधार", "janaadhaar.rajasthan.gov.in", "janaadhaar.png"], ["राशन (खाद्य विभाग)", "food.rajasthan.gov.in", "grain"],
+    ["जमाबंदी (अपना खाता)", "apnakhata.rajasthan.gov.in", "apnakhata.png"], ["ई-मित्र", "emitra.rajasthan.gov.in", "emitra.ico"], ["SSO लॉगिन", "sso.rajasthan.gov.in", "sso.png"],
+    ["शिकायत (राजस्थान संपर्क)", "sampark.rajasthan.gov.in", "sampark.png"], ["बोर्ड परीक्षा व परिणाम", "rajeduboard.rajasthan.gov.in", "cap"], ["भर्ती: कर्मचारी चयन बोर्ड", "rssb.rajasthan.gov.in", "rssb.png"],
+    ["भर्ती: लोक सेवा आयोग", "rpsc.rajasthan.gov.in", "rpsc.png"], ["मतदाता सेवा", "voters.eci.gov.in", "voters.png"]];
+  // logos are the departments' own, copied from their sites; three have none and get a drawing
+  const DRAWN = { bolt: '<path fill="#e09100" d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+    grain: '<path fill="#8a6a2f" d="M8 3h8l-2 4h-4zM10 8h4c4 3 6 6 6 9 0 3-2 4-8 4s-8-1-8-4c0-3 2-6 6-9z"/>',
+    cap: '<path fill="#1f4f8f" d="M12 4 1 9l11 5 9-4.100V17h2V9zM5 13v4c2 3 12 3 14 0v-4l-7 3.200z"/>' };
+  const mark = (logo) => DRAWN[logo] ? `<svg viewBox="0 0 24 24">${DRAWN[logo]}</svg>` : `<img src="assets/logos/${logo}" alt="" loading="lazy">`;
+  const gov = document.createElement("section");
+  gov.className = "nums";
+  gov.setAttribute("aria-label", "सरकारी सेवाएँ");
+  gov.innerHTML = `<b>सरकारी सेवाएँ</b><ul class="gov">${SERVICES.map(([what, url, logo]) => `<li><a href="https://${url}" target="_blank" rel="noopener"><u aria-hidden="true">${mark(logo)}</u><span>${what}</span><i aria-hidden="true">↗</i></a></li>`).join("")}</ul><p>सभी लिंक सरकारी वेबसाइट पर खुलते हैं</p>`;
+  COVERS.gov = `<rect width="120" height="90" fill="#1f6f5f"/><g fill="#fff"><path d="M60 12 96 30H24z"/></g><path d="M60 12V2" stroke="#fff" stroke-width="1.5"/><g class="flag"><path d="M60 2h17l-4 4.5 4 4.5H60z" fill="#e0b252"/></g><g class="pillars" fill="#fff"><rect x="30" y="34" width="8" height="30"/><rect x="47" y="34" width="8" height="30"/><rect x="65" y="34" width="8" height="30"/><rect x="82" y="34" width="8" height="30"/><rect x="26" y="66" width="68" height="6"/><rect x="21" y="75" width="78" height="6"/></g><circle class="beat" cx="60" cy="24" r="4" fill="#e0b252"/>`;
+  box.append(gov);
+  opener("gov", "सरकारी सेवाएँ", 6, gov).textContent = "सीधे लिंक";
 
   // अंक ज्योतिष: the number of today's date against the reader's मूलांक, by the planets' traditional friendships.
   // The lines below are our own.
@@ -368,6 +499,8 @@
     send.target = "_blank";
     send.rel = "noopener";
     const note = tile(send, "send", "खबर भेजें", 2);
+    // a website cannot add a contact by itself: this opens a contact card the reader saves
+    tiles.insertAdjacentHTML("beforeend", `<a class="save" href="Bharat-Beyond-Conventions-News-Office.vcf">👤 नंबर सेव करें</a>`);
     // the line under the button changes every few seconds
     const lines = ["WhatsApp पर भेजें", "कोई समस्या है?", "कोई घटना देखी?", "आपकी आवाज़, हमारी खबर"];
     let turn = 0;
