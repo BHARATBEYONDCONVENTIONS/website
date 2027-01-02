@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T05:34:32+00:00",
+ "updated": "2027-01-02T05:42:07+00:00",
  "videos": [
   {
    "id": "TXdxWB4qEg4",
@@ -2757,7 +2757,7 @@
     "id": "S3FkBLKcq3M",
     "headline": "बर्फीले कश्मीर में BSF जवानों ने जीता दिल!",
     "short": false,
-    "views": 2,
+    "views": 3,
     "published": "2027-01-01T14:00:19+00:00",
     "place": null,
     "summary": "",
@@ -2772,7 +2772,7 @@
     "id": "DDrn0fnoHIU",
     "headline": "चंदनवाड़ी में अचानक आया हिमस्खलन!",
     "short": false,
-    "views": 2,
+    "views": 3,
     "published": "2027-01-01T14:00:18+00:00",
     "place": null,
     "summary": "",
@@ -2814,55 +2814,10 @@
     ]
    },
    {
-    "id": "4ISex_GjBBQ",
-    "published": "2027-01-01T13:55:29+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
-    "headline": "NEET PG की Cut-off घटी, डॉक्टरों को एक और मौका!",
-    "programme": null,
-    "thumb": "4ISex_GjBBQ.jpg",
-    "frames": [
-     "4ISex_GjBBQ-1.jpg",
-     "4ISex_GjBBQ-2.jpg",
-     "4ISex_GjBBQ-3.jpg"
-    ]
-   },
-   {
-    "id": "fPadWsI9t0c",
-    "published": "2027-01-01T13:49:38+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
-    "headline": "JEE Main 2027: City Intimation Slip जारी!",
-    "programme": null,
-    "thumb": "fPadWsI9t0c.jpg",
-    "frames": [
-     "fPadWsI9t0c-1.jpg",
-     "fPadWsI9t0c-2.jpg",
-     "fPadWsI9t0c-3.jpg"
-    ]
-   },
-   {
-    "id": "xuisq7YQm6A",
-    "published": "2027-01-01T13:49:31+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
-    "headline": "2026 बना भारत का अब तक का सबसे गर्म साल!",
-    "programme": null,
-    "thumb": "xuisq7YQm6A.jpg",
-    "frames": [
-     "xuisq7YQm6A-1.jpg",
-     "xuisq7YQm6A-2.jpg",
-     "xuisq7YQm6A-3.jpg"
-    ]
-   },
-   {
     "id": "Se-dL03ocgs",
     "headline": "झालावाड़ में ₹20 हजार की रिश्वत लेते अधिकारी गिरफ्तार!",
     "short": false,
-    "views": 8,
+    "views": 9,
     "published": "2027-01-01T13:35:32+00:00",
     "place": null,
     "summary": "",
@@ -2889,21 +2844,6 @@
     ]
    },
    {
-    "id": "c_ZCt999CyU",
-    "published": "2027-01-01T13:31:33+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
-    "headline": "जहां कभी Mining होती थी, वहां बन गया तालाब!",
-    "programme": null,
-    "thumb": "c_ZCt999CyU.jpg",
-    "frames": [
-     "c_ZCt999CyU-1.jpg",
-     "c_ZCt999CyU-2.jpg",
-     "c_ZCt999CyU-3.jpg"
-    ]
-   },
-   {
     "id": "9e5QBYduyNw",
     "headline": "चीन का 10,000 ड्रोन से शानदार स्वागत!",
     "short": false,
@@ -2922,7 +2862,7 @@
     "id": "A57FU9978Qs",
     "headline": "जगन्नाथ धाम पुरी में नए साल का भव्य स्वागत!",
     "short": false,
-    "views": 8,
+    "views": 10,
     "published": "2027-01-01T13:15:26+00:00",
     "place": null,
     "summary": "",
@@ -2931,6 +2871,66 @@
      "A57FU9978Qs-1.jpg",
      "A57FU9978Qs-2.jpg",
      "A57FU9978Qs-3.jpg"
+    ]
+   },
+   {
+    "id": "pkbDqVgRBog",
+    "headline": "गाजियाबाद में स्कॉर्पियो पर चढ़ा शख्स, पिस्टल लहराई!",
+    "short": false,
+    "views": 5,
+    "published": "2027-01-01T08:43:19+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "pkbDqVgRBog.jpg",
+    "frames": [
+     "pkbDqVgRBog-1.jpg",
+     "pkbDqVgRBog-2.jpg",
+     "pkbDqVgRBog-3.jpg"
+    ]
+   },
+   {
+    "id": "_5lDqhM92-o",
+    "headline": "ढाबे पर Gen-Z का न्यू ईयर बना बवाल!",
+    "short": false,
+    "views": 7,
+    "published": "2027-01-01T08:43:18+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "_5lDqhM92-o.jpg",
+    "frames": [
+     "_5lDqhM92-o-1.jpg",
+     "_5lDqhM92-o-2.jpg",
+     "_5lDqhM92-o-3.jpg"
+    ]
+   },
+   {
+    "id": "QqjRjYcfgoM",
+    "headline": "ट्रेन के हॉर्न से हुआ नए साल का स्वागत!",
+    "short": false,
+    "views": 4,
+    "published": "2027-01-01T07:43:21+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "QqjRjYcfgoM.jpg",
+    "frames": [
+     "QqjRjYcfgoM-1.jpg",
+     "QqjRjYcfgoM-2.jpg",
+     "QqjRjYcfgoM-3.jpg"
+    ]
+   },
+   {
+    "id": "V3r5RWPvvyI",
+    "headline": "गुरुग्राम में न्यू ईयर पार्टी का हैंगओवर!",
+    "short": false,
+    "views": 24,
+    "published": "2027-01-01T07:43:20+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "V3r5RWPvvyI.jpg",
+    "frames": [
+     "V3r5RWPvvyI-1.jpg",
+     "V3r5RWPvvyI-2.jpg",
+     "V3r5RWPvvyI-3.jpg"
     ]
    }
   ],
@@ -3074,7 +3074,7 @@
     "id": "M94d3SbOWkM",
     "headline": "जयपुर में दूसरे दिन भी शिक्षकों का धरना, तबादला नीति की मांग पर अड़े तृतीय श्रेणी शिक्षक",
     "short": false,
-    "views": 36,
+    "views": 37,
     "published": "2027-01-01T10:23:49+00:00",
     "place": null,
     "summary": "",
@@ -3089,7 +3089,7 @@
     "id": "pi325Pvxv38",
     "headline": "शेखावाटी को नए साल की सौगात! यमुना जल परियोजना के टेंडर जारी",
     "short": false,
-    "views": 4,
+    "views": 6,
     "published": "2027-01-01T09:53:13+00:00",
     "place": null,
     "summary": "",
@@ -3104,7 +3104,7 @@
     "id": "JSW4KZagP80",
     "headline": "रमेश मीणा को हुकम बाई मीणा ने क्यों कहा गद्दार? कांग्रेस की अंदरूनी कलह फिर उजागर!",
     "short": false,
-    "views": 15,
+    "views": 22,
     "published": "2027-01-01T07:42:18+00:00",
     "place": null,
     "summary": "",
@@ -3211,7 +3211,7 @@
     "id": "kGCrWQJbhFs",
     "headline": "UCC विधेयक के बाद बढ़े निकाह? कई परिवारों में नियमों को लेकर चिंता",
     "short": false,
-    "views": 28,
+    "views": 30,
     "published": "2026-12-29T12:25:24+00:00",
     "place": "राजस्थान",
     "summary": "",
@@ -3258,7 +3258,7 @@
     "id": "TXdxWB4qEg4",
     "headline": "जिस अफीम पर है पाबंदी, उसकी खेती भारत में कानूनी कैसे? जानिए पूरा सच!",
     "short": false,
-    "views": 7,
+    "views": 5,
     "published": "2027-01-01T13:56:09+00:00",
     "place": null,
     "summary": "",
@@ -3273,7 +3273,7 @@
     "id": "NhcGgvQH2ro",
     "headline": "2027 में आसमान के 5 अद्भुत नजारे! भारत में कब दिखेगा सूर्य ग्रहण?",
     "short": false,
-    "views": 10,
+    "views": 12,
     "published": "2027-01-01T10:08:49+00:00",
     "place": null,
     "summary": "",
@@ -3288,7 +3288,7 @@
     "id": "BCIe-2zDgpM",
     "headline": "आखिर क्यों टूट जाते हैं नए साल के संकल्प? जानिए इसके पीछे की Psychology",
     "short": false,
-    "views": 9,
+    "views": 12,
     "published": "2026-12-31T14:38:42+00:00",
     "place": "New Year 2027",
     "summary": "",
@@ -3693,7 +3693,7 @@
     "id": "uWXSkQvnHoY",
     "headline": "16 दिसंबर से खरमास शुरू, आखिर एक महीने तक शादियां क्यों नहीं होतीं?",
     "short": false,
-    "views": 232,
+    "views": 233,
     "published": "2026-12-14T04:50:25-08:00",
     "place": null,
     "summary": "",
@@ -4863,12 +4863,8 @@
   "DDrn0fnoHIU": "रेस्क्यू ऑपरेशन के दौरान पहाड़ से तेजी से नीचे आया बर्फीला सैलाब। भयावह दृश्य कैमरे में कैद!",
   "4li47UYfWPQ": "न्यू ईयर के जश्न में नशे में धुत युवकों की बाइक पर अजीब हरकतें। सड़क पर लोगों की सुरक्षा खतरे में!",
   "ruuW18LMEqQ": "एक्टर ने अपने किरदार को इतनी शिद्दत से निभाया कि असली पुलिस भी धोखा खा गई। वीडियो वायरल!",
-  "4ISex_GjBBQ": "सभी Categories की Qualifying Cut-off में 10 Percentile Points की कमी। अब कुछ और Candidates Counselling में शामिल हो सकेंगे।",
-  "fPadWsI9t0c": "NTA ने पहले Session की City Slip जारी कर दी है। Students आधिकारिक वेबसाइट से Download कर सकते हैं। Admit Card बाद में आएगा।",
-  "xuisq7YQm6A": "IMD के मुताबिक 1901 के बाद 2026 में सबसे ज्यादा औसत तापमान दर्ज हुआ। बढ़ती गर्मी का असर खेती, पानी और बिजली पर भी पड़ सकता है।",
   "Se-dL03ocgs": "ACB ने ग्राम विकास अधिकारी को 20 हजार रुपये की रिश्वत लेते रंगे हाथों पकड़ा।",
   "hHWgncsjWLQ": "नागौर के होटल में ₹750 के न्यू ईयर पैकेज पर विवाद। खाने से नाराज लोगों ने जमकर तोड़फोड़ की। पुलिस ने 4-5 युवकों को पकड़ा।",
-  "c_ZCt999CyU": "डूंगरपुर के बालाड़ीठ में बंद खदान में पानी भरने से तालाब जैसी स्थिति बन गई। अब सुरक्षा और पर्यावरण को लेकर सवाल उठ रहे हैं।",
   "9e5QBYduyNw": "चीन के नानचांग में 10 हजार ड्रोन के भव्य शो ने आसमान में शानदार नज़ारा बना दिया। वीडियो वायरल!",
   "A57FU9978Qs": "नए साल 2027 के स्वागत में पुरी के जगन्नाथ मंदिर के सामने उमड़े श्रद्धालु। जय जगन्नाथ!",
   "BuJkQcW_5NM": "2011 में रतलाम-बांसवाड़ा-डूंगरपुर रेलवे लाइन का समझौता हुआ था। 15 साल बाद भी बांसवाड़ा के लोगों का ट्रेन का इंतजार जारी है।\n\nअब मंदसौर-बांसवाड़ा और नीमच-नंदुरबार रेलवे लाइन को लेकर भी नई तैयारियां चल रही हैं। लेकिन रेलवे प्रोजेक्ट की वास्तविक स्थिति क्या है? जमीन अधिग्रहण कितना हुआ? सर्वे, DPR और निर्माण की मंजूरी में क्या अंतर है?\n\nबांसवाड़ा के रेलवे प्रोजेक्ट की पूरी कहानी, आंकड़ों और तथ्यों के साथ समझिए ईशा सिंह के साथ The Deep Dive में।",
