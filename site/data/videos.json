@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T07:27:57+00:00",
+ "updated": "2027-01-02T07:35:51+00:00",
  "videos": [
   {
    "id": "TXdxWB4qEg4",
@@ -3071,10 +3071,25 @@
   ],
   "ground": [
    {
+    "id": "JVpxPosI9Uk",
+    "headline": "दिवंगत कर्मचारी को नगर निगम ने भेजा नोटिस, जलदाय विभाग के कर्मचारियों में रोष",
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T06:36:46+00:00",
+    "place": "जोधपुर",
+    "summary": "",
+    "thumb": "JVpxPosI9Uk.jpg",
+    "frames": [
+     "JVpxPosI9Uk-1.jpg",
+     "JVpxPosI9Uk-2.jpg",
+     "JVpxPosI9Uk-3.jpg"
+    ]
+   },
+   {
     "id": "M94d3SbOWkM",
     "headline": "जयपुर में दूसरे दिन भी शिक्षकों का धरना, तबादला नीति की मांग पर अड़े तृतीय श्रेणी शिक्षक",
     "short": false,
-    "views": 40,
+    "views": 41,
     "published": "2027-01-01T10:23:49+00:00",
     "place": null,
     "summary": "",
@@ -3089,7 +3104,7 @@
     "id": "pi325Pvxv38",
     "headline": "शेखावाटी को नए साल की सौगात! यमुना जल परियोजना के टेंडर जारी",
     "short": false,
-    "views": 6,
+    "views": 8,
     "published": "2027-01-01T09:53:13+00:00",
     "place": null,
     "summary": "",
@@ -3104,7 +3119,7 @@
     "id": "JSW4KZagP80",
     "headline": "रमेश मीणा को हुकम बाई मीणा ने क्यों कहा गद्दार? कांग्रेस की अंदरूनी कलह फिर उजागर!",
     "short": false,
-    "views": 22,
+    "views": 23,
     "published": "2027-01-01T07:42:18+00:00",
     "place": null,
     "summary": "",
@@ -3119,7 +3134,7 @@
     "id": "fqL9sTMl260",
     "headline": "तबादला नीति की मांग पर तृतीय श्रेणी शिक्षकों का अनिश्चितकालीन धरना",
     "short": false,
-    "views": 5,
+    "views": 7,
     "published": "2026-12-31T10:35:42+00:00",
     "place": "जयपुर",
     "summary": "",
@@ -3134,7 +3149,7 @@
     "id": "BAlx7jHzfhY",
     "headline": "UCC पर विवादित बयान के बाद एमडी चोपदार ने ब्राह्मण समाज से मांगी माफी",
     "short": false,
-    "views": 31,
+    "views": 33,
     "published": "2026-12-31T06:21:52+00:00",
     "place": "राजस्थान",
     "summary": "",
@@ -3144,21 +3159,6 @@
      "BAlx7jHzfhY-2.jpg",
      "BAlx7jHzfhY-3.jpg"
     ]
-   },
-   {
-    "id": "mK0QI4ZM9ik",
-    "headline": "JEN भर्ती परीक्षा की तारीख बदलने की मांग, 25 दिनों से अभ्यर्थियों का प्रदर्शन",
-    "short": false,
-    "views": 12,
-    "published": "2026-12-30T14:33:05+00:00",
-    "place": "राजस्थान",
-    "summary": "",
-    "thumb": "mK0QI4ZM9ik.jpg",
-    "frames": [
-     "mK0QI4ZM9ik-1.jpg",
-     "mK0QI4ZM9ik-2.jpg",
-     "mK0QI4ZM9ik-3.jpg"
-    ]
    }
   ],
   "rajdhani": [
@@ -3166,7 +3166,7 @@
     "id": "QXd5rW8g8vo",
     "headline": "बीजेपी की जनसुनवाई पर सवाल! बिना मंत्रियों के कार्यकर्ताओं की फरियाद कौन सुनेगा?",
     "short": false,
-    "views": 14,
+    "views": 11,
     "published": "2027-01-01T12:30:19+00:00",
     "place": null,
     "summary": "",
@@ -3211,7 +3211,7 @@
     "id": "kGCrWQJbhFs",
     "headline": "UCC विधेयक के बाद बढ़े निकाह? कई परिवारों में नियमों को लेकर चिंता",
     "short": false,
-    "views": 32,
+    "views": 31,
     "published": "2026-12-29T12:25:24+00:00",
     "place": "राजस्थान",
     "summary": "",
@@ -3378,7 +3378,7 @@
     "id": "JLgZnqzhHF8",
     "headline": "Healthy लिखा है, लेकिन अंदर क्या है? जानिए Food Packaging का पूरा खेल",
     "short": false,
-    "views": 14,
+    "views": 13,
     "published": "2026-12-26T08:05:38+00:00",
     "place": null,
     "summary": "",
@@ -3693,7 +3693,7 @@
     "id": "uWXSkQvnHoY",
     "headline": "16 दिसंबर से खरमास शुरू, आखिर एक महीने तक शादियां क्यों नहीं होतीं?",
     "short": false,
-    "views": 233,
+    "views": 232,
     "published": "2026-12-14T04:50:25-08:00",
     "place": null,
     "summary": "",
