@@ -55,8 +55,17 @@ jobs:
         if: env.QUICK != 'true' || steps.keep.outputs.changed == 'yes'
         with:
           path: dist
+      # GitHub sometimes cannot find the upload a moment after taking it: wait, then try once more
       - uses: actions/deploy-pages@v5
+        id: live
+        continue-on-error: true
         if: env.QUICK != 'true' || steps.keep.outputs.changed == 'yes'
+      - name: Wait before the second try
+        if: steps.live.outcome == 'failure'
+        run: sleep 30
+      - name: Second try
+        uses: actions/deploy-pages@v5
+        if: steps.live.outcome == 'failure'
       # after the publish, so the link in the alert already works
       - name: Alert readers to new videos
         if: steps.keep.outputs.changed == 'yes'
