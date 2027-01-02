@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:11:51+00:00",
+ "updated": "2027-01-02T08:18:11+00:00",
  "videos": [
   {
    "id": "NT40E5AA1CU",
@@ -2783,12 +2783,12 @@
   "khabarmach": [
    {
     "id": "x8bBUi8RHCA",
-    "published": "2027-01-02T08:04:32+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
     "headline": "न्यू ईयर जश्न में 'कलेश'! दो गुट भिड़े, पुलिस ने किया लाठीचार्ज",
-    "programme": null,
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T08:04:32+00:00",
+    "place": null,
+    "summary": "",
     "thumb": "x8bBUi8RHCA.jpg",
     "frames": [
      "x8bBUi8RHCA-1.jpg",
@@ -2798,12 +2798,12 @@
    },
    {
     "id": "MGeuqE8A2GM",
-    "published": "2027-01-02T08:04:15+00:00",
-    "summary": "",
-    "short": true,
-    "place": null,
     "headline": "लाहौर में 'वन-व्हीलर गैंग' का आतंक! महिलाओं से छेड़छाड़ के आरोप",
-    "programme": null,
+    "short": false,
+    "views": 0,
+    "published": "2027-01-02T08:04:15+00:00",
+    "place": null,
+    "summary": "",
     "thumb": "MGeuqE8A2GM.jpg",
     "frames": [
      "MGeuqE8A2GM-1.jpg",
@@ -2917,6 +2917,36 @@
     ]
    },
    {
+    "id": "6eP39SXI7NA",
+    "headline": "गोरखपुर के नौका विहार में लड़कियों पर फब्तियां! न्यू ईयर का वायरल वीडियो",
+    "short": false,
+    "views": 4,
+    "published": "2027-01-02T07:18:47+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "6eP39SXI7NA.jpg",
+    "frames": [
+     "6eP39SXI7NA-1.jpg",
+     "6eP39SXI7NA-2.jpg",
+     "6eP39SXI7NA-3.jpg"
+    ]
+   },
+   {
+    "id": "7Os45Coy1uU",
+    "headline": "मुंबई के लोअर परेल में DJ जुलूस पर बवाल! पुलिस ने किया लाठीचार्ज",
+    "short": false,
+    "views": 8,
+    "published": "2027-01-02T07:18:46+00:00",
+    "place": null,
+    "summary": "",
+    "thumb": "7Os45Coy1uU.jpg",
+    "frames": [
+     "7Os45Coy1uU-1.jpg",
+     "7Os45Coy1uU-2.jpg",
+     "7Os45Coy1uU-3.jpg"
+    ]
+   },
+   {
     "id": "ZckXJj1Xk6Y",
     "published": "2027-01-02T07:11:54+00:00",
     "summary": "",
@@ -2929,36 +2959,6 @@
      "ZckXJj1Xk6Y-1.jpg",
      "ZckXJj1Xk6Y-2.jpg",
      "ZckXJj1Xk6Y-3.jpg"
-    ]
-   },
-   {
-    "id": "prR_OH4tUrM",
-    "headline": "ग्रेटर नोएडा की 130 मीटर रोड पर ट्रक चालक का आतंक! वीडियो वायरल",
-    "short": false,
-    "views": 0,
-    "published": "2027-01-02T07:07:58+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "prR_OH4tUrM.jpg",
-    "frames": [
-     "prR_OH4tUrM-1.jpg",
-     "prR_OH4tUrM-2.jpg",
-     "prR_OH4tUrM-3.jpg"
-    ]
-   },
-   {
-    "id": "R_PFQ_xVLdw",
-    "headline": "अमेरिका-इजरायल का ईरान पर भीषण हमला! सुप्रीम लीडर मोज़तबा खामनेई के मारे जाने की आशंका",
-    "short": false,
-    "views": 0,
-    "published": "2027-01-02T07:07:57+00:00",
-    "place": null,
-    "summary": "",
-    "thumb": "R_PFQ_xVLdw.jpg",
-    "frames": [
-     "R_PFQ_xVLdw-1.jpg",
-     "R_PFQ_xVLdw-2.jpg",
-     "R_PFQ_xVLdw-3.jpg"
     ]
    }
   ],
@@ -3511,7 +3511,7 @@
     "id": "L5x3tQhU-Sg",
     "headline": "दस मिनट में Delivery... लेकिन India आखिर Order क्या कर रहा है?",
     "short": false,
-    "views": 207,
+    "views": 208,
     "published": "2026-12-22T03:48:27-08:00",
     "place": null,
     "summary": "",
@@ -3764,6 +3764,15 @@
    }
   ],
   "cities": [
+   {
+    "id": "A9KIjVUIORo",
+    "published": "2027-01-01T21:38:55-08:00",
+    "place": "अरुणाचल प्रदेश",
+    "headline": "चीन ने फिर अरुणाचल प्रदेश पर किया दावा!",
+    "summary": "",
+    "thumb": "A9KIjVUIORo.jpg",
+    "frames": []
+   },
    {
     "id": "-AQ9JRFHpvU",
     "published": "2026-11-26T22:05:06-08:00",
@@ -4915,7 +4924,6 @@
   "kxtCsTn_UEo": "अब Plastic Waste बनेगा Raw Material। जानिए Recycling से कैसे बदलेगी कचरे की तस्वीर।",
   "fE6xYX2FPjU": "Class 10 और 12 के Students अपनी Practical Files, Projects और Viva की तैयारी समय पर पूरी कर लें।",
   "ZckXJj1Xk6Y": "7 Operation Theatres और 50 बेड का Critical Care Block। अब इंतजार उद्घाटन और बेहतर इलाज का।",
-  "R_PFQ_xVLdw": "अमेरिका और इजरायल के संयुक्त हमलों से ईरान में भारी तबाही की खबरें सामने आ रही हैं। इन हमलों के बीच ईरान के सुप्रीम लीडर मोज़तबा खामनेई के मारे जाने की आशंका जताई जा रही है। क्या पश्चिम एशिया में युद्ध और भी भयावह होने वाला है? देखिए पूरी खबर।",
   "BuJkQcW_5NM": "2011 में रतलाम-बांसवाड़ा-डूंगरपुर रेलवे लाइन का समझौता हुआ था। 15 साल बाद भी बांसवाड़ा के लोगों का ट्रेन का इंतजार जारी है।\n\nअब मंदसौर-बांसवाड़ा और नीमच-नंदुरबार रेलवे लाइन को लेकर भी नई तैयारियां चल रही हैं। लेकिन रेलवे प्रोजेक्ट की वास्तविक स्थिति क्या है? जमीन अधिग्रहण कितना हुआ? सर्वे, DPR और निर्माण की मंजूरी में क्या अंतर है?\n\nबांसवाड़ा के रेलवे प्रोजेक्ट की पूरी कहानी, आंकड़ों और तथ्यों के साथ समझिए ईशा सिंह के साथ The Deep Dive में।",
   "VSJ67PgazQ8": "बारां में जीत को लेकर बसपा प्रदेश अध्यक्ष सुमरत सिंह का बड़ा बयान। नरेश मीणा की भूमिका पर देखिए Bharat Beyond Conventions का एक्सक्लूसिव इंटरव्यू।",
   "8UFmllFG2YM": "राजस्थान की राजनीति में सांसद राजकुमार रौत का अगला सियासी कदम क्या होगा? बीजेपी या कांग्रेस, किसके साथ बनेगा राजनीतिक गठबंधन? इन तमाम सवालों पर देखिए कृष्ण कुमार जानू का खास इंटरव्यू।",
